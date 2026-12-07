@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/cache",
-	"version": "2.2.7",
+	"version": "3.0.0",
 	"description": "MacOS Cache utils",
 	"keywords": [
 		"apple",
