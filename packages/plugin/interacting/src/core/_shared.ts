@@ -1,5 +1,5 @@
 import {
-	exec,
+	sh,
 	type UmacCommandOpts,
 } from '@umac-js/utils'
 
@@ -8,15 +8,13 @@ export type CliCore = {
 	fn  : UmacCommandOpts['fn']
 }
 
-export const execute = async ( cmd: string ) => {
+export const execute = async ( cmd: string ): Promise<string> => {
 
-	const {
-		stderr,
-		stdout,
-	} = await exec( cmd )
+	const result = await sh( cmd )
 
-	// if ( stderr ) console.warn( stderr.toString() )
-	if ( stderr ) throw new Error( stderr.toString() )
-	return stdout.toString()
+	if ( result.failed )
+		throw new Error( result.stderr.trim() || result.stdout.trim() || `Command failed (exit ${result.code}): ${cmd}` )
+
+	return result.stdout
 
 }

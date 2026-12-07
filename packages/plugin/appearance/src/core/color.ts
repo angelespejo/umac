@@ -1,4 +1,4 @@
-import { exec } from '@umac-js/utils'
+import { run } from '@umac-js/utils'
 
 export const COLOR_ID = {
 	RED      : 'red',
@@ -39,41 +39,25 @@ export class Color {
 	COLOR_ID = COLOR_ID
 	async getAccentCode() {
 
-		try {
-
-			const {
-				stdout, stderr,
-			} = await exec( 'defaults read -g AppleAccentColor' )
-
-			if ( stderr ) return undefined
-			return parseInt( stdout.toString().trim() )
-
-		}
-		catch ( _e ) {
-
-			return undefined
-
-		}
+		const result = await run( 'defaults', [
+			'read',
+			'-g',
+			'AppleAccentColor',
+		] )
+		if ( result.failed ) return undefined
+		return parseInt( result.stdout.trim() )
 
 	}
 
 	async getHighlightCode() {
 
-		try {
-
-			const {
-				stdout, stderr,
-			} = await exec( 'defaults read -g AppleHighlightColor' )
-
-			if ( stderr ) return undefined
-			return stdout.toString().trim()
-
-		}
-		catch ( _e ) {
-
-			return undefined
-
-		}
+		const result = await run( 'defaults', [
+			'read',
+			'-g',
+			'AppleHighlightColor',
+		] )
+		if ( result.failed ) return undefined
+		return result.stdout.trim()
 
 	}
 
@@ -113,7 +97,15 @@ export class Color {
 
 		const code = this.getAccentCodeFrom( color )
 		if ( !code ) return
-		return await exec( `defaults write -g AppleAccentColor -string ${code}` )
+		const result = await run( 'defaults', [
+			'write',
+			'-g',
+			'AppleAccentColor',
+			'-string',
+			String( code ),
+		] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `Could not set the accent color to ${color}` )
+		return result.stdout
 
 	}
 
@@ -121,7 +113,15 @@ export class Color {
 
 		const code = this.getHighlightCodeFrom( color )
 		if ( !code ) return
-		return await exec( `defaults write -g AppleHighlightColor -string ${code} ` )
+		const result = await run( 'defaults', [
+			'write',
+			'-g',
+			'AppleHighlightColor',
+			'-string',
+			String( code ),
+		] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `Could not set the highlight color to ${color}` )
+		return result.stdout
 
 	}
 

@@ -42,26 +42,43 @@ export const cliInfo: CliCore = {
 		],
 	},
 	fn : async ( {
-		argv, getHelp,
+		argv, getHelp, io,
 	} ) => {
 
 		if ( argv.existsCmd( 'list' ) ) {
 
 			const list = await info.list( )
-			console.log( list.join( '\n' ) )
+			if ( io.json ) io.data( list )
+			else io.out( list.join( '\n' ) )
 
 		}
 		else if ( argv.existsCmd( 'view' ) ) {
 
-			const type = argv.getFlagValue( 'type' )
-			const res  = await info.get(
+			const type   = argv.getFlagValue( 'type' )
+			const format = io.json ? 'json' : ( argv.getFlagValue( 'format' ) === 'json' ? 'json' : 'raw' )
+			const res    = await info.get(
 				type ? [ type ] : [],
-				argv.getFlagValue( 'format' ) === 'json' ? 'json' : 'raw',
+				format,
 			)
-			console.log( res )
+
+			if ( format === 'json' ) {
+
+				try {
+
+					io.data( JSON.parse( res ) )
+
+				}
+				catch {
+
+					io.data( res )
+
+				}
+
+			}
+			else io.out( res )
 
 		}
-		else console.log( await getHelp( ) )
+		else io.log( getHelp( ) )
 
 	},
 }

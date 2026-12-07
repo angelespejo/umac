@@ -1,8 +1,6 @@
 import {
-	errorStyle,
 	infoStyle,
 	liStyle,
-	successStyle,
 	UmacCommand,
 	underline,
 } from '@umac-js/utils'
@@ -119,7 +117,9 @@ const cli = new UmacCommand( {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const shortcuts = new Shortcuts()
 
@@ -127,13 +127,13 @@ const cli = new UmacCommand( {
 		if ( argv.existsCmd( CMD.OPEN ) ) {
 
 			await shortcuts.open()
-			console.log( successStyle( `Shortcuts app opened successfully` ) )
+			io.success( `Shortcuts app opened successfully` )
 
 		}
 		// 2. LIST
 		else if ( argv.existsCmd( CMD.LIST ) ) {
 
-			const format      = argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text'
+			const format      = io.json ? 'json' : ( argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text' )
 			const folder      = argv.getFlagValue( 'folder' ) || argv.getFlagValue( 'f' )
 			const folders     = argv.existsFlag( 'folders' )
 			const identifiers = argv.existsFlag( 'identifiers' ) || argv.existsFlag( 'i' )
@@ -146,18 +146,18 @@ const cli = new UmacCommand( {
 
 			if ( format === 'json' ) {
 
-				console.log( JSON.stringify( result ) )
+				io.data( result )
 
 			}
 			else {
 
-				console.log( infoStyle( [ 'Total:', `${result.length}` ] ) )
+				io.out( infoStyle( [ 'Total:', `${result.length}` ] ) )
 				if ( result.length === 0 ) return
-				console.log( `\n${underline( folders ? 'Folders' : 'Shortcuts' )}\n` )
+				io.out( `\n${underline( folders ? 'Folders' : 'Shortcuts' )}\n` )
 				result.forEach( item => {
 
 					const text = typeof item === 'string' ? item : item.id ? `${item.name} (${item.id})` : item.name
-					console.log( liStyle( text ) )
+					io.out( liStyle( text ) )
 
 				} )
 
@@ -168,12 +168,7 @@ const cli = new UmacCommand( {
 		else if ( argv.existsCmd( CMD.RUN ) ) {
 
 			const name = ( argv.getCmdValues( CMD.RUN ) || [] )[0]
-			if ( !name ) {
-
-				console.log( errorStyle( `Please specify a shortcut name. Example: shortcuts run "My Shortcut"` ) )
-				return
-
-			}
+			if ( !name ) throw new Error( `Please specify a shortcut name. Example: shortcuts run "My Shortcut"` )
 
 			const output = await shortcuts.run( name, {
 				input      : argv.getFlagValue( 'input' ) || argv.getFlagValue( 'i' ),
@@ -181,23 +176,30 @@ const cli = new UmacCommand( {
 				outputType : argv.getFlagValue( 'output-type' ),
 			} )
 
-			if ( output && output !== shortcuts.CODE.SUCCESS ) console.log( output )
-			console.log( successStyle( `Shortcut "${name}" executed successfully` ) )
+			if ( io.json ) io.data( {
+				name,
+				output : output || null,
+			} )
+			else {
+
+				if ( output && output !== shortcuts.CODE.SUCCESS ) io.out( output )
+				io.success( `Shortcut "${name}" executed successfully` )
+
+			}
 
 		}
 		// 4. VIEW
 		else if ( argv.existsCmd( CMD.VIEW ) ) {
 
 			const name = ( argv.getCmdValues( CMD.VIEW ) || [] )[0]
-			if ( !name ) {
-
-				console.log( errorStyle( `Please specify a shortcut name. Example: shortcuts view "My Shortcut"` ) )
-				return
-
-			}
+			if ( !name ) throw new Error( `Please specify a shortcut name. Example: shortcuts view "My Shortcut"` )
 
 			await shortcuts.view( name )
-			console.log( successStyle( `Shortcut "${name}" opened in the Shortcuts app` ) )
+			if ( io.json ) io.data( {
+				name,
+				viewed : true,
+			} )
+			else io.success( `Shortcut "${name}" opened in the Shortcuts app` )
 
 		}
 

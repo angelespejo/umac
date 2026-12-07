@@ -1,11 +1,11 @@
 import {
 	PATH,
-	exec,
 	promptSelect,
 	ensureDir,
 	copyDir,
 	joinPath,
 	getPaths,
+	run,
 } from '@umac-js/utils'
 
 export const WORKFLOW_CMD = {
@@ -29,13 +29,14 @@ export class Workflow {
 
 	#servicesDir        = PATH.SERVICES_DIR
 
-	async #exec( cmd:string ) {
+	async #open( args: string[] ) {
 
-		const {
-			stderr, stdout,
-		} = await exec( cmd )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
+		const result = await run( 'open', args )
+
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || `open failed (exit ${result.code})` )
+
+		return result.stdout
 
 	}
 
@@ -63,7 +64,7 @@ export class Workflow {
 
 	async openDir() {
 
-		return await this.#exec( `open "${this.#servicesDir}"` )
+		return await this.#open( [ this.#servicesDir ] )
 
 	}
 
@@ -74,13 +75,17 @@ export class Workflow {
 		const selectedService = await promptSelect( 'Select workflow to open:', services )
 
 		const servicePath = joinPath( this.#servicesDir, selectedService )
-		return await this.#exec( `open -a /System/Applications/Automator.app "${servicePath}"` )
+		return await this.#open( [
+			'-a',
+			'/System/Applications/Automator.app',
+			servicePath,
+		] )
 
 	}
 
 	async new() {
 
-		return await this.#exec( 'open -a "Automator"' )
+		return await this.#open( [ '-a', 'Automator' ] )
 
 	}
 

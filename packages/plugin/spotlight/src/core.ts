@@ -1,22 +1,16 @@
-import { exec } from '@umac-js/utils'
+import {
+	run,
+	runInteractive,
+} from '@umac-js/utils'
 
 export class Spotlight {
 
-	async #exec( cmd:string ) {
-
-		const {
-			stderr, stdout,
-		} = await exec( cmd )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
 	async status( part: string = '/' ) {
 
-		const res = await this.#exec( `mdutil -s ${part}` )
+		const result = await run( 'mdutil', [ '-s', part ] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `Could not get the Spotlight status of ${part}` )
 
-		return res.toString().trim().endsWith( 'enabled.' )
+		return result.stdout.trim().endsWith( 'enabled.' )
 
 	}
 
@@ -24,11 +18,16 @@ export class Spotlight {
 
 		if ( option === 'toggle' ) option = !( await this.status( part ) )
 
-		const command = `mdutil -i ${option ? 'on' : 'off'} ${part}`
+		const code = await runInteractive( 'sudo', [
+			'mdutil',
+			'-i',
+			option ? 'on' : 'off',
+			part,
+		] )
+		if ( code !== 0 ) throw new Error( `Could not change the Spotlight status of ${part}` )
 
-		return await this.#exec( command )
+		return await this.status( part )
 
 	}
 
 }
-

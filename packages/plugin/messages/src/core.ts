@@ -1,31 +1,23 @@
 /* eslint-disable jsdoc/require-returns */
-import { exec } from '@umac-js/utils'
+import {
+	escapeAppleScript,
+	getHomeDir,
+	joinPath,
+	run,
+	runAppleScript,
+} from '@umac-js/utils'
 
 class MessagesSuper {
 
-	protected async _exec( cmd: string ) {
-
-		const {
-			stderr,
-			stdout,
-		} = await exec( cmd )
-
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
 	protected async _executeAppleScript( script: string ) {
 
-		return await this._exec( `osascript -e '${script.replace( /'/g, '\'\\\'\'' )}'` )
+		return await runAppleScript( script )
 
 	}
 
 	protected _escape( value: string ) {
 
-		return value
-			.replace( /\\/g, '\\\\' )
-			.replace( /"/g, '\\"' )
+		return escapeAppleScript( value )
 
 	}
 
@@ -36,7 +28,11 @@ class MessagesSuper {
 		try {
 
 			const query = 'SELECT account_id, service_name, account_login FROM chat WHERE account_id IS NOT NULL GROUP BY account_id, service_name, account_login'
-			const raw   = await this._exec( `sqlite3 ~/Library/Messages/chat.db "${query}"` )
+			const db    = joinPath( getHomeDir(), 'Library/Messages/chat.db' )
+			const res   = await run( 'sqlite3', [ db, query ] )
+
+			if ( res.failed ) return info
+			const raw = res.stdout.trim()
 
 			for ( const line of raw.split( '\n' ) ) {
 

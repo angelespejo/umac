@@ -1,8 +1,6 @@
 import {
-	errorStyle,
 	infoStyle,
 	liStyle,
-	successStyle,
 	UmacCommand,
 	underline,
 } from '@umac-js/utils'
@@ -91,43 +89,34 @@ const cli = new UmacCommand( {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const disk   = new Disk()
-		const format = argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text'
+		const format = io.json ? 'json' : ( argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text' )
 
 		// 1. LIST
 		if ( argv.existsCmd( CMD.LIST ) ) {
 
-			try {
+			const result = await disk.list()
 
-				const result = await disk.list()
+			if ( format === 'json' ) {
 
-				if ( format === 'json' ) {
-
-					console.log( JSON.stringify( result, null, 2 ) )
-					return
-
-				}
-
-				if ( result.length === 0 ) return
-
-				result.forEach( entry => {
-
-					console.log( `\n${underline( `${entry.device} (${entry.kind})` )}` )
-					entry.partitions.forEach( part => {
-
-						const name = part.name ? ` ${part.name}` : ''
-						console.log( liStyle( `${part.type}${name} — ${part.size} (${part.identifier})` ) )
-
-					} )
-
-				} )
+				io.data( result )
+				return
 
 			}
-			catch ( e ) {
 
-				console.log( errorStyle( ( e as Error ).message ) )
+			for ( const entry of result ) {
+
+				io.out( `\n${underline( `${entry.device} (${entry.kind})` )}` )
+				entry.partitions.forEach( part => {
+
+					const name = part.name ? ` ${part.name}` : ''
+					io.out( liStyle( `${part.type}${name} — ${part.size} (${part.identifier})` ) )
+
+				} )
 
 			}
 
@@ -135,75 +124,50 @@ const cli = new UmacCommand( {
 		// 2. SPACE
 		else if ( argv.existsCmd( CMD.SPACE ) ) {
 
-			try {
+			const result = await disk.space()
 
-				const result = await disk.space()
+			if ( format === 'json' ) {
 
-				if ( format === 'json' ) {
-
-					console.log( JSON.stringify( result, null, 2 ) )
-					return
-
-				}
-
-				if ( result.length === 0 ) return
-
-				console.log( underline( 'Filesystem  Size  Used  Avail  Capacity  Mounted on' ) )
-				result.forEach( row => console.log( infoStyle( `${row.filesystem}  ${row.size}  ${row.used}  ${row.avail}  ${row.capacity}  ${row.mount}` ) ) )
+				io.data( result )
+				return
 
 			}
-			catch ( e ) {
 
-				console.log( errorStyle( ( e as Error ).message ) )
-
-			}
+			io.out( underline( 'Filesystem  Size  Used  Avail  Capacity  Mounted on' ) )
+			result.forEach( row => io.out( infoStyle( `${row.filesystem}  ${row.size}  ${row.used}  ${row.avail}  ${row.capacity}  ${row.mount}` ) ) )
 
 		}
 		// 3. INFO
 		else if ( argv.existsCmd( CMD.INFO ) ) {
 
 			const volume = ( argv.getCmdValues( CMD.INFO ) || [] )[0]
-			if ( !volume ) {
+			if ( !volume ) throw new Error( `Please specify a disk or volume. Example: disk info "/dev/disk0"` )
 
-				console.log( errorStyle( `Please specify a disk or volume. Example: disk info "/dev/disk0"` ) )
-				return
+			const output = await disk.info( volume )
 
-			}
-
-			try {
-
-				const output = await disk.info( volume )
-				console.log( output )
-
-			}
-			catch ( e ) {
-
-				console.log( errorStyle( ( e as Error ).message ) )
-
-			}
+			if ( io.json ) io.data( {
+				volume,
+				info : output,
+			} )
+			else io.out( output )
 
 		}
 		// 4. EJECT
 		else if ( argv.existsCmd( CMD.EJECT ) ) {
 
 			const volume = ( argv.getCmdValues( CMD.EJECT ) || [] )[0]
-			if ( !volume ) {
+			if ( !volume ) throw new Error( `Please specify a disk or volume. Example: disk eject disk3s1` )
 
-				console.log( errorStyle( `Please specify a disk or volume. Example: disk eject disk3s1` ) )
-				return
+			const output = await disk.eject( volume )
 
-			}
+			if ( io.json ) io.data( {
+				volume,
+				ejected : true,
+			} )
+			else {
 
-			try {
-
-				const output = await disk.eject( volume )
-				console.log( output )
-				console.log( successStyle( `"${volume}" ejected successfully` ) )
-
-			}
-			catch ( e ) {
-
-				console.log( errorStyle( ( e as Error ).message ) )
+				io.out( output )
+				io.success( `"${volume}" ejected successfully` )
 
 			}
 

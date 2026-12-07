@@ -29,16 +29,38 @@ import {
 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+export const isSudo = ( ) =>
+	typeof process.getuid === 'function' && process.getuid() === 0
+
+/**
+ * Returns the home directory of the real user.
+ *
+ * Under `sudo`, `os.homedir()` points to `/var/root`, which would make umac
+ * operate on the wrong `Library` folder. When running as root with `SUDO_USER`
+ * set, the original user's home is used instead.
+ */
+export const getHomeDir = ( ): string => {
+
+	if ( !isSudo() ) return homedir()
+
+	const user = process.env.SUDO_USER
+	if ( user ) return `/Users/${user}`
+
+	return homedir()
+
+}
+
 export const PATH = {
-	CACHE_DIR            : `${homedir()}/Library/Caches`,
-	SERVICES_DIR         : `${homedir()}/Library/Services`,
-	DOCUMENTS_DIR        : `${homedir()}/Documents`,
-	DOWNLOADS_DIR        : `${homedir()}/Downloads`,
-	DESKTOP_DIR          : `${homedir()}/Desktop`,
-	MUSIC_DIR            : `${homedir()}/Music`,
-	PICTURES_DIR         : `${homedir()}/Pictures`,
-	MOVIES_DIR           : `${homedir()}/Movies`,
-	DESK_PICS_DIR        : '/Library/Desktop Pictures',
+	CACHE_DIR            : `${getHomeDir()}/Library/Caches`,
+	SERVICES_DIR         : `${getHomeDir()}/Library/Services`,
+	DOCUMENTS_DIR        : `${getHomeDir()}/Documents`,
+	DOWNLOADS_DIR        : `${getHomeDir()}/Downloads`,
+	DESKTOP_DIR          : `${getHomeDir()}/Desktop`,
+	MUSIC_DIR            : `${getHomeDir()}/Music`,
+	PICTURES_DIR         : `${getHomeDir()}/Pictures`,
+	WALLPAPERS_DIR       : `${getHomeDir()}/Pictures/umac-wallpapers`,
+	MOVIES_DIR           : `${getHomeDir()}/Movies`,
+	DESK_PICS_DIR        : `${getHomeDir()}/Pictures/umac-wallpapers`,
 	SYS_DESK_PICS_DIR    : '/System/Library/Desktop Pictures',
 	APPLICATIONS_DIR     : '/Applications',
 	SYS_APPLICATIONS_DIR : '/System/Applications',
@@ -79,39 +101,29 @@ export const arePathsEqual = ( path1: string, path2: string ): boolean => {
 }
 
 /**
- * Check if a string is a valid path.
+ * Check if a string looks like a path.
+ *
+ * Absolute paths and `~/`, `./`, `../` prefixes are paths even when they
+ * contain spaces (`/Users/me/My File.txt`). Relative paths are accepted when
+ * they contain a separator and no spaces.
  *
  * @param   {string}  str - The string to test.
  * @returns {boolean}     True if the string is a valid path.
  * @example
  * isPath('..') // true
+ * isPath('/Users/me/My File.txt') // true
+ * isPath('./my script.sh') // true
  * isPath('foo bar') // false
- * isPath('C:\\') // true
- * isPath('foo\\bar') // true
  * isPath('foo/bar') // true
- * isPath('foo bar/baz') // false
  */
 export const isPath = ( str: string ) => {
 
-	if ( isAbsolute( str ) || /^(\.\/|\.\.\/|[A-Za-z]:\\|\/)/.test( str ) ) {
+	if ( !str || /[\n\r]/.test( str ) ) return false
 
-		if ( /\s(?!\\)/.test( str ) && !/\\\s/.test( str ) )
-			return false
+	if ( str === '.' || str === '..' ) return true
+	if ( isAbsolute( str ) || /^(\.\/|\.\.\/|~\/)/.test( str ) ) return true
 
-		try {
-
-			const normalizedPath = join( str )
-			return normalizedPath !== ''
-
-		}
-		catch {
-
-			return false
-
-		}
-
-	}
-	return false
+	return /[\\/]/.test( str ) && !/\s/.test( str )
 
 }
 

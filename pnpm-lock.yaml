@@ -151,6 +151,16 @@ importers:
         specifier: workspace:*
         version: link:../../utils
 
+  packages/plugin/doctor:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/finder:
     devDependencies:
       '@umac-js/repo-config':
@@ -272,6 +282,9 @@ importers:
       '@umac-js/disk':
         specifier: workspace:*
         version: link:../plugin/disk
+      '@umac-js/doctor':
+        specifier: workspace:*
+        version: link:../plugin/doctor
       '@umac-js/finder':
         specifier: workspace:*
         version: link:../plugin/finder
@@ -319,8 +332,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       matcher:
-        specifier: 6.0.0
-        version: 6.0.0
+        specifier: 7.0.0
+        version: 7.0.0
     devDependencies:
       '@umac-js/repo-config':
         specifier: workspace:*
@@ -5355,6 +5368,10 @@ packages:
   matcher@6.0.0:
     resolution: {integrity: sha512-TzDerdcNtI79w7Av4GT57bLdElPA/VAkjqdMZv8yhuc8geU2z0ljW9anXbX/55aHEMTpYypZb1lxsA/46r9oOQ==}
     engines: {node: '>=20'}
+
+  matcher@7.0.0:
+    resolution: {integrity: sha512-ygfIhMQiuhHCxssmtMDdKypUAXIiKn1JtVwdUD5Nb30t7wFFIyctviPvOraA/2d3vFApzLKFm2c64x/KwuxsgA==}
+    engines: {node: '>=22'}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -13140,6 +13157,8 @@ snapshots:
   matcher@6.0.0:
     dependencies:
       escape-string-regexp: 5.0.0
+
+  matcher@7.0.0: {}
 
   math-intrinsics@1.1.0: {}
 

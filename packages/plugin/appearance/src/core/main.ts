@@ -1,4 +1,4 @@
-import { exec } from '@umac-js/utils'
+import { runAppleScript } from '@umac-js/utils'
 
 import { Color }    from './color'
 import { DarkMode } from './dark'
@@ -10,11 +10,8 @@ export class Appearance {
 
 	async reloadFinder() {
 
-		const {
-			stderr, stdout,
-		} = await exec( `osascript -e 'tell application "Finder" to quit' && osascript -e 'tell application "Finder" to activate'` )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
+		await runAppleScript( 'tell application "Finder" to quit' )
+		return await runAppleScript( 'tell application "Finder" to activate' )
 
 	}
 

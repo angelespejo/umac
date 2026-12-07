@@ -1,7 +1,6 @@
 
-import { execSync } from 'node:child_process'
-
-import { execute } from './_shared'
+import { run }          from '@umac-js/utils'
+import { execFileSync } from 'node:child_process'
 
 export type ScreenSharedOptions = {
 	/**
@@ -170,18 +169,20 @@ export class Screen {
 		}
 		else if ( options?.mode === 'window' ) flags.push( '-w' ) // window mode
 		else if ( options?.mode === 'interactive' ) flags.push( '-i' ) // interactive mode
-		const cmd = `screencapture ${flags.join( ' ' )} "${outputPath}"`
+		const args = [ ...flags, outputPath ]
 
 		try {
 
-			return await execute( cmd )
+			const result = await run( 'screencapture', args )
+			if ( result.failed ) throw new Error( result.stderr.trim() || `screencapture failed (exit ${result.code})` )
+			return result.stdout
 
 		}
 		catch ( error ) {
 
 			throw new Error(
 				`Failed to capture screen.\n\n`
-				+ `• Command: ${cmd}\n`
+				+ `• Command: screencapture ${args.join( ' ' )}\n`
 				+ `• Original error: ${error instanceof Error ? error.message : String( error )}\n`
 				+ `• Possible causes:\n`
 				+ `  1. The running application or terminal lacks "Screen Recording" permissions.\n`
@@ -215,8 +216,8 @@ export class Screen {
 			flags.push( `-R${options.mode.join( ',' )}` )
 
 		}
-		const cmd = `screencapture ${flags.join( ' ' )} "${outputPath}"`
-		return await execSync( cmd )
+		const args = [ ...flags, outputPath ]
+		return execFileSync( 'screencapture', args, { stdio: 'inherit' } )
 
 	}
 

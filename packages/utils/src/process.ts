@@ -1,10 +1,13 @@
 /* eslint-disable jsdoc/require-returns */
 /* eslint-disable jsdoc/require-param */
-import { exec as nodeExec } from 'node:child_process'
-import process              from 'node:process'
-import { createInterface }  from 'node:readline/promises'
-import { promisify }        from 'node:util'
+import process             from 'node:process'
+import { createInterface } from 'node:readline/promises'
 
+import {
+	sh,
+	type ExecOptions,
+	type ExecResult,
+} from './exec'
 import { indent } from './string'
 import {
 	bold,
@@ -15,31 +18,20 @@ import {
 	italic,
 } from './style'
 
-const execPromise = promisify( nodeExec )
-
 export {
 	process,
 }
 
-export type ExecResult = Awaited<ReturnType<typeof execPromise>>
-
-export const exec = async ( cmd: string ): Promise<ExecResult> => {
-
-	try {
-
-		return await execPromise( cmd )
-
-	}
-	catch ( e ) {
-
-		return {
-			stderr : e as string,
-			stdout : '',
-		}
-
-	}
-
-}
+/**
+ * Runs a command through `/bin/sh -c`.
+ *
+ * Kept for backwards compatibility: prefer `run( bin, args )` from `./exec`,
+ * which does not use a shell. The result is never thrown: check `result.failed`.
+ *
+ * @deprecated Use `run`/`runOk` from `./exec` for known binaries.
+ */
+export const exec = async ( cmd: string, options?: ExecOptions ): Promise<ExecResult> =>
+	sh( cmd, options )
 
 /**
  * Option item for select prompts, which can be a string value or an object with an optional description.

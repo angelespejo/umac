@@ -1,6 +1,5 @@
 import {
 	infoStyle,
-	successStyle,
 	UmacCommand,
 } from '@umac-js/utils'
 
@@ -52,20 +51,22 @@ const cli = new UmacCommand( {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const finder = new Finder()
 
 		if ( argv.existsCmd( CMD.CLOSE ) ) {
 
 			await finder.close()
-			console.log( successStyle( `Finder was closed successfully` ) )
+			io.success( `Finder was closed successfully` )
 
 		}
 		else if ( argv.existsCmd( CMD.RELOAD ) ) {
 
 			await finder.reload()
-			console.log( successStyle( `Finder was reloaded successfully` ) )
+			io.success( `Finder was reloaded successfully` )
 
 		}
 		else if ( argv.existsCmd( CMD.DOTFILES ) ) {
@@ -81,7 +82,9 @@ const cli = new UmacCommand( {
 			const status = ( flag === 'status' )
 				? await finder.files.isShowingAll()
 				: await finder.files.showAll( flag )
-			console.log( infoStyle( [ 'Dot files:', status ? 'enabled' : 'disable' ] ) )
+
+			if ( io.json ) io.data( { dotfiles: status } )
+			else io.log( infoStyle( [ 'Dot files:', status ? 'enabled' : 'disabled' ] ) )
 
 		}
 

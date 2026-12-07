@@ -1,28 +1,20 @@
-import { exec } from '@umac-js/utils'
+import {
+	run,
+	runAppleScript,
+} from '@umac-js/utils'
 
-class FinderSuper {
-
-	protected async exec( cmd:string ) {
-
-		const {
-			stderr, stdout,
-		} = await exec( cmd )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
-}
-export class FinderFiles extends FinderSuper {
+export class FinderFiles {
 
 	async isShowingAll(): Promise<boolean> {
 
-		const {
-			stdout, stderr,
-		} = await exec( 'defaults read com.apple.finder AppleShowAllFiles' )
+		const result = await run( 'defaults', [
+			'read',
+			'com.apple.finder',
+			'AppleShowAllFiles',
+		] )
 
-		if ( stderr ) return false
-		return stdout.toString().trim() === '1'
+		if ( result.failed ) return false
+		return result.stdout.trim() === '1'
 
 	}
 
@@ -30,8 +22,15 @@ export class FinderFiles extends FinderSuper {
 
 		if ( value === 'toggle' ) value = !( await this.isShowingAll() )
 
-		const command = `defaults write com.apple.finder AppleShowAllFiles ${value ? 1 : 0} && killall Finder`
-		await this.exec( command )
+		const result = await run( 'defaults', [
+			'write',
+			'com.apple.finder',
+			'AppleShowAllFiles',
+			value ? '1' : '0',
+		] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || 'Could not update the dotfile visibility.' )
+
+		await run( 'killall', [ 'Finder' ] )
 
 		return await this.isShowingAll()
 
@@ -39,22 +38,23 @@ export class FinderFiles extends FinderSuper {
 
 }
 
-export class Finder extends FinderSuper {
+export class Finder {
 
 	files = new FinderFiles()
 
 	async reload() {
 
-		return await this.exec( `killall Finder` )
+		const result = await run( 'killall', [ 'Finder' ] )
+		return result.stdout
 
 	}
 
 	async close() {
 
-		const command = `osascript -e 'tell application "Finder" to quit' && osascript -e 'tell application "Finder" to activate'`
-		return await this.exec( command )
+		const script = [ 'tell application "Finder" to quit', 'tell application "Finder" to activate' ].join( '\n' )
+
+		return await runAppleScript( script )
 
 	}
 
 }
-

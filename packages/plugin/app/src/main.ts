@@ -3,10 +3,8 @@ import {
 	infoStyle,
 	italic,
 	liStyle,
-	successStyle,
 	UmacCommand,
 	underline,
-	warnStyle,
 } from '@umac-js/utils'
 
 import {
@@ -130,7 +128,7 @@ export const cli = new UmacCommand( {
 		],
 	},
 	fn : async ( {
-		argv, getHelp,
+		argv, getHelp, io,
 	} ) => {
 
 		const app = new Apps()
@@ -140,12 +138,19 @@ export const cli = new UmacCommand( {
 			const ask     = argv.existsFlag( 'ask' )
 			const filters = argv.getCmdValues( CMD.CLOSE )
 
-			if ( ask ) await app.askClose( async v => console.log( successStyle( [ 'Removed app', v ] ) ) )
-			else if ( !filters ) console.warn( warnStyle( [ 'Must add a install value!\n\nExample:', '$0 close vlc' ] ) )
+			if ( ask ) await app.askClose( async v => io.success( [ 'Removed app', v ] ) )
+			else if ( !filters ) io.warn( [ 'Must add a install value!\n\nExample:', '$0 close vlc' ] )
 			else {
 
-				const res = await app.close( filters, async v => console.log( successStyle( [ 'Removed app', v ] ) ) )
-				if ( !res ) console.log( warnStyle( [ 'Any app found with pattern:', filters.join( ', ' ) ] ) )
+				if ( filters.includes( '*' ) ) {
+
+					const confirmed = await io.confirm( 'Close all open apps?' )
+					if ( !confirmed ) return
+
+				}
+
+				const res = await app.close( filters, async v => io.success( [ 'Removed app', v ] ) )
+				if ( !res ) io.warn( [ 'Any app found with pattern:', filters.join( ', ' ) ] )
 
 			}
 
@@ -154,55 +159,80 @@ export const cli = new UmacCommand( {
 
 			const filters = argv.getCmdValues( CMD.INSTALL ) || argv.getCmdValues( CMD_ALIAS.INSTALL )
 
-			if ( !filters ) console.warn( warnStyle( [ 'You must add an install value!\n\nExample:', '$0 install vlc' ] ) )
-			else await app.install( filters )
+			if ( !filters ) io.warn( [ 'You must add an install value!\n\nExample:', '$0 install vlc' ] )
+			else {
+
+				const result = await app.install( filters )
+				if ( io.json ) io.data( {
+					ok   : true,
+					apps : filters,
+				} )
+				else if ( result.trim() ) io.out( result )
+
+			}
 
 		}
 		else if ( argv.existsCmd( CMD.UNINSTALL ) || argv.existsCmd( CMD_ALIAS.UNINSTALL ) ) {
 
 			const filters = argv.getCmdValues( CMD.UNINSTALL ) || argv.getCmdValues( CMD_ALIAS.UNINSTALL )
 
-			if ( !filters ) console.warn( warnStyle( [ 'You must add an unistall value!\n\nExample:', '$0 uninstall vlc' ] ) )
-			else await app.uninstall( filters )
+			if ( !filters ) io.warn( [ 'You must add an unistall value!\n\nExample:', '$0 uninstall vlc' ] )
+			else {
+
+				const result = await app.uninstall( filters )
+				if ( io.json ) io.data( {
+					ok   : true,
+					apps : filters,
+				} )
+				else if ( result.trim() ) io.out( result )
+
+			}
 
 		}
 		else if ( argv.existsCmd( CMD.SEARCH ) || argv.existsCmd( CMD_ALIAS.SEARCH ) ) {
 
 			const filters = argv.getCmdValues( CMD.SEARCH ) || argv.getCmdValues( CMD_ALIAS.SEARCH )
-			if ( !filters ) console.warn( warnStyle( [ 'You must add an search query!\n\nExample:', '$0 search "Chrome"' ] ) )
-			else console.log( await app.search( filters?.join( ' ' ) ) )
+			if ( !filters ) io.warn( [ 'You must add an search query!\n\nExample:', '$0 search "Chrome"' ] )
+			else {
+
+				const result = await app.search( filters.join( ' ' ) )
+				if ( io.json ) io.data( { result } )
+				else io.out( result )
+
+			}
 
 		}
 		else if ( argv.existsCmd( CMD.LIST ) ) {
 
 			const filters = argv.getCmdValues( CMD.LIST )
+			const apps    = await app.getAll( filters )
 
-			console.log( infoStyle( [ underline( 'System apps' ), '\n' ] ) )
-			const apps = await app.getAll( filters )
-			for ( const a of apps ) {
+			if ( io.json ) io.data( apps )
+			else {
 
-				console.log( indent( liStyle( [ a.name, a.path ] ) ) )
+				io.out( infoStyle( [ underline( 'System apps' ), '\n' ] ) )
+				for ( const a of apps ) io.out( indent( liStyle( [ a.name, a.path ] ) ) )
 
 			}
 
 		}
 		else if ( argv.existsCmd( CMD.UNDEV ) ) {
 
+			const current    = await app.getUndevPermissions()
 			const permission = argv.existsFlag( 'toggle' )
-				? !app.getUndevPermissions()
+				? !current
 				: argv.existsFlag( 'enable' )
 					? true
 					: argv.existsFlag( 'disable' ) ? false : undefined
-			if ( typeof permission !== 'undefined' ) {
 
-				await app.settUndevPermissions( permission )
+			if ( typeof permission !== 'undefined' ) await app.settUndevPermissions( permission )
 
-			}
 			const status = await app.getUndevPermissions()
-			console.log( infoStyle( [ 'Unidentified Apps status:', status ? 'Enabled' : 'Disabled' ] ) )
+			if ( io.json ) io.data( { enabled: status } )
+			else io.log( infoStyle( [ 'Unidentified Apps status:', status ? 'Enabled' : 'Disabled' ] ) )
 
 		}
-		else console.log( getHelp() )
+		else io.log( getHelp() )
 
 	},
 } )

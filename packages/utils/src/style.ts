@@ -1,4 +1,7 @@
-import { styleText } from 'node:util'
+import {
+	styleText,
+	type InspectColor,
+} from 'node:util'
 
 import {
 	STYLE_BACKGROUND_COLOR,
@@ -9,13 +12,40 @@ import {
 	StyleModifier,
 } from './style-props'
 
+export type ColorMode = 'auto' | 'never'
+
+let colorMode: ColorMode = 'auto'
+
+/**
+ * Enables or disables ANSI colors globally (`--no-color`, `--json`).
+ *
+ * @param mode
+ */
+export const setColorMode = ( mode: ColorMode ) => {
+
+	colorMode = mode
+
+}
+
+/**
+ * Whether ANSI colors are currently allowed.
+ * `NO_COLOR` (https://no-color.org) always wins.
+ */
+export const colorsEnabled = ( ) =>
+	colorMode !== 'never' && !process.env.NO_COLOR
+
+type StyleFormats = InspectColor | readonly InspectColor[]
+
+const style = ( format: StyleFormats, value: string ) =>
+	colorsEnabled() ? styleText( format, value ) : value
+
 export const color = Object.fromEntries(
 	[
 		...Object.entries( STYLE_FOREGROUND_COLOR ),
 		...Object.entries( STYLE_BACKGROUND_COLOR ),
 		...Object.entries( STYLE_MODIFIER ),
 	]
-		.map( ( [ key, value ] ) => [ key, ( v: string ) => styleText( value, v ) ] ),
+		.map( ( [ key, value ] ) => [ key, ( v: string ) => style( value as InspectColor, v ) ] ),
 ) as Record<StyleModifier | StyleBackgroundColor | StyleForegroundColor, ( v: string ) => string>
 
 export const bold = ( v:string ) => color.bold( v )
@@ -36,7 +66,7 @@ export const helpStyle = {
 	bin           : ( v: string ) => color.cyan( v ),
 }
 
-type Msg = string | [string, string]
+export type Msg = string | [string, string]
 
 export const ICON = {
 	SUCCESS  : '✔️',

@@ -41,7 +41,7 @@
 		"test:check": "pnpm -F '*umac*' run --if-present check",
 		"test:check-ws": "dovenv check --silent",
 		"test:transform-ws": "dovenv transform --silent",
-		"test:unit": "vitest run src --passWithNoTests"
+		"test:unit": "vitest run"
 	},
 	"devDependencies": {
 		"@changesets/changelog-github": "0.7.0",

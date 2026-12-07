@@ -1,7 +1,5 @@
 import {
-	errorStyle,
 	infoStyle,
-	successStyle,
 	UmacCommand,
 } from '@umac-js/utils'
 
@@ -227,7 +225,9 @@ const cli = new UmacCommand( {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const notes = new Notes()
 
@@ -237,7 +237,7 @@ const cli = new UmacCommand( {
 			const target = argv.getCmdValues( CMD.OPEN ) || []
 
 			await notes.open( target.length > 0 ? target : undefined )
-			console.log( successStyle( `Apple Notes opened successfully` ) )
+			io.success( `Apple Notes opened successfully` )
 
 		}
 		// 2. OPEN NEW
@@ -246,75 +246,51 @@ const cli = new UmacCommand( {
 			const target = argv.getCmdValues( CMD.OPEN_NEW ) || []
 			// console.log( target )
 			await notes.openNew( target.length > 0 ? target : undefined )
-			console.log( successStyle( `New note created and brought to focus` ) )
+			io.success( `New note created and brought to focus` )
 
 		}
 		// 3. ADD NOTE
 		else if ( argv.existsCmd( CMD.ADD ) ) {
 
 			const target = argv.getCmdValues( CMD.ADD ) || []
-			if ( target.length === 0 ) {
+			if ( target.length === 0 )
+				throw new Error( `Please specify a note name or path. Example: notes add "Work" "Meeting Notes"` )
 
-				console.log( errorStyle( `Please specify a note name or path. Example: notes add "Work" "Meeting Notes"` ) )
-				return
-
-			}
 			await notes.add( target )
-			console.log( successStyle( `Note "${target.join( ' > ' )}" created successfully` ) )
+			io.success( `Note "${target.join( ' > ' )}" created successfully` )
 
 		}
 		// 4. REMOVE NOTE
 		else if ( argv.existsCmd( CMD.REMOVE ) ) {
 
 			const target = argv.getCmdValues( CMD.REMOVE ) || []
-			if ( target.length === 0 ) {
+			if ( target.length === 0 ) throw new Error( `Please specify a note name or path to remove.` )
 
-				console.log( errorStyle( `Please specify a note name or path to remove.` ) )
-				return
-
-			}
 			await notes.rm( target )
-			console.log( successStyle( `Note "${target.join( ' > ' )}" removed successfully` ) )
+			io.success( `Note "${target.join( ' > ' )}" removed successfully` )
 
 		}
 		// 5. ADD FOLDER
 		else if ( argv.existsCmd( CMD.ADD_FOLDER ) ) {
 
 			const target = argv.getCmdValues( CMD.ADD_FOLDER ) || []
-			if ( target.length === 0 ) {
+			if ( target.length === 0 ) throw new Error( `Please specify a folder name or nested path to create.` )
 
-				console.log( errorStyle( `Please specify a folder name or nested path to create.` ) )
-				return
-
-			}
 			await notes.addFolder( target )
-			console.log( successStyle( `Folder "${target.join( ' > ' )}" created successfully` ) )
+			io.success( `Folder "${target.join( ' > ' )}" created successfully` )
 
 		}
 		// 6. REMOVE FOLDER
 		else if ( argv.existsCmd( CMD.REMOVE_FOLDER ) ) {
 
 			const target = argv.getCmdValues( CMD.REMOVE_FOLDER ) || []
-			if ( target.length === 0 ) {
-
-				console.log( errorStyle( `Please specify a folder name or path to remove.` ) )
-				return
-
-			}
+			if ( target.length === 0 ) throw new Error( `Please specify a folder name or path to remove.` )
 
 			const onlyNotes = argv.existsFlag( 'only-notes' )
 			await notes.rmFolder( target, { onlyNotes } )
 
-			if ( onlyNotes ) {
-
-				console.log( successStyle( `Notes inside folder "${target.join( ' > ' )}" removed successfully` ) )
-
-			}
-			else {
-
-				console.log( successStyle( `Folder "${target.join( ' > ' )}" removed successfully` ) )
-
-			}
+			if ( onlyNotes ) io.success( `Notes inside folder "${target.join( ' > ' )}" removed successfully` )
+			else io.success( `Folder "${target.join( ' > ' )}" removed successfully` )
 
 		}
 		// 7. MOVE NOTE
@@ -323,15 +299,11 @@ const cli = new UmacCommand( {
 			const source = argv.getCmdValues( CMD.MOVE ) || []
 			const dest   = argv.getFlagValues( 'to' ) || argv.getFlagValues( 't' )
 
-			if ( source.length === 0 || !dest || dest.length === 0 ) {
-
-				console.log( errorStyle( `Please specify a note and a destination folder. Example: notes move "Note" --to "Folder"` ) )
-				return
-
-			}
+			if ( source.length === 0 || !dest || dest.length === 0 )
+				throw new Error( `Please specify a note and a destination folder. Example: notes move "Note" --to "Folder"` )
 
 			await notes.move( source, dest )
-			console.log( successStyle( `Note "${source.join( ' > ' )}" moved to "${dest.join( ' > ' )}" successfully` ) )
+			io.success( `Note "${source.join( ' > ' )}" moved to "${dest.join( ' > ' )}" successfully` )
 
 		}
 		// 8. RENAME NOTE / FOLDER
@@ -340,52 +312,40 @@ const cli = new UmacCommand( {
 			const target  = argv.getCmdValues( CMD.RENAME ) || []
 			const newName = argv.getFlagValue( 'name' ) || argv.getFlagValue( 'n' )
 
-			if ( target.length === 0 || !newName ) {
-
-				console.log( errorStyle( `Please specify a note or folder and a new name. Example: notes rename "Note" --name "New Name"` ) )
-				return
-
-			}
+			if ( target.length === 0 || !newName )
+				throw new Error( `Please specify a note or folder and a new name. Example: notes rename "Note" --name "New Name"` )
 
 			await notes.rename( target, newName )
-			console.log( successStyle( `"${target.join( ' > ' )}" renamed to "${newName}" successfully` ) )
+			io.success( `"${target.join( ' > ' )}" renamed to "${newName}" successfully` )
 
 		}
 		// 9. EXISTS CHECK
 		else if ( argv.existsCmd( CMD.EXISTS ) ) {
 
 			const target = argv.getCmdValues( CMD.EXISTS ) || []
-			if ( target.length === 0 ) {
-
-				console.log( errorStyle( `Please specify a note or folder path to check.` ) )
-				return
-
-			}
+			if ( target.length === 0 ) throw new Error( `Please specify a note or folder path to check.` )
 
 			const isNote   = await notes.exists( target )
 			const isFolder = !isNote && await notes.existsFolder( target )
 
-			if ( isNote ) {
+			if ( io.json ) {
 
-				console.log( infoStyle( [ 'Note:', `"${target.join( ' > ' )}" exists` ] ) )
-
-			}
-			else if ( isFolder ) {
-
-				console.log( infoStyle( [ 'Folder:', `"${target.join( ' > ' )}" exists` ] ) )
-
-			}
-			else {
-
-				console.log( infoStyle( [ 'Status:', `"${target.join( ' > ' )}" does not exist` ] ) )
+				io.data( {
+					target : target.join( ' > ' ),
+					exists : isNote || isFolder,
+					type   : isNote ? 'note' : isFolder ? 'folder' : undefined,
+				} )
 
 			}
+			else if ( isNote ) io.log( infoStyle( [ 'Note:', `"${target.join( ' > ' )}" exists` ] ) )
+			else if ( isFolder ) io.log( infoStyle( [ 'Folder:', `"${target.join( ' > ' )}" exists` ] ) )
+			else io.log( infoStyle( [ 'Status:', `"${target.join( ' > ' )}" does not exist` ] ) )
 
 		}
 		// 9. LIST / GET NOTES WITH FILTERS
 		else if ( argv.existsCmd( CMD.LIST ) ) {
 
-			const format = argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text'
+			const format = io.json ? 'json' : ( argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text' )
 
 			// Extraemos los valores de las banderas
 			const nameFilter   = argv.getFlagValues( 'name' ) || argv.getFlagValues( 'n' )
@@ -418,12 +378,12 @@ const cli = new UmacCommand( {
 
 			if ( format === 'json' ) {
 
-				console.log( JSON.stringify( allNotes ) )
+				io.data( allNotes )
 
 			}
 			else {
 
-				console.log( infoStyle( [ 'Total Notes:', `${allNotes.length}` ] ) )
+				io.log( infoStyle( [ 'Total Notes:', `${allNotes.length}` ] ) )
 
 				if ( allNotes.length === 0 ) return
 
@@ -443,7 +403,7 @@ const cli = new UmacCommand( {
 
 				} ).join( '\n\n' )
 
-				console.log( `\n${formattedList}\n` )
+				io.out( `\n${formattedList}\n` )
 
 			}
 

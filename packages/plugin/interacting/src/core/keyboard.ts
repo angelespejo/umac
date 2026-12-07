@@ -1,5 +1,8 @@
 
-import { exec } from '@umac-js/utils'
+import {
+	escapeAppleScript,
+	run,
+} from '@umac-js/utils'
 
 import {
 	Key,
@@ -27,15 +30,14 @@ export class Keyboard {
 	CODE = KEY_CODE
 	MODIFIERS = MODIFIERS
 
-	async #exec( cmd: string ) {
+	async #osascript( script: string ) {
 
-		const {
-			stderr,
-			stdout,
-		} = await exec( cmd )
+		const result = await run( 'osascript', [ '-e', script ] )
 
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || `osascript failed (exit ${result.code})` )
+
+		return result.stdout
 
 	}
 
@@ -55,13 +57,13 @@ export class Keyboard {
 
 		}
 		// console.log( KEY_CODE[value] )
-		await this.#exec( `osascript -e 'tell application "System Events" to key code ${KEY_CODE[value]}${mods}'` )
+		await this.#osascript( `tell application "System Events" to key code ${KEY_CODE[value]}${mods}` )
 
 	}
 
 	async write( value: string ) {
 
-		await this.#exec( `osascript -e 'tell application "System Events" to keystroke "${value}"'` )
+		await this.#osascript( `tell application "System Events" to keystroke "${escapeAppleScript( value )}"` )
 
 	}
 

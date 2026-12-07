@@ -7,6 +7,7 @@ import {
 	version,
 } from './const'
 import {
+	cliHardware,
 	cliReboot,
 	cliShutdown,
 	cliUpdate,
@@ -39,6 +40,7 @@ const cli = new UmacCommand( {
 			cliInfo.cmd,
 			cliPower.cmd,
 			cliTemperature.cmd,
+			cliHardware.cmd,
 		],
 	},
 	fn : async data => {
@@ -65,6 +67,8 @@ const cli = new UmacCommand( {
 			await cliPower.fn( data )
 		else if ( argv.existsCmd( cliTemperature.cmd.value ) )
 			await cliTemperature.fn( data )
+		else if ( argv.existsCmd( cliHardware.cmd.value ) )
+			await cliHardware.fn( data )
 		else console.log( getHelp() )
 
 	},

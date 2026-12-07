@@ -1,23 +1,191 @@
 const getValueAfter = ( arr: string[], target: string ) => {
 
-	try {
-
-		const index = arr.indexOf( target )
-		if ( index === -1 || index === arr.length - 1 ) return undefined
-		return arr[index + 1]
-
-	}
-	catch ( _e ) {
-
-		return undefined
-
-	}
+	const index = arr.indexOf( target )
+	if ( index === -1 || index === arr.length - 1 ) return undefined
+	return arr[index + 1]
 
 }
 
+/**
+ * Parses CLI arguments.
+ *
+ * Rules:
+ * - `--key=value` → flag with one value.
+ * - `--key a b` → flag with all the following tokens until the next flag.
+ * - `-k a` → same as above for short flags.
+ * - `--no-key` → flag `key` with value `false`.
+ * - `--` → the rest are literal positionals.
+ * - `-abc` → cluster of boolean flags `a`, `b` and `c`.
+ * - `-10` → positional (negative numbers are not flags).
+ *
+ * Values of flags are **never** returned as positionals, which is what makes
+ * `notes list --name open` list notes instead of running the `open` command.
+ */
 export class Argv {
 
-	constructor( public args: string[] ) {}
+	/** Raw arguments, as received. */
+	args        : string[]
+	/** Positional arguments (commands and their values), without flag values. */
+	positionals : string[] = []
+	/** Parsed flags: `key → values[]`. A boolean flag present has an empty array. */
+	flags = new Map<string, string[]>()
+
+	#booleanFlags : Set<string>
+
+	/**
+	 * Creates a parsed argument list.
+	 *
+	 * @param rawArgs      - Arguments to parse.
+	 * @param booleanFlags - Flags that never take values (e.g. `--json`). Without
+	 *                     this, a boolean flag followed by positionals would
+	 *                     consume them as values.
+	 */
+	constructor(
+		public rawArgs: string[],
+		booleanFlags: string[] = [],
+	) {
+
+		this.args          = rawArgs
+		this.#booleanFlags = new Set( booleanFlags )
+		this.#parse( rawArgs )
+
+	}
+
+	#isFlagToken( value: string ): boolean {
+
+		if ( !value.startsWith( '-' ) || value === '-' ) return false
+		if ( value.startsWith( '--' ) ) return value.length > 2
+		// Negative numbers are values, not flags.
+		return !/^-\d/.test( value )
+
+	}
+
+	#add( key: string, values: string[] ) {
+
+		if ( !key ) return
+		const prev = this.flags.get( key )
+		if ( prev ) prev.push( ...values )
+		else this.flags.set( key, [ ...values ] )
+
+	}
+
+	#greedy( index: number, args: string[] ) {
+
+		const values: string[] = []
+		let i                  = index + 1
+
+		while ( i < args.length && args[i] !== '--' && !this.#isFlagToken( args[i] ) ) {
+
+			values.push( args[i] )
+			i++
+
+		}
+
+		return {
+			values,
+			end : i - 1,
+		}
+
+	}
+
+	#parse( args: string[] ) {
+
+		let endOfFlags = false
+
+		for ( let i = 0; i < args.length; i++ ) {
+
+			const arg = args[i]
+
+			if ( !endOfFlags && arg === '--' ) {
+
+				endOfFlags = true
+				continue
+
+			}
+
+			if ( endOfFlags || !this.#isFlagToken( arg ) ) {
+
+				this.positionals.push( arg )
+				continue
+
+			}
+
+			i = arg.startsWith( '--' )
+				? this.#parseLong( arg, i, args )
+				: this.#parseShort( arg, i, args )
+
+		}
+
+	}
+
+	#parseLong( arg: string, index: number, args: string[] ): number {
+
+		const body = arg.slice( 2 )
+		const eq   = body.indexOf( '=' )
+
+		if ( eq !== -1 ) {
+
+			this.#add( body.slice( 0, eq ), [ body.slice( eq + 1 ) ] )
+			return index
+
+		}
+
+		if ( body.startsWith( 'no-' ) && body.length > 3 ) {
+
+			this.#add( body.slice( 3 ), [ 'false' ] )
+			return index
+
+		}
+
+		if ( this.#booleanFlags.has( body ) ) {
+
+			this.#add( body, [] )
+			return index
+
+		}
+
+		const {
+			values, end,
+		} = this.#greedy( index, args )
+		this.#add( body, values )
+		return end
+
+	}
+
+	#parseShort( arg: string, index: number, args: string[] ): number {
+
+		const body = arg.slice( 1 )
+		const eq   = body.indexOf( '=' )
+
+		if ( eq !== -1 ) {
+
+			this.#add( body.slice( 0, eq ), [ body.slice( eq + 1 ) ] )
+			return index
+
+		}
+
+		if ( body.length === 1 ) {
+
+			if ( this.#booleanFlags.has( body ) ) {
+
+				this.#add( body, [] )
+				return index
+
+			}
+
+			const {
+				values, end,
+			} = this.#greedy( index, args )
+			this.#add( body, values )
+			return end
+
+		}
+
+		// Cluster of boolean flags: -abc
+		for ( const key of body ) this.#add( key, [] )
+		return index
+
+	}
 
 	/**
 	 * Checks if the number of options is less than or equal to 2.
@@ -42,33 +210,14 @@ export class Argv {
 	}
 
 	/**
-	 * Retrieves the value of a command based on the provided key.
-	 * Supports formats like `--key=value` and `--key value`.
+	 * Retrieves the value of a flag based on the provided key.
 	 *
-	 * @param   {string}             key - The command key to search for.
-	 * @returns {string | undefined}     The command value if found, otherwise undefined.
+	 * @param   {string}             key - The flag key to search for.
+	 * @returns {string | undefined}     The first value if found, otherwise undefined.
 	 */
 	getCmd( key: string ): string | undefined {
 
-		const flags = this.args
-		for ( let i = 0; i < flags.length; i++ ) {
-
-			const flag = flags[i]
-
-			if ( flag.startsWith( `${key}=` ) ) {
-
-				return flag.split( '=' )[1]
-
-			}
-
-			if ( flag === key && flags[i + 1] && !flags[i + 1].startsWith( '-' ) ) {
-
-				return flags[i + 1]
-
-			}
-
-		}
-		return undefined
+		return this.value( key )
 
 	}
 
@@ -76,39 +225,15 @@ export class Argv {
 	 * Retrieves multiple values for a command based on the provided key.
 	 *
 	 * @param   {string}               key - The command key to search for.
-	 * @returns {string[] | undefined}     Array of command values if found, otherwise undefined.
+	 * @returns {string[] | undefined}     Values after the command, if any.
 	 */
 	getCmdValues( key: string ): string[] | undefined {
 
-		let values: string[] = []
-		const flags          = this.args
+		const index = this.positionals.indexOf( key )
+		if ( index === -1 ) return undefined
 
-		for ( let i = 0; i < flags.length; i++ ) {
-
-			const flag = flags[i]
-
-			if ( flag.startsWith( `${key}=` ) ) {
-
-				values = flag.split( '=' )[1].split( ',' )
-				break
-
-			}
-
-			if ( flag === key ) {
-
-				for ( let j = i + 1; j < flags.length; j++ ) {
-
-					if ( flags[j].startsWith( '-' ) ) break
-					values.push( flags[j] )
-
-				}
-				break
-
-			}
-
-		}
-
-		return values.length > 0 ? values : undefined
+		const values = this.positionals.slice( index + 1 )
+		return values.length ? values : undefined
 
 	}
 
@@ -119,18 +244,18 @@ export class Argv {
 	 */
 	existsPositional(): boolean {
 
-		return this.getPositional().length > 0
+		return this.positionals.length > 0
 
 	}
 
 	/**
-	 * Retrieves all positional arguments (those not prefixed with `-`).
+	 * Retrieves all positional arguments (flags and their values excluded).
 	 *
 	 * @returns {string[]} Array of positional arguments.
 	 */
 	getPositional(): string[] {
 
-		return this.args.filter( arg => !arg.startsWith( '-' ) )
+		return [ ...this.positionals ]
 
 	}
 
@@ -142,21 +267,20 @@ export class Argv {
 	 */
 	getPositionalAt( position: number ): string | undefined {
 
-		return this.getPositional()[position]
+		return this.positionals[position]
 
 	}
 
 	getPositionalAfter( value: string ): string | undefined {
 
-		return getValueAfter( this.getPositional(), value )
+		return getValueAfter( this.positionals, value )
 
 	}
 
 	getCmds( ): string[] | undefined {
 
-		const res = this.args.filter( d => !d.startsWith( '-' ) )
-		if ( !res.length ) return undefined
-		return res
+		if ( !this.positionals.length ) return undefined
+		return [ ...this.positionals ]
 
 	}
 
@@ -168,7 +292,42 @@ export class Argv {
 	 */
 	existsCmd( cmd: string ): boolean {
 
-		return this.args.includes( cmd )
+		return this.positionals.includes( cmd )
+
+	}
+
+	/**
+	 * Checks if a flag is present (`--foo`, `-f`, `--foo=bar`, `--no-foo`).
+	 *
+	 * @param key
+	 */
+	has( key: string ): boolean {
+
+		return this.flags.has( key )
+
+	}
+
+	/**
+	 * Returns the first value of a flag.
+	 *
+	 * @param key
+	 */
+	value( key: string ): string | undefined {
+
+		return this.flags.get( key )?.[0]
+
+	}
+
+	/**
+	 * Returns all values of a flag, or `undefined` when the flag is absent or
+	 * has no values.
+	 *
+	 * @param key
+	 */
+	values( key: string ): string[] | undefined {
+
+		const values = this.flags.get( key )
+		return values && values.length ? [ ...values ] : undefined
 
 	}
 
@@ -180,8 +339,7 @@ export class Argv {
 	 */
 	getFlagValue( key: string ): string | undefined {
 
-		const flagLine = key.length === 1 ? '-' : '--'
-		return this.getCmd( `${flagLine}${key}` )
+		return this.value( key )
 
 	}
 
@@ -193,8 +351,7 @@ export class Argv {
 	 */
 	getFlagValues( key: string ): string[] | undefined {
 
-		const flagLine = key.length === 1 ? '-' : '--'
-		return this.getCmdValues( `${flagLine}${key}` )
+		return this.values( key )
 
 	}
 
@@ -206,8 +363,7 @@ export class Argv {
 	 */
 	existsFlag( key: string ): boolean {
 
-		const flagLine = key.length === 1 ? '-' : '--'
-		return this.args.includes( `${flagLine}${key}` )
+		return this.has( key )
 
 	}
 

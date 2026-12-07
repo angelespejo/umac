@@ -1,51 +1,13 @@
 /* eslint-disable jsdoc/require-returns */
-import { spawn } from 'node:child_process'
+import { run } from '@umac-js/utils'
 
 class ShortcutsSuper {
 
-	protected async _exec( cmd: string ) {
+	protected async _exec( bin: string, args: string[] ) {
 
-		return new Promise<string>( ( resolve, reject ) => {
-
-			const child = spawn( '/bin/sh', [ '-c', cmd ], {
-				stdio : [
-					'ignore',
-					'pipe',
-					'pipe',
-				],
-			} )
-
-			let stdout = '',
-				stderr = ''
-
-			child.stdout.on( 'data', data => {
-
-				stdout += data.toString()
-
-			} )
-			child.stderr.on( 'data', data => {
-
-				stderr += data.toString()
-
-			} )
-
-			child.on( 'error', reject )
-			child.on( 'close', code => {
-
-				if ( code === 0 ) resolve( stdout.trim() )
-				else reject( new Error( stderr.trim() || `Command exited with code ${code}` ) )
-
-			} )
-
-		} )
-
-	}
-
-	protected _escape( value: string ) {
-
-		return value
-			.replace( /\\/g, '\\\\' )
-			.replace( /"/g, '\\"' )
+		const result = await run( bin, args )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `${bin} ${args.join( ' ' )} failed (exit ${result.code})` )
+		return result.stdout.trim()
 
 	}
 
@@ -107,25 +69,13 @@ export class Shortcuts extends ShortcutsSuper {
 
 		const cmdParts = [ 'shortcuts', 'list' ]
 
-		if ( options.folders ) {
+		if ( options.folders ) cmdParts.push( '--folders' )
 
-			cmdParts.push( '--folders' )
+		if ( options.folder ) cmdParts.push( '--folder-name', options.folder )
 
-		}
+		if ( options.identifiers ) cmdParts.push( '--show-identifiers' )
 
-		if ( options.folder ) {
-
-			cmdParts.push( '--folder-name', `"${this._escape( options.folder )}"` )
-
-		}
-
-		if ( options.identifiers ) {
-
-			cmdParts.push( '--show-identifiers' )
-
-		}
-
-		const raw = await this._exec( cmdParts.join( ' ' ) )
+		const raw = await this._exec( 'shortcuts', cmdParts.slice( 1 ) )
 		if ( !raw ) return []
 
 		const lines = raw.split( '\n' )
@@ -169,31 +119,15 @@ export class Shortcuts extends ShortcutsSuper {
 
 		if ( !name ) return this.#setResult( this.CODE.ERROR_NONE_TARGET )
 
-		const cmdParts = [
-			'shortcuts',
-			'run',
-			`"${this._escape( name )}"`,
-		]
+		const cmdParts = [ 'run', name ]
 
-		if ( options.input ) {
+		if ( options.input ) cmdParts.push( '--input-path', options.input )
 
-			cmdParts.push( '--input-path', `"${this._escape( options.input )}"` )
+		if ( options.output ) cmdParts.push( '--output-path', options.output )
 
-		}
+		if ( options.outputType ) cmdParts.push( '--output-type', options.outputType )
 
-		if ( options.output ) {
-
-			cmdParts.push( '--output-path', `"${this._escape( options.output )}"` )
-
-		}
-
-		if ( options.outputType ) {
-
-			cmdParts.push( '--output-type', this._escape( options.outputType ) )
-
-		}
-
-		const raw = await this._exec( cmdParts.join( ' ' ) )
+		const raw = await this._exec( 'shortcuts', cmdParts )
 		this.#setResult( raw )
 
 		return raw || this.CODE.SUCCESS
@@ -213,7 +147,7 @@ export class Shortcuts extends ShortcutsSuper {
 
 		if ( !name ) return this.#setResult( this.CODE.ERROR_NONE_TARGET )
 
-		const raw = await this._exec( `shortcuts view "${this._escape( name )}"` )
+		const raw = await this._exec( 'shortcuts', [ 'view', name ] )
 		this.#setResult( raw )
 
 		return raw || this.CODE.SUCCESS
@@ -230,7 +164,7 @@ export class Shortcuts extends ShortcutsSuper {
 	 */
 	async open() {
 
-		await this._exec( 'open -a Shortcuts' )
+		await this._exec( 'open', [ '-a', 'Shortcuts' ] )
 		return this.CODE.SUCCESS
 
 	}

@@ -1,6 +1,6 @@
 import {
-	errorStyle,
 	infoStyle,
+	type CliIO,
 } from '@umac-js/utils'
 
 import { CliCore }  from './_shared'
@@ -13,31 +13,31 @@ import {
 
 const power = new Power()
 
-const printBattery = ( battery: BatteryInfo ) => {
+const printBattery = ( battery: BatteryInfo, io: CliIO ) => {
 
 	const parts = [ `${battery.percent}%`, battery.state ]
 	if ( battery.remaining ) parts.push( `${battery.remaining} remaining` )
 	if ( battery.source ) parts.push( battery.source )
-	console.log( infoStyle( [ 'Battery', parts.join( ' · ' ) ] ) )
+	io.log( infoStyle( [ 'Battery', parts.join( ' · ' ) ] ) )
 
 }
 
-const printCycles = ( cycles: CyclesInfo ) => {
+const printCycles = ( cycles: CyclesInfo, io: CliIO ) => {
 
 	const parts = [ `${cycles.cycleCount} cycles`, cycles.condition ]
 	if ( cycles.healthPercent !== null ) parts.push( `${cycles.healthPercent}% health` )
-	console.log( infoStyle( [ 'Cycles', parts.join( ' · ' ) ] ) )
+	io.log( infoStyle( [ 'Cycles', parts.join( ' · ' ) ] ) )
 
 }
 
-const printCharger = ( charger: ChargerInfo ) => {
+const printCharger = ( charger: ChargerInfo, io: CliIO ) => {
 
 	const parts = charger.connected
 		? [ charger.name || 'Connected' ]
 		: [ 'Not connected' ]
 	if ( charger.connected && charger.watts ) parts.push( `${charger.watts}W` )
 	if ( charger.connected && charger.charging ) parts.push( 'charging' )
-	console.log( infoStyle( [ 'Charger', parts.join( ' · ' ) ] ) )
+	io.log( infoStyle( [ 'Charger', parts.join( ' · ' ) ] ) )
 
 }
 
@@ -78,38 +78,31 @@ export const cliPower: CliCore = {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
-		const format   = argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text'
+		const format   = io.json ? 'json' : ( argv.getFlagValue( 'res' ) || argv.getFlagValue( 'r' ) || 'text' )
 		const hasFlags = argv.existsFlag( 'battery' ) || argv.existsFlag( 'cycles' ) || argv.existsFlag( 'charger' )
 
-		try {
+		const battery = hasFlags && !argv.existsFlag( 'battery' ) ? null : await power.battery()
+		const cycles  = hasFlags && !argv.existsFlag( 'cycles' ) ? null : await power.cycles()
+		const charger = hasFlags && !argv.existsFlag( 'charger' ) ? null : await power.charger()
 
-			const battery = hasFlags && !argv.existsFlag( 'battery' ) ? null : await power.battery()
-			const cycles  = hasFlags && !argv.existsFlag( 'cycles' ) ? null : await power.cycles()
-			const charger = hasFlags && !argv.existsFlag( 'charger' ) ? null : await power.charger()
+		if ( format === 'json' ) {
 
-			if ( format === 'json' ) {
-
-				console.log( JSON.stringify( {
-					battery,
-					cycles,
-					charger,
-				}, null, 2 ) )
-				return
-
-			}
-
-			if ( battery ) printBattery( battery )
-			if ( cycles ) printCycles( cycles )
-			if ( charger ) printCharger( charger )
+			io.data( {
+				battery,
+				cycles,
+				charger,
+			} )
+			return
 
 		}
-		catch ( e ) {
 
-			console.log( errorStyle( ( e as Error ).message ) )
-
-		}
+		if ( battery ) printBattery( battery, io )
+		if ( cycles ) printCycles( cycles, io )
+		if ( charger ) printCharger( charger, io )
 
 	},
 }

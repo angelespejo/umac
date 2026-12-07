@@ -6,6 +6,17 @@ import {
 
 export const versionOut = ( v: string ) => `${bold( 'Version' )} ${dim( v )}`
 
+// Built from its char code to keep the `no-control-regex` rule happy.
+const ANSI_RE = new RegExp( `${String.fromCharCode( 27 )}\\[[0-9;]*m`, 'g' )
+
+/**
+ * Length of a string ignoring ANSI escape sequences.
+ *
+ * @param   {string} value - String that may contain ANSI escapes.
+ * @returns {number}       Visible length.
+ */
+export const visibleLength = ( value: string ) => value.replace( ANSI_RE, '' ).length
+
 export type HelpOptsCmd = {
 	desc     : string
 	helpURL? : string
@@ -68,12 +79,12 @@ export const helpOut = ( opts: HelpOpts, cmdUsage?: string[] ) => {
 
 		if ( !items.length ) return ''
 
-		const maxLength = Math.max( ...items.map( ( { value } ) => value.length ) )
+		const maxLength = Math.max( ...items.map( ( { value } ) => visibleLength( value ) ) )
 
 		return items
 			.map( ( {
 				value, desc,
-			} ) => `${padding}${value.padEnd( maxLength + 4 )}${desc}` )
+			} ) => `${padding}${value}${' '.repeat( maxLength - visibleLength( value ) + 4 )}${desc}` )
 			.join( '\n' )
 
 	}

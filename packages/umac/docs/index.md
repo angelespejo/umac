@@ -8,6 +8,26 @@ umac [option/s] [--flags/s]
 umac [option/s] [--flags/s] --help
 ```
 
+### Global flags
+
+These flags work with every command:
+
+| Flag | Description |
+|---|---|
+| `--json` | Machine-readable JSON output. Disables colors and interactive prompts |
+| `-q, --quiet` | Hide informational output |
+| `-y, --yes` | Skip confirmation prompts |
+| `--no-color` | Disable ANSI colors |
+| `--debug` | Show debug information, including the `stderr` of executed commands |
+
+```bash
+# Script-friendly output
+umac disk space --json | jq
+
+# Non-interactive destructive actions
+umac cache rm --all --yes
+```
+
 With **umac** you can do many different things. The idea could be to add more and more, who knows 😎
 
 Here is a list of how to use **umac** 
@@ -70,11 +90,11 @@ umac app undev
 Change status for no identificated apps
 
 ```bash
-umac app dev --enable
+umac app undev --enable
 ```
 
 ```bash
-umac app dev --disable
+umac app undev --disable
 ```
 
 #### Close
@@ -135,10 +155,35 @@ umac cache open
 
 #### Remove
 
-Remove macOS cache from a list.
+Remove macOS cache entries (or all of them).
 
 ```bash
+# Select an entry interactively
 umac cache rm
+
+# Remove specific entries
+umac cache rm com.apple.Safari com.apple.dt.Xcode
+
+# Remove everything (confirmation can be skipped with --yes)
+umac cache rm --all
+```
+
+#### List
+
+Show cache entries sorted by size (largest first).
+
+```bash
+umac cache list
+# or
+umac cache list --json
+```
+
+#### DNS
+
+Flush the DNS cache (requires `sudo`).
+
+```bash
+umac cache dns
 ```
 
 ### Open
@@ -824,6 +869,48 @@ View a shortcut in the Shortcuts app.
 
 ```bash
 umac shortcuts view "My Shortcut"
+```
+
+### Doctor
+
+Check the `umac` environment and macOS permissions.
+
+```bash
+umac doctor --help
+```
+
+> ℹ️  You can also use [umac/doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor) independently.
+
+#### Check
+
+Run every check (environment, permissions, security and umac).
+
+```bash
+umac doctor
+```
+
+#### JSON
+
+Machine-readable output, useful for CI.
+
+```bash
+umac doctor --json
+```
+
+#### Only a group
+
+```bash
+umac doctor --only permissions
+# or
+umac doctor --only environment
+```
+
+#### Fix
+
+Open the System Settings pane for every failed check.
+
+```bash
+umac doctor --fix
 ```
 
 ## ☑️ TO DO

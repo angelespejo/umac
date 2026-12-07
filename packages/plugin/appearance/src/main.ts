@@ -80,7 +80,9 @@ const cli = new UmacCommand( {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const theme = new Appearance( )
 
@@ -96,7 +98,8 @@ const cli = new UmacCommand( {
 
 			const status = await theme.darkmode.getStatus()
 
-			console.log( infoStyle( [ `Dark Mode:`, `${status ? underline( 'enabled' ) : underline( 'disabled' )}` ] ) )
+			if ( io.json ) io.data( { darkMode: status } )
+			else io.log( infoStyle( [ `Dark Mode:`, `${status ? underline( 'enabled' ) : underline( 'disabled' )}` ] ) )
 
 		}
 		else if ( argv.existsCmd( 'color' ) ) {
@@ -122,8 +125,16 @@ const cli = new UmacCommand( {
 
 			if ( argv.existsFlag( 'reload' ) || argv.existsFlag( 'r' ) ) await theme.reloadFinder()
 
-			console.log( infoStyle( [ `Color Accent:`, colored( accent ) ] ) )
-			console.log( infoStyle( [ `Color Highlight:`, colored( highlight ) ] ) )
+			if ( io.json ) io.data( {
+				accent,
+				highlight,
+			} )
+			else {
+
+				io.log( infoStyle( [ `Color Accent:`, colored( accent ) ] ) )
+				io.log( infoStyle( [ `Color Highlight:`, colored( highlight ) ] ) )
+
+			}
 
 		}
 

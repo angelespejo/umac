@@ -1,4 +1,4 @@
-import { exec } from '@umac-js/utils'
+import { run } from '@umac-js/utils'
 
 export class DarkMode {
 
@@ -8,21 +8,17 @@ export class DarkMode {
 
 	async #getOSAProperties() {
 
-		const {
-			stdout, stderr,
-		} = await exec( `osascript -e 'tell application "${this.#app}" to get ${this.#property} of ${this.#target}'` )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString().trim() === 'true' ? true : false
+		const result = await run( 'osascript', [ '-e', `tell application "${this.#app}" to get ${this.#property} of ${this.#target}` ] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `osascript failed (exit ${result.code})` )
+		return result.stdout.trim() === 'true'
 
 	}
 
 	async #setOSAProperties( value: boolean ) {
 
-		const {
-			stdout, stderr,
-		} =  await exec( `osascript -e 'tell application "${this.#app}" to set ${this.#property} of ${this.#target} to ${value}'` )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout
+		const result = await run( 'osascript', [ '-e', `tell application "${this.#app}" to set ${this.#property} of ${this.#target} to ${value}` ] )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `osascript failed (exit ${result.code})` )
+		return result.stdout
 
 	}
 

@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { run } from '@umac-js/utils'
 
 import { execute } from './_shared'
 
@@ -25,31 +25,12 @@ export class Clipboard {
 	 * @example
 	 * await clipboard.write( 'Hello world!' )
 	 */
-	write( text: string ): Promise<void> {
+	async write( text: string ): Promise<void> {
 
-		return new Promise( ( resolve, reject ) => {
+		const result = await run( 'pbcopy', [], { input: text } )
 
-			const child = spawn( 'pbcopy' )
-
-			let stderr = ''
-			child.stderr.on( 'data', data => {
-
-				stderr += data.toString()
-
-			} )
-
-			child.on( 'error', reject )
-			child.on( 'close', code => {
-
-				if ( code === 0 ) resolve()
-				else reject( new Error( stderr.trim() || `Command exited with code ${code}` ) )
-
-			} )
-
-			child.stdin.write( text )
-			child.stdin.end()
-
-		} )
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || `pbcopy failed (exit ${result.code})` )
 
 	}
 

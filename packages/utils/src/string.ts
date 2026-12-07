@@ -1,6 +1,7 @@
 import { matcher } from 'matcher'
 
 import {
+	existsFile,
 	isPath,
 	readFile,
 } from './sys'
@@ -111,8 +112,8 @@ export const getInputString = async ( input: string ) => {
 
 	const type = getStringType( input )
 
-	if ( type === 'path' ) return await readFile( input, 'utf-8' )
 	if ( type === 'url' ) return await fetch2string( input )
+	if ( type === 'path' || await existsFile( input ) ) return await readFile( input, 'utf-8' )
 	return input
 
 }

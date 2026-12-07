@@ -12,11 +12,28 @@ export class Run {
 
 	}
 
-	async #exec( cmd: string ) {
+	/**
+	 * Runs a binary with the current terminal and waits for it to finish.
+	 *
+	 * @param   {string}          bin  - Binary to run.
+	 * @param   {string[]}        args - Arguments passed as an array, never through a shell.
+	 * @returns {Promise<number>}      - The exit code of the process.
+	 */
+	async #exec( bin: string, args: string[] ): Promise<number> {
 
-		await spawn( cmd, {
-			shell : true,
-			stdio : 'inherit',
+		return new Promise( ( resolve, reject ) => {
+
+			const child = spawn( bin, args, { stdio: 'inherit' } )
+
+			child.on( 'error', reject )
+			child.on( 'close', code => {
+
+				const exitCode = code ?? 1
+				if ( exitCode !== 0 ) process.exitCode = exitCode
+				resolve( exitCode )
+
+			} )
+
 		} )
 
 	}
@@ -24,15 +41,14 @@ export class Run {
 	async python( input: string ) {
 
 		const code = await this.#getInput( input )
-		return await this.#exec( `python3 -c ${JSON.stringify( code )}` )
+		return await this.#exec( 'python3', [ '-c', code ] )
 
 	}
 
 	async node( input: string ) {
 
 		const code = await this.#getInput( input )
-
-		return await this.#exec( `node -e ${JSON.stringify( code )}` )
+		return await this.#exec( 'node', [ '-e', code ] )
 
 	}
 
@@ -46,14 +62,14 @@ export class Run {
 	async bash( input: string ) {
 
 		const code = await this.#getInput( input )
-		return await this.#exec( `bash -c ${JSON.stringify( code )}` )
+		return await this.#exec( 'bash', [ '-c', code ] )
 
 	}
 
 	async osascript( input: string ) {
 
 		const code = await this.#getInput( input )
-		return await this.#exec( `osascript -e ${JSON.stringify( code )}` )
+		return await this.#exec( 'osascript', [ '-e', code ] )
 
 	}
 

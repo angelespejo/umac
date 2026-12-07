@@ -2,6 +2,7 @@ import { infoStyle } from '@umac-js/utils'
 
 import { CliCore } from './_shared'
 import { Core }    from './core'
+import { Info }    from './info'
 
 export * from './core'
 
@@ -29,13 +30,25 @@ export const cliUpdate: CliCore = {
 			},
 		],
 	},
-	fn : async ( { argv } ) => {
+	fn : async ( {
+		argv, io,
+	} ) => {
 
 		const install = argv.existsFlag( 'install' ) || argv.existsFlag( 'i' )
 		const history = argv.existsFlag( 'history' ) || argv.existsFlag( 'h' )
 
-		if ( history ) return console.log( await sys.getUpdateHistory( ) )
-		console.log( install ? await sys.update() : await sys.getUpdate( ) )
+		if ( history ) {
+
+			const result = await sys.getUpdateHistory( )
+			if ( io.json ) io.data( { history: result } )
+			else io.out( result )
+			return
+
+		}
+
+		const result = install ? await sys.update() : await sys.getUpdate( )
+		if ( io.json ) io.data( { output: result } )
+		else io.out( result )
 
 	},
 }
@@ -45,7 +58,10 @@ export const cliShutdown: CliCore = {
 		value : CMD.SHUTDOWN.join( ', ' ),
 	},
 
-	fn : async () => {
+	fn : async ( { io } ) => {
+
+		const ok = await io.confirm( 'Shut down the system now?' )
+		if ( !ok ) return
 
 		await sys.shutdown()
 
@@ -57,7 +73,10 @@ export const cliReboot: CliCore = {
 		desc  : 'Reboot system',
 		value : CMD.REBOOT.join( ', ' ),
 	},
-	fn : async () => {
+	fn : async ( { io } ) => {
+
+		const ok = await io.confirm( 'Reboot the system now?' )
+		if ( !ok ) return
 
 		await sys.reboot()
 
@@ -69,9 +88,59 @@ export const cliVersion: CliCore = {
 		desc  : 'Show system version',
 		value : CMD.VERSION.join( ', ' ),
 	},
-	fn : async () => {
+	fn : async ( { io } ) => {
 
-		console.log( infoStyle( [ 'System Version\n', '\n' + ( await sys.getVersion() ) ] ) )
+		const current = await sys.getVersion()
+
+		if ( io.json ) io.data( { version: current } )
+		else io.log( infoStyle( [ 'System Version\n', '\n' + current ] ) )
+
+	},
+}
+
+export const cliHardware: CliCore = {
+	cmd : {
+		desc  : 'Show hardware information',
+		value : 'hardware',
+		flags : [
+			{
+				value : '-r, --res',
+				desc  : 'Output format: "text" (default) or "json"',
+			},
+		],
+		examples : [
+			{
+				value : '$0 hardware',
+				desc  : 'Show hardware information',
+			},
+			{
+				value : '$0 hardware --res=json',
+				desc  : 'Show hardware information as JSON',
+			},
+		],
+	},
+	fn : async ( {
+		argv, io,
+	} ) => {
+
+		const format = ( io.json || argv.getFlagValue( 'res' ) === 'json' ) ? 'json' : 'raw'
+		const res    = await new Info().get( [ 'Hardware' ], format )
+
+		if ( format === 'json' ) {
+
+			try {
+
+				io.data( JSON.parse( res ) )
+
+			}
+			catch {
+
+				io.data( res )
+
+			}
+
+		}
+		else io.out( res )
 
 	},
 }

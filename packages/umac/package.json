@@ -58,6 +58,7 @@
 		"@umac-js/cache": "workspace:*",
 		"@umac-js/desktop": "workspace:*",
 		"@umac-js/disk": "workspace:*",
+		"@umac-js/doctor": "workspace:*",
 		"@umac-js/finder": "workspace:*",
 		"@umac-js/interacting": "workspace:*",
 		"@umac-js/messages": "workspace:*",

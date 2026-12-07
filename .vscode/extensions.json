@@ -1,6 +1,5 @@
 {
 	"recommendations": [
-		"shd101wyy.markdown-preview-enhanced",
 		"dbaeumer.vscode-eslint",
 		"christian-kohler.npm-intellisense",
 		"redhat.vscode-yaml",

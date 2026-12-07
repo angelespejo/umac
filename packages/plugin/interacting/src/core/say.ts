@@ -1,44 +1,16 @@
-// import {
-// 	catchError,
-// 	runJXA,
-// } from '@umac-js/utils'
-
-import { execute } from './_shared'
+import { run } from '@umac-js/utils'
 
 export class Say {
 
 	async run( text: string ) {
 
-		return await execute( `say "${text}"` )
-		// const [ _e, res ] = await catchError( ( async () => {
+		const result = await run( 'say', [ text ] )
 
-		// 	return await runJXA<string>(
-		// 		text => {
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || `say failed (exit ${result.code})` )
 
-		// 			try {
-
-		// 				// @ts-ignore
-		// 				const app                    = Application.currentApplication()
-		// 				app.includeStandardAdditions = true
-
-		// 				return app.say( text )
-
-		// 			}
-		// 			catch ( _e ) {
-
-		// 				return undefined
-
-		// 			}
-
-		// 		},
-		// 		text,
-		// 	)
-
-		// } )() )
-
-		// return res
+		return result.stdout
 
 	}
 
 }
-

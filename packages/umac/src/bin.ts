@@ -6,7 +6,7 @@ import { updater } from './up'
 const run = async ( ) => {
 
 	await cli.run()
-	await updater()
+	await updater().catch( () => {} )
 
 }
 

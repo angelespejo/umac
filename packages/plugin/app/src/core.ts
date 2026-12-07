@@ -1,54 +1,46 @@
 import {
-	exec,
+	commandExists,
 	getBaseName,
+	getHomeDir,
 	getMatch,
+	joinPath,
 	PATH,
 	promptMultipleSelect,
+	readDir,
+	run,
+	runInteractive,
+	sh,
 } from '@umac-js/utils'
+
+const runChecked = async ( bin: string, args: string[] ) => {
+
+	const result = await run( bin, args )
+	if ( result.failed ) throw new Error( result.stderr.trim() || `${bin} ${args.join( ' ' )} failed (exit ${result.code})` )
+	return result.stdout
+
+}
 
 export class Brew {
 
-	async #exec( cmd: string ) {
-
-		const {
-			stderr,
-			stdout,
-		} = await exec( cmd )
-
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
 	async exists(): Promise<boolean> {
 
-		try {
-
-			const result = await this.#exec( 'which brew' )
-			return result !== ''
-
-		}
-		catch ( _e ) {
-
-			return false
-
-		}
+		return await commandExists( 'brew' )
 
 	}
 
 	async install() {
 
-		const installCommand = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
-		return await this.#exec( installCommand )
+		// The official installer is a shell pipeline: the shell is required here.
+		const result = await sh( 'NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' )
+		if ( result.failed ) throw new Error( result.stderr.trim() || 'Homebrew installation failed' )
+		return result.stdout
 
 	}
 
-	async execCmd( cmd: string ) {
+	async execCmd( args: string[] ) {
 
-		const exists = await this.exists()
-		if ( !exists ) await this.install()
-
-		return await this.#exec( `brew ${cmd}` )
+		if ( !( await this.exists() ) ) await this.install()
+		return await runChecked( 'brew', args )
 
 	}
 
@@ -57,58 +49,44 @@ export class Brew {
 export class Apps {
 
 	#brew = new Brew()
-	async #exec( cmd: string ) {
 
-		const {
-			stderr,
-			stdout,
-		} = await exec( cmd )
+	async #osascript( script: string ) {
 
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
+		return ( await runChecked( 'osascript', [ '-e', script ] ) ).trim()
 
 	}
 
 	async getOpenApps() {
 
-		const res = await this.#exec( 'osascript -e \'tell application "System Events" to get name of (processes where background only is true)\'' )
+		const backgroundApps = ( await this.#osascript( 'tell application "System Events" to get name of (processes where background only is true)' ) )
+			.split( ', ' )
+			.map( app => app.trim() )
 
-		const backgroundApps = res.split( ', ' ).map( app => app.trim() )
+		const foregroundApps = ( await this.#osascript( 'tell application "System Events" to get name of (processes where background only is false)' ) )
+			.split( ', ' )
+			.map( app => app.trim() )
 
-		const allApps = await this.#exec( 'osascript -e \'tell application "System Events" to get name of (processes where background only is false)\'' )
+		const all      = await this.getAll()
+		const included = all.filter( d => [ ...backgroundApps, ...foregroundApps ].includes( d.name ) )
 
-		const foregroundApps = allApps.split( ', ' ).map( app => app.trim() )
-		const all            = await this.getAll()
-		const included       = ( all ).filter( d => [ ...backgroundApps, ...foregroundApps ].includes( d.name ) )
-		console.debug( {
-			all,
-			backgroundApps,
-			foregroundApps,
-			included,
-		} )
-		const apps = included.map( app => {
-
-			return {
-				value      : app.name,
-				path       : app.path,
-				background : backgroundApps.includes( app.name ),
-			}
-
-		} )
-
-		return apps
+		return included.map( app => ( {
+			value      : app.name,
+			path       : app.path,
+			background : backgroundApps.includes( app.name ),
+		} ) )
 
 	}
 
 	async askClose( onClose?: ( app: string ) => Promise<unknown> ) {
 
-		const openApps = await this.getOpenApps()
-
+		const openApps  = await this.getOpenApps()
 		const closeApps = await promptMultipleSelect( 'Select app to be closed', openApps.map( d => d.value ) )
+
 		if ( !closeApps.length ) return false
+
 		for ( const app of closeApps ) {
 
-			await this.#exec( `killall "${app}"` )
+			await run( 'killall', [ app ] )
 			onClose?.( app )
 
 		}
@@ -119,13 +97,14 @@ export class Apps {
 
 	async close( pattern: string[], onClose?: ( app: string ) => Promise<unknown> ) {
 
-		const openApps = await this.getOpenApps()
+		const openApps  = await this.getOpenApps()
+		const closeApps = getMatch( openApps.map( d => d.value ), pattern )
 
-		const closeApps = getMatch( Object.values( openApps ).map( d => d.value ), pattern )
 		if ( !closeApps.length ) return false
+
 		for ( const app of closeApps ) {
 
-			await this.#exec( `killall "${app}"` )
+			await run( 'killall', [ app ] )
 			onClose?.( app )
 
 		}
@@ -136,52 +115,84 @@ export class Apps {
 
 	async getAll( filter?: string[] ) {
 
-		const cmd     = `ls ${PATH.APPLICATIONS_DIR} && ls ${PATH.SYS_APPLICATIONS_DIR}`
-		const execRes = ( await this.#exec( cmd ) ).split( '\n' )
-			.map( app => app.trim() )
-			.filter( d => !( d === '' || d === undefined ) )
+		const dirs = [
+			PATH.APPLICATIONS_DIR,
+			PATH.SYS_APPLICATIONS_DIR,
+			joinPath( getHomeDir(), 'Applications' ),
+		]
+
+		const paths: string[] = []
+
+		for ( const dir of dirs ) {
+
+			try {
+
+				const files = await readDir( dir )
+				for ( const file of files ) {
+
+					if ( file.name.endsWith( '.app' ) ) paths.push( joinPath( dir, file.name ) )
+
+				}
+
+			}
+			catch {
+
+				// Directory does not exist (e.g. no ~/Applications): ignore.
+				continue
+
+			}
+
+		}
+
 		const getName = ( v: string ) => getBaseName( v ).replaceAll( '.app', '' )
+		const apps    = paths.map( path => ( {
+			name : getName( path ),
+			path,
+		} ) )
 
-		const matched = filter ? getMatch( execRes.map( d => getName( d ) ), filter ) : execRes.map( d => getName( d ) )
+		if ( !filter ) return apps
 
-		return execRes.map( d => ( {
-			name : getName( d ),
-			path : d,
-		} ) ).filter( d => matched.includes( d.name ) )
+		const matched = getMatch( apps.map( d => d.name ), filter )
+		return apps.filter( d => matched.includes( d.name ) )
 
 	}
 
 	async install( apps: string[] ) {
 
-		return await this.#brew.execCmd( `install --cask ${apps.join( ' ' )}` )
+		return await this.#brew.execCmd( [
+			'install',
+			'--cask',
+			...apps,
+		] )
 
 	}
 
 	async uninstall( apps: string[] ) {
 
-		return await this.#brew.execCmd( `uninstall --cask ${apps.join( ' ' )}` )
+		return await this.#brew.execCmd( [
+			'uninstall',
+			'--cask',
+			...apps,
+		] )
 
 	}
 
 	async search( query: string ) {
 
-		return await this.#brew.execCmd( `search --cask --desc ${query}` )
+		return await this.#brew.execCmd( [
+			'search',
+			'--cask',
+			'--desc',
+			query,
+		] )
 
 	}
 
 	async getUndevPermissions( ) {
 
-		try {
-
-			const res = await this.#exec( 'spctl --status' )
-			return res.includes( 'assessments disabled' ) // is means that unid apps can be installed
-
-		}
-		catch ( _e ) {
-
-			return true // error means that is enabled
-
-		}
+		const result = await run( 'spctl', [ '--status' ] )
+		if ( result.failed ) return true // Error means Gatekeeper is enabled
+		return ( result.stdout + result.stderr ).includes( 'assessments disabled' )
 
 	}
 
@@ -189,9 +200,11 @@ export class Apps {
 
 		if ( action === 'toggle' ) action = !( await this.getUndevPermissions() )
 
-		if ( action ) return await this.#exec( 'sudo spctl --master-disable; killall Finder' )
+		const code = await runInteractive( 'sudo', [ 'spctl', action ? '--master-disable' : '--master-enable' ] )
+		if ( code !== 0 ) throw new Error( 'Could not change the Gatekeeper status.' )
 
-		return await this.#exec( 'sudo spctl --master-enable; killall Finder' )
+		await run( 'killall', [ 'Finder' ] )
+		return true
 
 	}
 

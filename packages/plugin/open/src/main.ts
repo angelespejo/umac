@@ -1,9 +1,10 @@
 import {
 	bold,
 	const2Flag,
+	existsPath,
 	flag2Const,
+	getBaseName,
 	isDirectory,
-	successStyle,
 	UmacCommand,
 } from '@umac-js/utils'
 
@@ -14,7 +15,9 @@ import {
 	version,
 } from './const'
 import {
-	Open, APP_PATH,
+	Open,
+	APP_PATH,
+	type OpenAppOption,
 } from './core'
 
 const browserOpts = [ ...Object.keys( APP_PATH ).map( key => const2Flag( key ) ), 'browser-default' ]
@@ -53,35 +56,37 @@ const cli = new UmacCommand( {
 		],
 	},
 	fn : async ( {
-		argv, process,
+		argv, process, io,
 	} ) => {
 
 		const path           = argv.getPositionalAt( 0 ) || process.cwd()
 		const idFlag         = browserOpts.find( key => argv.existsFlag( key ) )
 		const ID             = idFlag ? flag2Const( idFlag ) : undefined
-		const browserDefault =  ID === 'BROWSER_DEFAULT'
+		const browserDefault = ID === 'BROWSER_DEFAULT'
 
 		const open = new Open()
 
-		const appOption = ID && browserDefault
+		// `Open.run` resolves string values through `APP_PATH`.
+		const appOption: OpenAppOption | undefined = browserDefault
 			? { type: 'browser-default' as const }
-			: ID
-				? {
-					value : ID,
-					type  : 'app' as const,
-				}
-				: undefined
+			: ID || undefined
 
 		await open.run( path, appOption )
-		const isDir = await isDirectory( path )
 
-		const targetName = ID && browserDefault
+		const isDir = ( await existsPath( path ) ) ? await isDirectory( path ) : false
+
+		const targetName = browserDefault
 			? 'Browser default'
 			: ID
-				? ( isDir ? 'Finder' : 'Xcode' )
+				? ( APP_PATH[ID as keyof typeof APP_PATH] ? getBaseName( APP_PATH[ID as keyof typeof APP_PATH] ).replace( '.app', '' ) : ID )
 				: 'Finder'
 
-		console.log( successStyle( `Opened "${path}" in ${bold( targetName )}` ) )
+		if ( io.json ) io.data( {
+			path,
+			app : targetName,
+			isDir,
+		} )
+		else io.success( `Opened "${path}" in ${bold( targetName )}` )
 
 	},
 } )

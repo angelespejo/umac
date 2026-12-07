@@ -76,25 +76,26 @@ deno add @umac-js/app
 
 ## ➕ More
 
-- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
 - 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
+- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
 - 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
   - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
   - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
   - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
+  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
+  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
+  - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
   - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
   - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
   - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
-  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
   - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
   - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
-  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
-  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
+  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
   - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
+  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
   - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
   - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
+  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
 
 
 ---

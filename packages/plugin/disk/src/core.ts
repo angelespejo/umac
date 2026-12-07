@@ -1,51 +1,13 @@
 /* eslint-disable jsdoc/require-returns */
-import { spawn } from 'node:child_process'
+import { run } from '@umac-js/utils'
 
 class DiskSuper {
 
-	protected async _exec( cmd: string ) {
+	protected async _exec( bin: string, args: string[] ) {
 
-		return new Promise<string>( ( resolve, reject ) => {
-
-			const child = spawn( '/bin/sh', [ '-c', cmd ], {
-				stdio : [
-					'ignore',
-					'pipe',
-					'pipe',
-				],
-			} )
-
-			let stdout = '',
-				stderr = ''
-
-			child.stdout.on( 'data', data => {
-
-				stdout += data.toString()
-
-			} )
-			child.stderr.on( 'data', data => {
-
-				stderr += data.toString()
-
-			} )
-
-			child.on( 'error', reject )
-			child.on( 'close', code => {
-
-				if ( code === 0 ) resolve( stdout.trim() )
-				else reject( new Error( stderr.trim() || `Command exited with code ${code}` ) )
-
-			} )
-
-		} )
-
-	}
-
-	protected _escape( value: string ) {
-
-		return value
-			.replace( /\\/g, '\\\\' )
-			.replace( /"/g, '\\"' )
+		const result = await run( bin, args )
+		if ( result.failed ) throw new Error( result.stderr.trim() || `${bin} ${args.join( ' ' )} failed (exit ${result.code})` )
+		return result.stdout.trim()
 
 	}
 
@@ -93,7 +55,7 @@ export class Disk extends DiskSuper {
 	 */
 	async space(): Promise<DiskSpace[]> {
 
-		const raw   = await this._exec( 'df -h' )
+		const raw   = await this._exec( 'df', [ '-h' ] )
 		const lines = raw.split( '\n' ).slice( 1 )
 
 		return lines
@@ -121,7 +83,7 @@ export class Disk extends DiskSuper {
 	 */
 	async list(): Promise<DiskEntry[]> {
 
-		const raw = await this._exec( 'diskutil list' )
+		const raw = await this._exec( 'diskutil', [ 'list' ] )
 
 		const res : DiskEntry[]        = []
 		let current : DiskEntry | null = null
@@ -176,7 +138,7 @@ export class Disk extends DiskSuper {
 
 		if ( !volume ) return this.CODE.ERROR_NONE_PARAMS
 
-		const raw = await this._exec( `diskutil info "${this._escape( volume )}"` )
+		const raw = await this._exec( 'diskutil', [ 'info', volume ] )
 		return raw || this.CODE.SUCCESS
 
 	}
@@ -194,7 +156,7 @@ export class Disk extends DiskSuper {
 
 		if ( !volume ) return this.CODE.ERROR_NONE_PARAMS
 
-		const raw = await this._exec( `diskutil eject "${this._escape( volume )}"` )
+		const raw = await this._exec( 'diskutil', [ 'eject', volume ] )
 		return raw || this.CODE.SUCCESS
 
 	}

@@ -1,39 +1,20 @@
 /* eslint-disable jsdoc/require-returns */
-import { exec as nodeExec } from 'node:child_process'
-import { promisify }        from 'node:util'
-
-const execPromise = promisify( nodeExec )
+import {
+	escapeAppleScript,
+	runAppleScript,
+} from '@umac-js/utils'
 
 class NotesSuper {
 
-	protected async _exec( cmd: string ) {
-
-		try {
-
-			const { stdout } = await execPromise( cmd, { maxBuffer: 50 * 1024 * 1024 } )
-			return stdout.toString().trim()
-
-		}
-		catch ( e ) {
-
-			const error = e as Error & { stderr?: Buffer | string }
-			throw new Error( error.stderr?.toString() || error.message, { cause: e } )
-
-		}
-
-	}
-
 	protected async _executeAppleScript( script: string ) {
 
-		return await this._exec( `osascript -e '${script.replace( /'/g, '\'\\\'\'' )}'` )
+		return await runAppleScript( script )
 
 	}
 
 	protected _escape( value: string ) {
 
-		return value
-			.replace( /\\/g, '\\\\' )
-			.replace( /"/g, '\\"' )
+		return escapeAppleScript( value )
 
 	}
 
@@ -41,6 +22,18 @@ class NotesSuper {
 
 type InputFolder = string | string[]
 type InputNote = string | string[]
+
+/**
+ * Builds a nested `folder "A" of folder "B"` specifier, escaping every name.
+ *
+ * @param folders
+ */
+export const getFolderSpecifier = ( folders: string[] ): string =>
+	folders
+		.slice()
+		.reverse()
+		.map( name => `folder "${escapeAppleScript( name )}"` )
+		.join( ' of ' )
 type AppleNoteObject = {
 	id               : string
 	name             : string
@@ -73,6 +66,17 @@ export class Notes extends NotesSuper {
 
 		if ( result.startsWith( 'error' ) ) throw new Error( result )
 		return
+
+	}
+
+	/**
+	 * Builds a nested `folder "A" of folder "B"` specifier, escaping every name.
+	 *
+	 * @param folders
+	 */
+	#folderSpecifier( folders: string[] ): string {
+
+		return getFolderSpecifier( folders )
 
 	}
 
@@ -116,17 +120,13 @@ export class Notes extends NotesSuper {
 
 		if ( searchName && folderPath.length > 0 ) {
 
-			const folderSpecifier = folderPath
-				.slice()
-				.reverse()
-				.map( name => `folder "${name}"` )
-				.join( ' of ' )
+			const folderSpecifier = this.#folderSpecifier( folderPath )
 
 			const script = `try
                 tell application "Notes"
                     if not (exists ${folderSpecifier}) then return "${this.CODE.ERROR_NONE_FOLDER}"
                     
-                    set noteList to (notes of ${folderSpecifier} whose name contains "${searchName}")
+                    set noteList to (notes of ${folderSpecifier} whose name contains "${this._escape( searchName )}")
                     if (count of noteList) > 0 then
                         show (first item of noteList)
                         activate
@@ -146,7 +146,7 @@ export class Notes extends NotesSuper {
 
 			const script = `try
                 tell application "Notes"
-                    set noteList to (every note whose name contains "${searchName}")
+                    set noteList to (every note whose name contains "${this._escape( searchName )}")
                     if (count of noteList) > 0 then
                         show (first item of noteList)
                         activate
@@ -221,7 +221,7 @@ export class Notes extends NotesSuper {
 
 		// Preparamos la propiedad body si hay un título especificado
 		// En Apple Notes, el título es el primer elemento HTML (<h1> o <p>) del body
-		const bodyProp = noteTitle ? ` with properties {body:"<h1>${noteTitle}</h1><p></p>"}` : ''
+		const bodyProp = noteTitle ? ` with properties {body:"<h1>${this._escape( noteTitle )}</h1><p></p>"}` : ''
 
 		// 1. Crear nueva nota dentro de una carpeta anidada (creando las carpetas si no existen)
 		if ( folderPath.length > 0 ) {
@@ -230,31 +230,23 @@ export class Notes extends NotesSuper {
 
 			// Garantizamos que toda la estructura de carpetas exista
 			const rootFolder = folderPath[0]
-			scriptSteps.push( `if not (exists folder "${rootFolder}") then make new folder with properties {name:"${rootFolder}"}` )
+			scriptSteps.push( `if not (exists folder "${this._escape( rootFolder )}") then make new folder with properties {name:"${this._escape( rootFolder )}"}` )
 
 			for ( let i = 1; i < folderPath.length; i++ ) {
 
 				const currentName = folderPath[i]
-				const parentPath  = folderPath
-					.slice( 0, i )
-					.reverse()
-					.map( name => `folder "${name}"` )
-					.join( ' of ' )
+				const parentPath  = this.#folderSpecifier( folderPath.slice( 0, i ) )
 
-				const targetPath = `folder "${currentName}" of ${parentPath}`
+				const targetPath = `folder "${this._escape( currentName )}" of ${parentPath}`
 
 				scriptSteps.push(
 					`if not (exists ${targetPath}) then `
-					+ `make new folder at ${parentPath} with properties {name:"${currentName}"}`,
+					+ `make new folder at ${parentPath} with properties {name:"${this._escape( currentName )}"}`,
 				)
 
 			}
 
-			const folderSpecifier = folderPath
-				.slice()
-				.reverse()
-				.map( name => `folder "${name}"` )
-				.join( ' of ' )
+			const folderSpecifier = this.#folderSpecifier( folderPath )
 
 			const script = `try
                 tell application "Notes"
@@ -316,8 +308,8 @@ export class Notes extends NotesSuper {
 
 			const script = `try
             tell application "Notes"
-                if (exists folder "${rootFolder}") then return "${this.CODE.ERROR_EXISTS_FOLDER}"
-                make new folder with properties {name:"${rootFolder}"}
+                if (exists folder "${this._escape( rootFolder )}") then return "${this.CODE.ERROR_EXISTS_FOLDER}"
+                make new folder with properties {name:"${this._escape( rootFolder )}"}
                 return "${this.CODE.SUCCESS}"
             end tell
         end try`
@@ -327,23 +319,19 @@ export class Notes extends NotesSuper {
 
 		}
 
-		const scriptSteps: string[] = [ `if not (exists folder "${rootFolder}") then make new folder with properties {name:"${rootFolder}"}` ]
+		const scriptSteps: string[] = [ `if not (exists folder "${this._escape( rootFolder )}") then make new folder with properties {name:"${this._escape( rootFolder )}"}` ]
 
 		for ( let i = 1; i < folders.length; i++ ) {
 
 			const currentName = folders[i]
 
-			const parentPath = folders
-				.slice( 0, i )
-				.reverse()
-				.map( name => `folder "${name}"` )
-				.join( ' of ' )
+			const parentPath = this.#folderSpecifier( folders.slice( 0, i ) )
 
-			const targetPath = `folder "${currentName}" of ${parentPath}`
+			const targetPath = `folder "${this._escape( currentName )}" of ${parentPath}`
 
 			scriptSteps.push(
 				`if not (exists ${targetPath}) then `
-				+ `make new folder at ${parentPath} with properties {name:"${currentName}"}`,
+				+ `make new folder at ${parentPath} with properties {name:"${this._escape( currentName )}"}`,
 			)
 
 		}
@@ -386,11 +374,7 @@ export class Notes extends NotesSuper {
 
 		if ( folders.length === 0 ) return this.#setResult( this.CODE.ERROR_NONE_PARAMS )
 
-		const targetSpecifier = folders
-			.slice()
-			.reverse()
-			.map( name => `folder "${this._escape( name )}"` )
-			.join( ' of ' )
+		const targetSpecifier = this.#folderSpecifier( folders )
 
 		const isOnlyNotes = Boolean( options?.onlyNotes )
 
@@ -440,11 +424,7 @@ export class Notes extends NotesSuper {
 
 		if ( folders.length === 0 ) return false
 
-		const targetSpecifier = folders
-			.slice()
-			.reverse()
-			.map( name => `folder "${name}"` )
-			.join( ' of ' )
+		const targetSpecifier = this.#folderSpecifier( folders )
 
 		const script = `try
             tell application "Notes"
@@ -677,8 +657,8 @@ export class Notes extends NotesSuper {
 
 			const script = `try
                 tell application "Notes"
-                    if (exists note named "${noteTitle}") then return "${this.CODE.ERROR_EXISTS_NOTE}"
-                    make new note with properties {name:"${noteTitle}"}
+                    if (exists note named "${this._escape( noteTitle )}") then return "${this.CODE.ERROR_EXISTS_NOTE}"
+                    make new note with properties {name:"${this._escape( noteTitle )}"}
                     return "${this.CODE.SUCCESS}"
                 end tell
             end try`
@@ -693,41 +673,33 @@ export class Notes extends NotesSuper {
 
 		// Ensure all parent folder structures exist before creating the note
 		const rootFolder = folderPath[0]
-		scriptSteps.push( `if not (exists folder "${rootFolder}") then make new folder with properties {name:"${rootFolder}"}` )
+		scriptSteps.push( `if not (exists folder "${this._escape( rootFolder )}") then make new folder with properties {name:"${this._escape( rootFolder )}"}` )
 
 		for ( let i = 1; i < folderPath.length; i++ ) {
 
 			const currentName = folderPath[i]
-			const parentPath  = folderPath
-				.slice( 0, i )
-				.reverse()
-				.map( name => `folder "${name}"` )
-				.join( ' of ' )
+			const parentPath  = this.#folderSpecifier( folderPath.slice( 0, i ) )
 
-			const targetPath = `folder "${currentName}" of ${parentPath}`
+			const targetPath = `folder "${this._escape( currentName )}" of ${parentPath}`
 
 			scriptSteps.push(
 				`if not (exists ${targetPath}) then `
-				+ `make new folder at ${parentPath} with properties {name:"${currentName}"}`,
+				+ `make new folder at ${parentPath} with properties {name:"${this._escape( currentName )}"}`,
 			)
 
 		}
 
-		const targetFolderSpecifier = folderPath
-			.slice()
-			.reverse()
-			.map( name => `folder "${name}"` )
-			.join( ' of ' )
+		const targetFolderSpecifier = this.#folderSpecifier( folderPath )
 
 		const script = `try
             tell application "Notes"
                 ${scriptSteps.join( '\n                ' )}
                 
-                if (exists note named "${noteTitle}" of ${targetFolderSpecifier}) then
+                if (exists note named "${this._escape( noteTitle )}" of ${targetFolderSpecifier}) then
                     return "${this.CODE.ERROR_EXISTS_NOTE}"
                 end if
 
-                make new note at ${targetFolderSpecifier} with properties {name:"${noteTitle}"}
+                make new note at ${targetFolderSpecifier} with properties {name:"${this._escape( noteTitle )}"}
                 return "${this.CODE.SUCCESS}"
             end tell
         end try`
@@ -836,7 +808,7 @@ export class Notes extends NotesSuper {
 
 			const script = `try
                 tell application "Notes"
-                    if exists (first note whose name is "${noteTitle}") then
+                    if exists (first note whose name is "${this._escape( noteTitle )}") then
                         return "true"
                     else
                         return "false"
@@ -852,17 +824,13 @@ export class Notes extends NotesSuper {
 		}
 
 		// 2. Nested folder note check
-		const targetFolderSpecifier = folderPath
-			.slice()
-			.reverse()
-			.map( name => `folder "${name}"` )
-			.join( ' of ' )
+		const targetFolderSpecifier = this.#folderSpecifier( folderPath )
 
 		const script = `try
             tell application "Notes"
                 if not (exists ${targetFolderSpecifier}) then return "false"
 
-                if exists (first note of ${targetFolderSpecifier} whose name is "${noteTitle}") then
+                if exists (first note of ${targetFolderSpecifier} whose name is "${this._escape( noteTitle )}") then
                     return "true"
                 else
                     return "false"
@@ -907,18 +875,10 @@ export class Notes extends NotesSuper {
 		const sourceFolders = sourcePath.slice( 0, -1 )
 
 		const sourceSpecifier = sourceFolders.length > 0
-			? `(first note of ${sourceFolders
-				.slice()
-				.reverse()
-				.map( name => `folder "${this._escape( name )}"` )
-				.join( ' of ' )} whose name is "${this._escape( noteTitle )}")`
+			? `(first note of ${this.#folderSpecifier( sourceFolders )} whose name is "${this._escape( noteTitle )}")`
 			: `(first note whose name is "${this._escape( noteTitle )}")`
 
-		const destSpecifier = destPath
-			.slice()
-			.reverse()
-			.map( name => `folder "${this._escape( name )}"` )
-			.join( ' of ' )
+		const destSpecifier = this.#folderSpecifier( destPath )
 
 		const script = `try
             tell application "Notes"

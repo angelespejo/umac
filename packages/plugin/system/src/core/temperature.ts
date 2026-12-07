@@ -1,3 +1,4 @@
+import { run }   from '@umac-js/utils'
 import { spawn } from 'node:child_process'
 
 export type SensorResult = {
@@ -207,7 +208,9 @@ export class Temperature {
 	 */
 	async disk( device: string = '/dev/disk0' ): Promise<SensorResult | undefined> {
 
-		const out = await this.#exec( `smartctl -A ${device}` )
+		const result = await run( 'smartctl', [ '-A', device ], { timeout: 5000 } )
+		const out    = result.failed ? undefined : ( result.stdout.trim() || undefined )
+
 		if ( out ) {
 
 			const match = out.match( /Temperature:\s*(\d+)\s*Celsius/ )

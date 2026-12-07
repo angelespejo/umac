@@ -1,5 +1,9 @@
 
-import { execute } from './_shared'
+import {
+	escapeAppleScript,
+	run,
+	runAppleScript,
+} from '@umac-js/utils'
 
 export class Siri {
 
@@ -8,7 +12,10 @@ export class Siri {
 	 */
 	async open() {
 
-		await execute( `open "/System/Applications/Siri.app"` )
+		const result = await run( 'open', [ '/System/Applications/Siri.app' ] )
+
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || `open failed (exit ${result.code})` )
 
 	}
 
@@ -20,14 +27,14 @@ export class Siri {
 	 */
 	async speakText( text: string ) {
 
-		const escapedText = text.replace( /"/g, '\\"' )
-		const script      = `
+		const script = `
 			tell application "System Events"
-				keystroke "${escapedText}"
+				keystroke "${escapeAppleScript( text )}"
 				key code 36
 			end tell
 		`
-		await execute( `osascript -e '${script}'` )
+
+		await runAppleScript( script )
 
 	}
 

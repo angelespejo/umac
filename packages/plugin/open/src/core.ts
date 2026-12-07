@@ -1,9 +1,9 @@
 import {
-	exec,
 	process,
 	existsPath,
 	getStringType,
-
+	run,
+	sh,
 } from '@umac-js/utils'
 
 export const APP_PATH = {
@@ -28,16 +28,6 @@ export type OpenAppOption = string | {
 }
 export class Open {
 
-	async #exec( cmd:string ) {
-
-		const {
-			stderr, stdout,
-		} = await exec( cmd )
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
 	/**
 	 * Retrieves the Bundle Identifier of the default web browser configured in macOS
 	 * by querying LaunchServices defaults.
@@ -46,10 +36,16 @@ export class Open {
 	 */
 	async #fetchDefaultBrowserBundleId(): Promise<string> {
 
-		const res = await this.#exec(
+		const result = await sh(
 			`defaults read com.apple.LaunchServices/com.apple.launchservices.secure LSHandlers 2>/dev/null | awk -v RS="}" '/LSHandlerURLScheme = http/ {print $0}' | grep "LSHandlerRoleAll =" | head -n1 | cut -d '"' -f 2`,
 		)
-		return res.trim()
+
+		if ( result.failed )
+			throw new Error( result.stderr.trim() || 'Could not get the default browser bundle identifier' )
+
+		const id = result.stdout.trim()
+		if ( !id ) throw new Error( 'Could not detect the default browser. Use --safari, --chrome or another app flag.' )
+		return id
 
 	}
 
@@ -67,7 +63,7 @@ export class Open {
 		if ( type !== 'url' && !( await existsPath( filePath ) ) )
 			throw new Error( `The provided path does not exist: ${filePath}` )
 
-		let command: string
+		let args: string[]
 
 		if ( app ) {
 
@@ -76,37 +72,55 @@ export class Open {
 				if ( app.type === 'browser-default' ) {
 
 					const id = await this.#fetchDefaultBrowserBundleId()
-					command  = `open -b "${id}" "${filePath}"`
+					args     = [
+						'-b',
+						id,
+						filePath,
+					]
 
 				}
 				else
-					command = `open ${app.type === 'bundle' ? '-b' : '-a'} "${app.value}" "${filePath}"`
+					args = [
+						app.type === 'bundle' ? '-b' : '-a',
+						app.value,
+						filePath,
+					]
 
 			}
 			else {
 
 				const appPath = app in APP_PATH ? APP_PATH[app as keyof typeof APP_PATH] : app || undefined
-				command       = appPath ? `open -a "${appPath}" "${filePath}"` : `open ${filePath}`
+				args          = appPath
+					? [
+						'-a',
+						appPath,
+						filePath,
+					]
+					: [ filePath ]
 
 			}
 
 		}
 		else {
 
-			command = `open "${filePath}"`
+			args = [ filePath ]
 
 		}
 
 		try {
 
-			const { stderr } = await exec( command )
-			if ( stderr ) throw new Error( stderr.toString() )
+			const result = await run( 'open', args )
+
+			if ( result.failed )
+				throw new Error( result.stderr.trim() || `open failed (exit ${result.code})` )
 
 		}
 		catch ( error ) {
 
-			// @ts-ignore
-			throw new Error( `Failed to open file:\n\n${error.message}`, { cause: error } )
+			throw new Error(
+				`Failed to open file:\n\n${error instanceof Error ? error.message : String( error )}`,
+				{ cause: error },
+			)
 
 		}
 

@@ -1,33 +1,49 @@
 import {
-	exec,
+	existsFile,
+	getBaseName,
+	isAbsolutePath,
 	promptSelect,
+	readFile,
+	run,
+	runInteractive,
 } from '@umac-js/utils'
 import { env } from 'node:process'
 
 export class Terminal {
 
-	async #exec( cmd: string ) {
-
-		const {
-			stderr,
-			stdout,
-		} = await exec( cmd )
-
-		if ( stderr ) throw new Error( stderr.toString() )
-		return stdout.toString()
-
-	}
-
 	async getShellList() {
 
-		const shells = ( await this.#exec( 'grep "^[^#]" /etc/shells' ) ).trim().split( '\n' )
-		return shells.map( shell => shell.replace( '/bin/', '' ).trim() )
+		const content = await readFile( '/etc/shells', 'utf-8' )
+		return content
+			.split( '\n' )
+			.map( line => line.trim() )
+			.filter( line => line !== '' && !line.startsWith( '#' ) )
 
 	}
 
 	getCurrentShell(): string {
 
-		return env.SHELL?.replace( '/bin/', '' ) || 'unknown'
+		return env.SHELL ? getBaseName( env.SHELL ) : 'unknown'
+
+	}
+
+	async #resolveShell( name: string ): Promise<string> {
+
+		if ( isAbsolutePath( name ) ) return name
+
+		const shells = await this.getShellList()
+		const match  = shells.find( shell => shell === name || getBaseName( shell ) === name )
+		if ( match ) return match
+
+		const candidates = [ `/bin/${name}`, `/opt/homebrew/bin/${name}` ]
+
+		for ( const candidate of candidates ) {
+
+			if ( await existsFile( candidate ) ) return candidate
+
+		}
+
+		throw new Error( `Shell not found: ${name}` )
 
 	}
 
@@ -36,27 +52,30 @@ export class Terminal {
 		if ( !shellName ) {
 
 			const shells = await this.getShellList()
-			const curr   = await this.getCurrentShell()
+			const curr   = this.getCurrentShell()
 
 			if ( shells.length === 0 ) return
 
-			const selected = await promptSelect( 'Select a shell to change:', shells.filter( d => d !== curr ) )
+			const selected = await promptSelect( 'Select a shell to change:', shells.filter( d => getBaseName( d ) !== curr ) )
 
 			shellName = selected
 
 		}
 
-		const shellPath = `/bin/${shellName}`
+		const shellPath = await this.#resolveShell( shellName )
 
-		return await this.#exec( `chsh -s ${shellPath}` )
+		const code = await runInteractive( 'chsh', [ '-s', shellPath ] )
+		if ( code !== 0 ) throw new Error( `Could not change the shell to ${shellPath}` )
+
+		return shellPath
 
 	}
 
 	async open() {
 
-		return await this.#exec( 'open -a Terminal' )
+		const result = await run( 'open', [ '-a', 'Terminal' ] )
+		return result.stdout
 
 	}
 
 }
-

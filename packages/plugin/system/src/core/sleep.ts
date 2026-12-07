@@ -1,3 +1,5 @@
+import { runInteractive } from '@umac-js/utils'
+
 import { execute } from './_shared'
 
 export class Sleep {
@@ -17,7 +19,8 @@ export class Sleep {
 		if ( !status && !force ) throw new Error( 'Sleep mode is not enabled. You must enable it or force it' )
 		else if ( force ) await this.setMode( true )
 
-		await execute( 'sudo pmset sleepnow' )
+		const code = await runInteractive( 'sudo', [ 'pmset', 'sleepnow' ] )
+		if ( code !== 0 ) throw new Error( `Failed to sleep system (exit code ${code})` )
 
 	}
 
@@ -32,7 +35,13 @@ export class Sleep {
 	 */
 	async setMode( active: boolean ) {
 
-		await execute( 'sudo pmset -a disablesleep ' + ( active ? '0' : '1' ) )
+		const code = await runInteractive( 'sudo', [
+			'pmset',
+			'-a',
+			'disablesleep',
+			active ? '0' : '1',
+		] )
+		if ( code !== 0 ) throw new Error( `Failed to set sleep mode (exit code ${code})` )
 		return await this.getStatus()
 
 	}
