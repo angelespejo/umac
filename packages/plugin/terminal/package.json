@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/terminal",
-	"version": "2.2.7",
+	"version": "3.0.0",
 	"description": "MacOS Terminal utils",
 	"keywords": [
 		"apple",

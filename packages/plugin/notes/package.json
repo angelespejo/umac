@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/notes",
-	"version": "2.2.7",
+	"version": "3.0.0",
 	"description": "MacOS Notes utils",
 	"keywords": [
 		"cli",
