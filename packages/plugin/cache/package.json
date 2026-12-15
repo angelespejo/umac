@@ -52,12 +52,11 @@
 		"build": "unbuild",
 		"dev": "tsx src/bin.ts"
 	},
-	"devDependencies": {
-		"@umac-js/repo-config": "workspace:*",
+	"dependencies": {
 		"@umac-js/utils": "workspace:*"
 	},
-	"peerDependencies": {
-		"@umac-js/utils": "workspace:^"
+	"devDependencies": {
+		"@umac-js/repo-config": "workspace:*"
 	},
 	"publishConfig": {
 		"access": "public",

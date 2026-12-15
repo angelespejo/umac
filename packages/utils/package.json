@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/utils",
-	"version": "2.3.0",
+	"version": "3.0.0",
 	"description": "Utilities for umac",
 	"keywords": [
 		"cli",
@@ -47,7 +47,6 @@
 		"build": "unbuild"
 	},
 	"dependencies": {
-		"@jxa/run": "1.4.0",
 		"matcher": "7.0.0"
 	},
 	"devDependencies": {
