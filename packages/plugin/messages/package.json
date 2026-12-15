@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/messages",
-	"version": "3.0.0",
+	"version": "3.1.0",
 	"description": "MacOS Messages.app utils",
 	"keywords": [
 		"cli",

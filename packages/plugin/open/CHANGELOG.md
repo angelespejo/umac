@@ -1,5 +1,23 @@
 # @umac-js/open
 
+## 3.1.0
+
+### Minor Changes
+
+- [#4](https://github.com/angelespejo/umac/pull/4) [`7d9b60d`](https://github.com/angelespejo/umac/commit/7d9b60d1ee0773b56efc0a1a761a2e6efdda6aee) Thanks [@angelespejo](https://github.com/angelespejo)! - # Harden dependencies, audit installs and synchronize package versions
+
+  - Pin every dependency and override to an exact version and enforce it in `pnpm test`.
+  - Run `pnpm audit --audit-level=high` before development installs and in CI.
+  - Update direct dependencies and transitive overrides, reaching zero known vulnerabilities.
+  - Replace `@jxa/run` with a local implementation based on the shared `run` helper.
+  - Configure changesets `fixed` group so all workspace packages always share the same version.
+  - Prepare GitHub Actions for npm Trusted Publishing (OIDC).
+
+### Patch Changes
+
+- Updated dependencies [[`7d9b60d`](https://github.com/angelespejo/umac/commit/7d9b60d1ee0773b56efc0a1a761a2e6efdda6aee)]:
+  - @umac-js/utils@3.1.0
+
 ## 3.0.0
 
 ### Minor Changes
