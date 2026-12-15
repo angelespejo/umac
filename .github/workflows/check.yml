@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   checks:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
 
       #########################################################################
