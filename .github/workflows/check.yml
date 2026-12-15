@@ -64,7 +64,7 @@ jobs:
 
       - name: 🔍 Audit dependencies
         run: |
-          node scripts/check-deps.mjs
+          node .dovenv/scripts/check-deps.mjs
           pnpm audit --audit-level=high
 
       - name: ⬇️📦 Install dependencies

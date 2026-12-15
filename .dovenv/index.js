@@ -29,7 +29,7 @@ const readPath = ( ...v ) => readFile( joinPath( ...v ), 'utf-8' )
 
 const runBootstrapScript = ( utils, args ) => {
 
-	const scriptPath = joinPath( utils.wsDir, 'scripts', 'bootstrap-packages.mjs' )
+	const scriptPath = joinPath( utils.wsDir, '.dovenv', 'scripts', 'bootstrap-packages.mjs' )
 	const result     = spawnSync( process.execPath, [ scriptPath, ...args ], {
 		cwd   : utils.wsDir,
 		stdio : 'inherit',
