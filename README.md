@@ -165,6 +165,15 @@ You can download the binary directly from the [releases](https://github.com/ange
 
 ## 🔑 Installation
 
+### Homebrew
+
+```bash
+brew tap angelespejo/umac
+brew install umac
+```
+
+### npm
+
 ```bash 
 npm install umac
 # or

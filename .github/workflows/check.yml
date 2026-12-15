@@ -158,4 +158,13 @@ jobs:
           artifacts: "packages/umac/build/compress/*"
           omitBodyDuringUpdate: true
 
+      - name: Update Homebrew tap
+        if: ${{ github.event_name != 'pull_request' && steps.updated.outputs.core_version != '' }}
+        run: |
+          jq -n --arg version "${{ steps.updated.outputs.core_version }}" \
+            '{event_type: "umac-release", client_payload: {version: $version}}' \
+            | gh api repos/angelespejo/homebrew-umac/dispatches --input -
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
 ###############################################################################
