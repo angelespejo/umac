@@ -9,7 +9,8 @@
 	"commit": false,
 	"fixed": [
 		[
-			"*umac*"
+			"umac",
+			"@umac-js/*"
 		]
 	],
 	"linked": [

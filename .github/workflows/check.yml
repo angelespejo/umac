@@ -16,7 +16,6 @@ concurrency:
 
 env:
   GITHUB_TOKEN: ${{ github.token }}
-  NPM_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
 
 permissions:
   contents: write       # to create release (changesets/action)
@@ -31,7 +30,7 @@ permissions:
 
 jobs:
   checks:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
 
       #########################################################################
@@ -40,9 +39,15 @@ jobs:
 
       - uses: actions/checkout@v7
       - name: ⬇️🥡🟢 Install node & pnpm
-        uses: pnpm/setup@v1
-        with:
-          cache: true
+        run: |
+          node --version
+          npm --version
+          npm install -g pnpm@11.20.0
+          pnpm --version
+      - name: ⬆️ Update npm for trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
       - uses: oven-sh/setup-bun@v2
       - name: 🐙😺 Check GitHub API Rate Limit
         id: rate_limit
@@ -57,10 +62,15 @@ jobs:
         env:
             GH_TOKEN: ${{ env.GITHUB_TOKEN }}
 
+      - name: 🔍 Audit dependencies
+        run: |
+          node scripts/check-deps.mjs
+          pnpm audit --audit-level=high
+
       - name: ⬇️📦 Install dependencies
         run: |
            export npm_config_build_from_source=false
-           pnpm install --no-frozen-lockfile --ignore-scripts
+           pnpm install --frozen-lockfile --ignore-scripts
 
       #########################################################################
       # BUILD
@@ -106,8 +116,6 @@ jobs:
           createGithubReleases: false
         env:
           GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ env.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
 
       - name: Get updated versions if exists
