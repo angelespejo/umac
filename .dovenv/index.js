@@ -15,8 +15,7 @@ import {
 	Predocs,
 	templates,
 } from '@dovenv/theme-pigeonposse'
-import { exec as execCb } from 'node:child_process'
-import { promisify }      from 'node:util'
+import { spawnSync } from 'node:child_process'
 
 import core from './const.js'
 
@@ -26,8 +25,19 @@ import core from './const.js'
  * @param   {...string}       v - The path segments to the target file (e.g., 'folder', 'subfolder', 'file.txt').
  * @returns {Promise<string>}   A promise that resolves to the UTF-8 content of the file.
  */
-const readPath        = ( ...v ) => readFile( joinPath( ...v ), 'utf-8' )
-const execPromisified = promisify( execCb )
+const readPath = ( ...v ) => readFile( joinPath( ...v ), 'utf-8' )
+
+const runBootstrapScript = ( utils, args ) => {
+
+	const scriptPath = joinPath( utils.wsDir, 'scripts', 'bootstrap-packages.mjs' )
+	const result     = spawnSync( process.execPath, [ scriptPath, ...args ], {
+		cwd   : utils.wsDir,
+		stdio : 'inherit',
+	} )
+
+	if ( result.status !== 0 ) throw new Error( `Bootstrap script failed with exit code ${result.status}` )
+
+}
 
 export default defineConfig(
 	pigeonposseMonorepoTheme( {
@@ -134,46 +144,11 @@ export default defineConfig(
 		custom : {
 			trust : {
 				desc : 'Set trust to npm repositories',
-				fn   : async ( { utils } ) => {
-
-					const data          = await utils.getPkgsData()
-					const WORKFLOW_FILE = 'check.yml'
-					const GH_ACCOUNT    = utils.pkg.extra.githubAccount
-					const GH_REPO       = utils.pkg.extra.id
-
-					for ( let index = 0; index < data.length; index++ ) {
-
-						const pkg = data[index]
-						if ( pkg.content.private === 'true' || pkg.content.private === true ) continue
-						const packageName =  pkg.content.name
-
-						try {
-
-							await execPromisified(
-								`npm trust github "${packageName}" --json --file "${WORKFLOW_FILE}" --repo "${GH_ACCOUNT}/${GH_REPO}" --allow-publish --allow-stage-publish --yes --no-engine-strict`,
-							)
-
-							console.log( `✓ Trusted publisher added for ${packageName}` )
-
-						}
-						catch ( error ) {
-
-							if ( error.summary?.includes( '409 Conflict' ) || error.stderr?.includes( '409 Conflict' ) || error.stdout?.includes( '409 Conflict' ) ) {
-
-								console.log( `ℹ Trusted publisher already exists for ${packageName} (skipped)` )
-
-							}
-							else {
-
-								throw error
-
-							}
-
-						}
-
-					}
-
-				},
+				fn   : async ( { utils } ) => runBootstrapScript( utils, [ '--trust-only' ] ),
+			},
+			bootstrap : {
+				desc : 'Publish missing packages and configure npm Trusted Publishing',
+				fn   : async ( { utils } ) => runBootstrapScript( utils, [] ),
 			},
 		},
 	},
