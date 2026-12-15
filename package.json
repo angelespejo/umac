@@ -38,6 +38,8 @@
 		"preinstall": "node scripts/check-deps.mjs && pnpm audit --audit-level=high",
 		"lint:eslint": "dovenv lint eslint",
 		"lint:pkg": "dovenv lint custom -k pkg",
+		"packages:bootstrap": "node scripts/bootstrap-packages.mjs",
+		"packages:trust": "node scripts/bootstrap-packages.mjs --trust-only",
 		"test": "pnpm run --sequential \"/test:.*/\"",
 		"test:check": "pnpm -F '*umac*' run --if-present check",
 		"test:check-ws": "dovenv check --silent",
