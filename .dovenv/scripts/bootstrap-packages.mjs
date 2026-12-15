@@ -19,13 +19,13 @@ import {
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath }       from 'node:url'
 
-const ROOT  = resolve( fileURLToPath( new URL( '..', import.meta.url ) ) )
+const ROOT  = resolve( fileURLToPath( new URL( '../..', import.meta.url ) ) )
 const args  = process.argv.slice( 2 )
 const flags = new Set( args )
 
 if ( flags.has( '--help' ) || flags.has( '-h' ) ) {
 
-	console.log( `Usage: node scripts/bootstrap-packages.mjs [options]
+	console.log( `Usage: node .dovenv/scripts/bootstrap-packages.mjs [options]
 
 Publishes public workspace packages missing from npm (first publish with 2FA
 through the npm CLI) and configures npm Trusted Publishing (OIDC) for every
