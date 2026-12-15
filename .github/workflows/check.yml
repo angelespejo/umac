@@ -95,6 +95,7 @@ jobs:
       #########################################################################
 
       - name: 📣 Create Release Pull Request or Publish to npm
+        if: github.event_name != 'pull_request'
         id: changesets
         uses: changesets/action@v1
         with:
@@ -110,6 +111,7 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
 
       - name: Get updated versions if exists
+        if: github.event_name != 'pull_request'
         id: updated
         run: |
           core_version=$(echo '${{ steps.changesets.outputs.publishedPackages }}' | jq -r '.[] | select(.name == "umac") | .version')
@@ -121,7 +123,7 @@ jobs:
           echo "core_version_major=$core_version_major" >> $GITHUB_OUTPUT
 
       - name: Add core version TAG to Github
-        if: steps.updated.outputs.core_version != ''
+        if: github.event_name != 'pull_request' && steps.updated.outputs.core_version != ''
         uses: richardsimko/update-tag@v1
         with:
           tag_name: ${{steps.updated.outputs.core_version}}
@@ -129,6 +131,7 @@ jobs:
           GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
 
       - name: ℹ️➡️ Check for changes in package.json
+        if: github.event_name != 'pull_request'
         run: |
           git fetch origin main
           git diff --name-only HEAD origin/main | grep 'package.json' || echo "No changes in package.json"
@@ -140,12 +143,12 @@ jobs:
       #########################################################################
 
       - name: ℹ️🐙😺➡️ Update repo info
-        if: steps.check_package_json.outputs.stdout != 'No changes in package.json'
+        if: github.event_name != 'pull_request' && steps.check_package_json.outputs.stdout != 'No changes in package.json'
         run: pnpm dovenv gh info update
         continue-on-error: true
 
       - name: Release binary 
-        if: ${{ steps.updated.outputs.core_version != '' }}
+        if: ${{ github.event_name != 'pull_request' && steps.updated.outputs.core_version != '' }}
         uses: ncipollo/release-action@v1
         with: 
           tag: "v${{ steps.updated.outputs.core_version }}"
