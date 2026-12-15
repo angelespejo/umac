@@ -913,6 +913,32 @@ Open the System Settings pane for every failed check.
 umac doctor --fix
 ```
 
+### Image
+
+MacOS image utils.
+
+```bash
+umac image --help
+# or (short command)
+umac img -h
+```
+
+> ℹ️  You can also use [umac/image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image) independently.
+
+#### Remove background
+
+Remove the background of an image using Apple's Vision framework and save it as a transparent PNG. Requires macOS 14 (Sonoma) or later.
+
+```bash
+umac image remove-bg image.jpg
+# or
+umac image remove-bg image.jpg result.png
+# or
+umac image remove-bg image.jpg -o result.png
+```
+
+By default, the result is saved next to the original as `image-no-bg.png`.
+
 ## ☑️ TO DO
 
 - [Read more](https://github.com/angelespejo/umac/blob/main/docs/todo/v2.md)

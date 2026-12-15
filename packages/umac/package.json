@@ -60,6 +60,7 @@
 		"@umac-js/disk": "workspace:*",
 		"@umac-js/doctor": "workspace:*",
 		"@umac-js/finder": "workspace:*",
+		"@umac-js/image": "workspace:*",
 		"@umac-js/interacting": "workspace:*",
 		"@umac-js/messages": "workspace:*",
 		"@umac-js/notes": "workspace:*",

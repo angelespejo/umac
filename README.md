@@ -112,6 +112,8 @@ Terminal utilities for MacOS: install apps, force close apps, clear cache, add d
     - [JSON](#json)
     - [Only a group](#only-a-group)
     - [Fix](#fix)
+  - [Image](#image)
+    - [Remove background](#remove-background)
 - [☑️ TO DO](#-to-do)
 - [➕ More](#-more)
 - [👨‍💻 Development](#-development)
@@ -134,6 +136,7 @@ Terminal utilities for MacOS: install apps, force close apps, clear cache, add d
 - Change terminal shell
 - Add workflows 
 - Run scripts
+- Remove image backgrounds
 - ...
 
 ## 🗝 Prerequisites
@@ -1089,6 +1092,32 @@ Open the System Settings pane for every failed check.
 umac doctor --fix
 ```
 
+### Image
+
+MacOS image utils.
+
+```bash
+umac image --help
+# or (short command)
+umac img -h
+```
+
+> ℹ️  You can also use [umac/image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image) independently.
+
+#### Remove background
+
+Remove the background of an image using Apple's Vision framework and save it as a transparent PNG. Requires macOS 14 (Sonoma) or later.
+
+```bash
+umac image remove-bg image.jpg
+# or
+umac image remove-bg image.jpg result.png
+# or
+umac image remove-bg image.jpg -o result.png
+```
+
+By default, the result is saved next to the original as `image-no-bg.png`.
+
 ## ☑️ TO DO
 
 - [Read more](https://github.com/angelespejo/umac/blob/main/docs/todo/v2.md)
@@ -1097,23 +1126,24 @@ umac doctor --fix
 - 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
 - ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
 - 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
+  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
   - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
   - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
-  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
   - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
+  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
   - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
   - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
+  - [Image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image)
   - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
   - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
   - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
   - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
-  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
+  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
   - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
-  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
-  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
   - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
+  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
+  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
+  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
 
 
 ---
