@@ -5,6 +5,7 @@ import { cli as desktop }     from '@umac-js/desktop'
 import { cli as disk }        from '@umac-js/disk'
 import { cli as doctor }      from '@umac-js/doctor'
 import { cli as finder }      from '@umac-js/finder'
+import { cli as image }       from '@umac-js/image'
 import { cli as interacting } from '@umac-js/interacting'
 import { cli as messages }    from '@umac-js/messages'
 import { cli as notes }       from '@umac-js/notes'
@@ -46,6 +47,7 @@ export const CMD_ID = {
 	DISK        : 'disk',
 	NOTES       : 'notes',
 	DOCTOR      : 'doctor',
+	IMAGE       : 'image',
 } as const
 
 type commandID = typeof CMD_ID[keyof typeof CMD_ID]
@@ -56,6 +58,7 @@ export const CMD_ALIAS = {
 	[CMD_ID.DESKTOP]     : 'desk',
 	[CMD_ID.TERMINAL]    : 'term',
 	[CMD_ID.SYSTEM]      : 'sys',
+	[CMD_ID.IMAGE]       : 'img',
 } as const
 
 const PLUGINS: Record<commandID, UmacCommand> = {
@@ -76,6 +79,7 @@ const PLUGINS: Record<commandID, UmacCommand> = {
 	[CMD_ID.DISK]        : disk as unknown as UmacCommand,
 	[CMD_ID.NOTES]       : notes as unknown as UmacCommand,
 	[CMD_ID.DOCTOR]      : doctor as unknown as UmacCommand,
+	[CMD_ID.IMAGE]       : image as unknown as UmacCommand,
 }
 
 const getAlias = ( id: commandID ) =>

@@ -170,6 +170,16 @@ importers:
         specifier: workspace:*
         version: link:../../utils
 
+  packages/plugin/image:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/interacting:
     devDependencies:
       '@umac-js/repo-config':
@@ -288,6 +298,9 @@ importers:
       '@umac-js/finder':
         specifier: workspace:*
         version: link:../plugin/finder
+      '@umac-js/image':
+        specifier: workspace:*
+        version: link:../plugin/image
       '@umac-js/interacting':
         specifier: workspace:*
         version: link:../plugin/interacting

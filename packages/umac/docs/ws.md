@@ -12,6 +12,7 @@
 - Change terminal shell
 - Add workflows 
 - Run scripts
+- Remove image backgrounds
 - ...
 
 ## 🗝 Prerequisites
