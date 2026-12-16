@@ -178,6 +178,12 @@ html.dark {
 	font-weight: 700;
 }
 
+.VPNavBarTitle .logo {
+	height: 34px;
+	width: auto;
+	max-width: none;
+}
+
 .VPSidebar {
 	background-color: var(--vp-c-bg);
 }
@@ -279,7 +285,7 @@ html.dark {
 	border: 2px solid var(--vp-c-divider) !important;
 	border-radius: var(--pp-radius) !important;
 	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
-	transition: border-color 0.25s ease, transform 0.25s ease;
+	transition: box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 
 .VPFeature::before {
@@ -291,11 +297,18 @@ html.dark {
 	height: 4px;
 	background: var(--apple-rainbow);
 	opacity: 0.85;
+	pointer-events: none;
 }
 
 .VPFeature:hover {
-	border-color: var(--vp-c-brand-2) !important;
+	background-color: var(--vp-c-bg-soft) !important;
+	border-color: var(--vp-c-divider) !important;
+	box-shadow: 0 0 28px 4px var(--pp-brand-shadow), inset 0 0 0 1px var(--vp-c-brand-soft);
 	transform: translateY(-2px);
+}
+
+.VPFeature:hover::before {
+	opacity: 1;
 }
 
 .VPFeature .title {

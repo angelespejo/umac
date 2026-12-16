@@ -81,15 +81,15 @@ export default defineConfig( {
 			'meta',
 			{
 				name    : 'theme-color',
-				content : '#2563eb',
+				content : '#000000',
 			},
 		],
 		[
 			'link',
 			{
 				rel  : 'icon',
-				type : 'image/svg+xml',
-				href : '/favicon.svg',
+				type : 'image/png',
+				href : '/logo.png',
 			},
 		],
 		[
@@ -108,8 +108,9 @@ export default defineConfig( {
 		],
 	],
 	themeConfig : {
-		logo : '/logo.svg',
-		nav  : [
+		logo      : '/logo.png',
+		siteTitle : false,
+		nav       : [
 			{
 				text        : 'Guide',
 				link        : '/guide/getting-started',
