@@ -3,7 +3,7 @@
 	"version": "3.2.0",
 	"private": true,
 	"description": "Config for workspace repositories",
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/repo-config",
+	"homepage": "https://umac.pigeonposse.com/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

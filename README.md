@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/public/banner.png" alt="umac banner" width="100%">
-</p>
+[![umac banner](https://raw.githubusercontent.com/angelespejo/umac/main/docs/public/banner.png)](https://umac.pigeonposse.com/)
 
 # umac
 

@@ -10,7 +10,7 @@
 		"umac",
 		"workflow"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow",
+	"homepage": "https://umac.pigeonposse.com/plugins/workflow/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

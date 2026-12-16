@@ -16,7 +16,7 @@
 		"theme",
 		"umac"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance",
+	"homepage": "https://umac.pigeonposse.com/plugins/appearance/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

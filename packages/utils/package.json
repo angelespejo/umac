@@ -9,7 +9,7 @@
 		"pp",
 		"umac"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/utils",
+	"homepage": "https://umac.pigeonposse.com/utils/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

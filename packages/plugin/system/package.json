@@ -11,7 +11,7 @@
 		"system",
 		"umac"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/plugin/system",
+	"homepage": "https://umac.pigeonposse.com/plugins/system/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

@@ -11,7 +11,7 @@
 		"spotlight",
 		"umac"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight",
+	"homepage": "https://umac.pigeonposse.com/plugins/spotlight/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

@@ -11,7 +11,7 @@
 		"pp",
 		"umac"
 	],
-	"homepage": "https://github.com/angelespejo/umac/tree/main/packages/plugin/messages",
+	"homepage": "https://umac.pigeonposse.com/plugins/messages/",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
 		"email": "dev@pigeonposse.com"

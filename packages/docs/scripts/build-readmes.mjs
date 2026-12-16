@@ -20,6 +20,8 @@ const npmBadge     = pkg => `[![npm](https://img.shields.io/npm/v/${pkg}?style=f
 const licenseBadge = '[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE)'
 const docsBadge    = link => `[![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](${link})`
 const macBadge     = '[![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()'
+const BANNER_URL   = 'https://raw.githubusercontent.com/angelespejo/umac/main/docs/public/banner.png'
+const banner       = link => `[![umac banner](${BANNER_URL})](${link})`
 
 const cliInstallBlock = slug => `### CLI (all plugins)
 
@@ -55,6 +57,8 @@ const pluginReadme = async plugin => {
 	const lines        = []
 
 	lines.push(
+		banner( docsLink ),
+		'',
 		`# ${plugin.name}`,
 		'',
 		`${npmBadge( plugin.name )} ${licenseBadge} ${docsBadge( docsLink )} ${macBadge}`,
@@ -151,9 +155,7 @@ const rootReadme = async plugins => {
 	const lines = []
 
 	lines.push(
-		'<p align="center">',
-		'  <img src="docs/public/banner.png" alt="umac banner" width="100%">',
-		'</p>',
+		banner( `${DOCS_URL}/` ),
 		'',
 		'# umac',
 		'',
@@ -268,6 +270,8 @@ const umacReadme = async plugins => {
 	const docsIndex  = await readText( path.join( ROOT, 'packages', 'umac', 'docs', 'index.md' ) ).catch( () => '' )
 	const quickStart = extractSection( docsIndex, 'Quick start' ) || renderQuickStart( help.helpOpts, 'umac', 3 )
 	const lines      = [
+		banner( `${DOCS_URL}/cli/` ),
+		'',
 		'# umac',
 		'',
 		`${npmBadge( 'umac' )} ${licenseBadge} ${docsBadge( `${DOCS_URL}/cli/` )} ${macBadge}`,
@@ -338,6 +342,8 @@ const utilsReadme = async () => {
 	const features  = extractSection( indexMd, 'Features' )
 	const quick     = extractFirstCodeBlock( libraryMd, 'ts' ) ?? extractFirstCodeBlock( libraryMd, 'js' )
 	const lines     = [
+		banner( `${DOCS_URL}/utils/` ),
+		'',
 		'# @umac-js/utils',
 		'',
 		`${npmBadge( '@umac-js/utils' )} ${licenseBadge} ${docsBadge( `${DOCS_URL}/utils/` )} ${macBadge}`,
@@ -378,7 +384,9 @@ const utilsReadme = async () => {
 
 }
 
-const repoConfigReadme = () => `# @umac-js/repo-config
+const repoConfigReadme = () => `${banner( `${DOCS_URL}/` )}
+
+# @umac-js/repo-config
 
 ${licenseBadge}
 
@@ -411,7 +419,9 @@ export default defineBuildConfig( { ...config } )
 MIT © [Angelo](https://github.com/angelespejo)
 `
 
-const docsReadme = () => `# @umac-js/docs
+const docsReadme = () => `${banner( `${DOCS_URL}/` )}
+
+# @umac-js/docs
 
 ${licenseBadge} ${docsBadge( `${DOCS_URL}/` )}
 
