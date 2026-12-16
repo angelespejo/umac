@@ -925,15 +925,90 @@ umac img -h
 
 > ℹ️  You can also use [umac/image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image) independently.
 
+#### Metadata and analysis
+
+```bash
+# Basic metadata: dimensions, format, color, DPI, profile, EXIF/GPS/TIFF
+umac image info image.jpg
+
+# Native description summary (labels, text, faces, people, animals, barcodes, colors, aesthetics)
+umac image info image.jpg --describe
+
+# Specific sections
+umac image info image.jpg --palette --colors 6
+umac image info screenshot.png --labels --top 5
+umac image info screenshot.png --ocr --lang es-ES,en-US
+umac image info photo.jpg --faces --landmarks --quality
+umac image info photo.jpg --barcodes --humans --animals --saliency
+umac image info photo.jpg --all --json
+```
+
+#### OCR
+
+```bash
+umac image ocr screenshot.png
+umac image ocr image.jpg result.txt
+umac image ocr image.jpg result.json --lang es-ES,en-US
+umac image ocr --list-languages
+```
+
+#### Detection
+
+Detectors: `faces`, `humans`, `animals`, `barcodes`, `saliency`, `document`, `pose`.
+
+```bash
+umac image detect faces photo.jpg --landmarks --quality
+umac image detect barcodes qr.png
+umac image detect faces,barcodes photo.jpg --json
+umac image detect all image.png
+```
+
+#### Compare images
+
+```bash
+umac image compare photo1.jpg photo2.jpg
+umac image compare a.png b.png c.png --json
+```
+
+#### Convert and transform images
+
+```bash
+umac image convert image.png result.jpg --format jpeg --quality 85
+umac image convert image.jpg --width 800
+umac image convert image.jpg --width 800 --height 600 --fit cover
+umac image convert image.jpg --crop 400x300 --crop-offset 20,40
+umac image convert image.jpg --rotate 90 --flip horizontal
+umac image convert image.jpg --strip-metadata clean.jpg
+```
+
+#### Blur faces (privacy)
+
+```bash
+umac image blur-faces photo.jpg
+umac image blur-faces photo.jpg result.png --style blur --strength 30
+```
+
+#### Generate QR codes
+
+```bash
+umac image qr "https://example.com"
+umac image qr "hello" code.png --size 1024 --margin 4 --error-correction H
+```
+
+#### macOS icons
+
+```bash
+umac image icon artwork.png
+umac image icon artwork.png AppIcon.icns
+```
+
 #### Remove background
 
 Remove the background of an image using Apple's Vision framework and save it as a transparent PNG. Requires macOS 14 (Sonoma) or later.
 
 ```bash
 umac image remove-bg image.jpg
-# or
 umac image remove-bg image.jpg result.png
-# or
 umac image remove-bg image.jpg -o result.png
 ```
 

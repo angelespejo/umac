@@ -9,6 +9,55 @@ import {
 	validateHomeDir,
 } from '@umac-js/utils'
 
+import { blurFaces }     from './blur-faces'
+import { compareImages } from './compare'
+import { convertImage }  from './convert'
+import { generateIcon }  from './icon'
+import {
+	describeImage,
+	getImageInfo,
+} from './info'
+import {
+	ensureMacOSVersion,
+	parseJxaError,
+	resolveImageInput,
+} from './jxa'
+import {
+	getImagePalette, sampleImagePixels, extractPalette,
+} from './palette'
+import { generateQr } from './qr'
+import {
+	detectImage,
+	listOcrLanguages,
+	ocrImage,
+} from './vision'
+
+import type {
+	BlurFacesOptions,
+	BlurFacesResult,
+	CompareResult,
+	ConvertOptions,
+	ConvertResult,
+	DescribeOptions,
+	DetectOptions,
+	DetectResult,
+	DetectType,
+	IconResult,
+	ImageDescription,
+	ImageInfoResult,
+	InfoOptions,
+	OcrOptions,
+	OcrResult,
+	PaletteColor,
+	QrOptions,
+	QrResult,
+	RemoveBackgroundResult,
+} from './types'
+
+export {
+	parseJxaError,
+}
+
 export const MIN_MACOS_VERSION = 14
 export const OUTPUT_SUFFIX = '-no-bg'
 
@@ -67,52 +116,7 @@ function run(argv) {
 
 }`
 
-export type RemoveBackgroundResult = {
-	/** Resolved absolute input image path. */
-	input  : string
-	/** Resolved absolute output PNG path. */
-	output : string
-}
-
-/**
- * Extracts the readable message from an `osascript` error.
- *
- * `osascript` prefixes JXA errors with the script name, `execution error` and
- * the error type, and appends the numeric error code in parentheses.
- *
- * @param   {string} stderr - Raw `stderr` from `osascript`.
- * @returns {string}        - Clean error message.
- */
-export const parseJxaError = ( stderr: string ): string => {
-
-	const trimmed = stderr.trim()
-	const match   = trimmed.match( /execution error:\s*(?:Error:\s*)+([\s\S]*?)(?:\s+\(-?\d+\))?$/ )
-
-	return match?.[1]?.trim() || trimmed
-
-}
-
 export class Image {
-
-	async #checkMacOSVersion(): Promise<string> {
-
-		const result = await run( 'sw_vers', [ '-productVersion' ] )
-
-		if ( result.failed )
-			throw new Error( result.stderr.trim() || `sw_vers failed (exit ${result.code})` )
-
-		const version = result.stdout.trim()
-		const major   = Number.parseInt( version.split( '.' )[0] || '', 10 )
-
-		if ( Number.isNaN( major ) )
-			throw new Error( `Could not determine the macOS version from "${version}"` )
-
-		if ( major < MIN_MACOS_VERSION )
-			throw new Error( `Background removal requires macOS ${MIN_MACOS_VERSION} (Sonoma) or later (detected macOS ${version}).` )
-
-		return version
-
-	}
 
 	#resolveOutput( inputPath: string, output?: string ): string {
 
@@ -156,7 +160,7 @@ export class Image {
 
 		const outputPath = this.#resolveOutput( inputPath, output )
 
-		await this.#checkMacOSVersion()
+		await ensureMacOSVersion( 'Background removal', MIN_MACOS_VERSION )
 		await ensureDir( getDirName( outputPath ) )
 
 		const result = await run( 'osascript', [
@@ -183,4 +187,178 @@ export class Image {
 
 	}
 
+	/**
+	 * Returns image metadata and optional native analysis sections.
+	 *
+	 * @param   {string}                   input     - Input image path.
+	 * @param   {InfoOptions}              [options] - Sections to include.
+	 * @returns {Promise<ImageInfoResult>}           Info result.
+	 */
+	async info( input: string, options?: InfoOptions ): Promise<ImageInfoResult> {
+
+		return getImageInfo( input, options )
+
+	}
+
+	/**
+	 * Describes an image using native Vision classifiers, OCR and detectors.
+	 *
+	 * @param   {string}                    input     - Input image path.
+	 * @param   {DescribeOptions}           [options] - Description options.
+	 * @returns {Promise<ImageDescription>}           Description result.
+	 */
+	async describe( input: string, options?: DescribeOptions ): Promise<ImageDescription> {
+
+		return describeImage( input, options )
+
+	}
+
+	/**
+	 * Extracts text from an image.
+	 *
+	 * @param   {string}             input     - Input image path.
+	 * @param   {OcrOptions}         [options] - OCR options.
+	 * @returns {Promise<OcrResult>}           OCR result.
+	 */
+	async ocr( input: string, options?: OcrOptions ): Promise<OcrResult> {
+
+		return ocrImage( input, options )
+
+	}
+
+	/**
+	 * Lists the languages supported by Apple's OCR.
+	 *
+	 * @param   {boolean}           [fast] - Use the fast recognition level.
+	 * @returns {Promise<string[]>}        Supported language identifiers.
+	 */
+	async listOcrLanguages( fast = false ): Promise<string[]> {
+
+		return listOcrLanguages( fast )
+
+	}
+
+	/**
+	 * Detects faces, people, animals, barcodes, saliency, documents or poses.
+	 *
+	 * @param   {string}                            input     - Input image path.
+	 * @param   {DetectType | DetectType[] | 'all'} types     - Detector(s) to run.
+	 * @param   {DetectOptions}                     [options] - Detector options.
+	 * @returns {Promise<DetectResult>}                       Detection result.
+	 */
+	async detect(
+		input: string,
+		types: DetectType | DetectType[] | 'all',
+		options?: DetectOptions,
+	): Promise<DetectResult> {
+
+		return detectImage( input, types, options )
+
+	}
+
+	/**
+	 * Compares images using Vision feature prints.
+	 *
+	 * @param   {string[]}               inputs - Input image paths.
+	 * @returns {Promise<CompareResult>}        Pairwise comparisons.
+	 */
+	async compare( inputs: string[] ): Promise<CompareResult> {
+
+		return compareImages( inputs )
+
+	}
+
+	/**
+	 * Returns the dominant colors of an image.
+	 *
+	 * @param   {string}                  input    - Input image path.
+	 * @param   {number}                  [colors] - Number of colors.
+	 * @returns {Promise<PaletteColor[]>}          Dominant colors.
+	 */
+	async palette( input: string, colors = 5 ): Promise<PaletteColor[]> {
+
+		const inputPath = await resolveImageInput( input )
+		if ( !Number.isInteger( colors ) || colors < 1 || colors > 20 )
+			throw new Error( 'Palette color count must be an integer between 1 and 20.' )
+
+		const pixels = await sampleImagePixels( inputPath )
+
+		return extractPalette( pixels, colors )
+
+	}
+
+	/**
+	 * Transforms and converts an image using native macOS tools.
+	 *
+	 * @param   {string}                 input     - Input image path.
+	 * @param   {string}                 [output]  - Output image path.
+	 * @param   {ConvertOptions}         [options] - Conversion options.
+	 * @returns {Promise<ConvertResult>}           Conversion result.
+	 */
+	async convert(
+		input: string,
+		output?: string,
+		options?: ConvertOptions,
+	): Promise<ConvertResult> {
+
+		return convertImage( input, output, options )
+
+	}
+
+	/**
+	 * Detects faces and pixelates or blurs them for privacy.
+	 *
+	 * @param   {string}                   input     - Input image path.
+	 * @param   {string}                   [output]  - Output image path.
+	 * @param   {BlurFacesOptions}         [options] - Blur options.
+	 * @returns {Promise<BlurFacesResult>}           Blur result.
+	 */
+	async blurFaces(
+		input: string,
+		output?: string,
+		options?: BlurFacesOptions,
+	): Promise<BlurFacesResult> {
+
+		return blurFaces( input, output, options )
+
+	}
+
+	/**
+	 * Generates a QR code PNG using CoreImage.
+	 *
+	 * @param   {string}            text      - Text or URL to encode.
+	 * @param   {string}            [output]  - Output path.
+	 * @param   {QrOptions}         [options] - QR options.
+	 * @returns {Promise<QrResult>}           QR result.
+	 */
+	async qr(
+		text: string,
+		output?: string,
+		options?: QrOptions,
+	): Promise<QrResult> {
+
+		return generateQr( text, output, options )
+
+	}
+
+	/**
+	 * Creates a macOS `.icns` icon from an image.
+	 *
+	 * @param   {string}              input    - Input image path.
+	 * @param   {string}              [output] - Output `.icns` path.
+	 * @returns {Promise<IconResult>}          Icon result.
+	 */
+	async icon( input: string, output?: string ): Promise<IconResult> {
+
+		return generateIcon( input, output )
+
+	}
+
+}
+
+export {
+	getImagePalette,
+}
+export type {
+	RemoveBackgroundResult,
 }
