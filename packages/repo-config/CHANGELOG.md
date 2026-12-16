@@ -1,5 +1,13 @@
 # @umac-js/repo-config
 
+## 3.1.1
+
+### Patch Changes
+
+- [`bcb30f9`](https://github.com/angelespejo/umac/commit/bcb30f978156e898edfba93bf1fb054323abedf0) Thanks [@angelespejo](https://github.com/angelespejo)! - # Patch release
+
+  Synchronize all packages at the next patch version and include internal tooling script updates.
+
 ## 3.1.0
 
 ### Minor Changes
