@@ -14,7 +14,12 @@ import {
 	cliVersion,
 	CMD as CoreCMD,
 } from './core/core.cli'
-import { cliInfo }  from './core/info.cli'
+import { cliInfo } from './core/info.cli'
+import {
+	cliMemory,
+	cliMonitor,
+	cliProcesses,
+} from './core/monitor.cli'
 import { cliPower } from './core/power.cli'
 import {
 	cliSleep,
@@ -38,6 +43,9 @@ const cli = new UmacCommand( {
 			cliSleepNow.cmd,
 			cliSleep.cmd,
 			cliInfo.cmd,
+			cliMonitor.cmd,
+			cliMemory.cmd,
+			cliProcesses.cmd,
 			cliPower.cmd,
 			cliTemperature.cmd,
 			cliHardware.cmd,
@@ -63,6 +71,12 @@ const cli = new UmacCommand( {
 			await cliSleep.fn( data )
 		else if ( argv.existsCmd( cliInfo.cmd.value ) )
 			await cliInfo.fn( data )
+		else if ( argv.existsCmd( cliMonitor.cmd.value ) )
+			await cliMonitor.fn( data )
+		else if ( argv.existsCmd( cliMemory.cmd.value ) )
+			await cliMemory.fn( data )
+		else if ( argv.existsCmd( cliProcesses.cmd.value ) )
+			await cliProcesses.fn( data )
 		else if ( argv.existsCmd( cliPower.cmd.value ) )
 			await cliPower.fn( data )
 		else if ( argv.existsCmd( cliTemperature.cmd.value ) )

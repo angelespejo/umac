@@ -12,6 +12,10 @@
 - Manage sleep and sleep mode.
 - Query power: battery state, cycles/health and charger.
 - Read CPU, GPU, disk temperatures and thermal pressure.
+- **System monitor**: one-shot snapshot or live `--watch` view with CPU, memory, swap, disk I/O, network throughput and top processes.
+- **Memory details**: RAM breakdown, swap usage, memory pressure level and swap/page counters.
+- **Process list**: sortable and filterable process table by CPU, memory, PID or name, with JSON output.
+- **Disk & network activity**: cumulative read/write totals, per-disk throughput and per-interface traffic with live rates.
 
 ## 📦 Installation
 
@@ -48,10 +52,10 @@ bun add @umac-js/system
 ```bash
 # View USB info in json format
 umac system info view --type USB -f json
-# Show battery, cycles and charger info
-umac system power
-# Show only battery status
-umac system power --battery
+# Take a single system activity snapshot
+umac system monitor
+# Open the live system monitor
+umac system monitor --watch
 ```
 
 ## 📋 Commands
@@ -67,6 +71,9 @@ umac system power --battery
 | `umac system info` | Show info about system |
 | `umac system info list` | List all info types |
 | `umac system info view` | View system info |
+| `umac system monitor` | Show system activity: CPU, memory, swap, disk, network and processes |
+| `umac system memory` | Show memory usage, swap and memory pressure |
+| `umac system processes` | List processes sorted by CPU or memory usage |
 | `umac system power` | Power and battery utilities. battery, cycles, charger... |
 | `umac system temp` | Show system temperatures. CPU, GPU, disk and thermal pressure |
 | `umac system hardware` | Show hardware information |
@@ -74,9 +81,10 @@ umac system power --battery
 ## 🧩 Library
 
 ```ts
-import { System } from '@umac-js/system'
+import { System, Monitor } from '@umac-js/system'
 
-const system = new System()
+const system  = new System()
+const monitor = new Monitor()
 
 await system.reboot()
 await system.shutdown()
@@ -89,6 +97,22 @@ const info    = await system.info.list()
 const battery = await system.power.battery()
 const cycles  = await system.power.cycles()
 const temps   = await system.temperature.get( { cpu: true, thermal: true } )
+
+// System monitor (same API via system.monitor)
+const snapshot = await system.monitor.snapshot( {
+	limit  : 15,
+	sort   : 'cpu',
+	filter : 'browser',
+} )
+
+const memory  = await monitor.memory()
+const swap    = await monitor.swap()
+const processes = await monitor.processes( { sort: 'mem', limit: 10 } )
+const disk    = await monitor.disk()
+const network = await monitor.network()
+
+// Network rates from two samples
+const nextNetwork = await monitor.network( network, 2 )
 ```
 
 See the [library reference](https://umac.pigeonposse.com/plugins/system/library) for the full API.
@@ -96,6 +120,7 @@ See the [library reference](https://umac.pigeonposse.com/plugins/system/library)
 ## ⚙️ Requirements
 
 - macOS.
+- Monitoring commands use only built-in macOS tools (`top`, `vm_stat`, `memory_pressure`, `sysctl`, `ps`, `iostat`, `netstat`). No `sudo`, extra permissions or third-party tools are required.
 - Some operations (shutdown, reboot, updates) may require `sudo` or admin privileges.
 
 ## 📚 Documentation
