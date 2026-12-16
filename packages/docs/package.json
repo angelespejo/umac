@@ -1,0 +1,38 @@
+{
+	"name": "@umac-js/docs",
+	"version": "3.1.1",
+	"private": true,
+	"description": "Documentation site and README generator for umac",
+	"homepage": "https://umac.pigeonposse.com",
+	"bugs": {
+		"url": "https://github.com/angelespejo/umac/issues",
+		"email": "dev@pigeonposse.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/angelespejo/umac/tree/main",
+		"directory": "packages/docs"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "Angelo",
+		"email": "angelo@pigeonposse.com",
+		"url": "https://github.com/angelespejo"
+	},
+	"type": "module",
+	"scripts": {
+		"sync": "tsx scripts/sync-docs.mjs",
+		"dev": "tsx scripts/sync-docs.mjs && vitepress dev",
+		"build": "tsx scripts/sync-docs.mjs && vitepress build",
+		"preview": "vitepress preview",
+		"readmes": "tsx scripts/build-readmes.mjs",
+		"check": "tsx scripts/check-docs.mjs",
+		"deploy": "wrangler deploy"
+	},
+	"devDependencies": {
+		"tsx": "4.23.16",
+		"vitepress": "1.6.4",
+		"vue": "3.5.47",
+		"wrangler": "4.173.1"
+	}
+}

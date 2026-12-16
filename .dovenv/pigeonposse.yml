@@ -10,7 +10,7 @@ web:
     homepage: https://github.com/angelespejo/umac
     library: https://npmjs.com/umac
     changelog: https://github.com/angelespejo/umac/blob/main/packages/umac/CHANGELOG.md
-    docs: https://github.com/angelespejo/umac/tree/main
+    docs: https://umac.pigeonposse.com
     type:
       - cli
       - bin

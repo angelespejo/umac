@@ -67,3 +67,8 @@ packages/**/build
 docs/dev-dist
 **/docs/dev-dist
 .wrangler/**
+packages/docs/src
+packages/docs/.vitepress/generated
+packages/docs/.vitepress/cache
+packages/docs/.vitepress/dist
+packages/docs/.vitepress/.temp

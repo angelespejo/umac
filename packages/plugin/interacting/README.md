@@ -1,164 +1,135 @@
 # @umac-js/interacting
 
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
+[![npm](https://img.shields.io/npm/v/@umac-js/interacting?style=flat-square)](https://www.npmjs.com/package/@umac-js/interacting) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/plugins/interacting/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-[![BANNER](https://github.com/angelespejo/umac//blob/main/docs/public/banner.png?raw=true)](https://github.com/angelespejo/umac)
+> Notifications, dialogs, alerts, speech, prompts, clipboard, keyboard, screen capture and Siri.
 
-[![License](https://img.shields.io/github/license/pigeonposse/umac?style=for-the-badge&color=green&logoColor=white)](/LICENSE)
-[![Version](https://img.shields.io/npm/v/umac?style=for-the-badge&color=blue&label=Version)](https://www.npmjs.com/package/umac)
+## ✨ Features
 
+- Show native notifications, alerts and dialogs.
+- Speak text with `say`.
+- Prompt for input, selections, colors, files and folders.
+- Read and write the system clipboard.
+- Simulate keyboard presses and text input.
+- Capture screenshots and record screen videos.
+- Interact with Siri.
 
-MacOS Interacting utils
+## 📦 Installation
 
-## Table of contents
-
-- [🍎 umac (toolkit)](#-umac-toolkit)
-- [🗝 Prerequisites](#-prerequisites)
-- [🚀 Quick start](#-quick-start)
-  - [JavaScript / TypeScript library](#javascript--typescript-library)
-  - [CLI](#cli)
-  - [Use Executable](#use-executable)
-- [🔑 Installation](#-installation)
-- [➕ More](#-more)
-- [👨‍💻 Development](#-development)
-- [❤️ Donate](#-donate)
-- [📜 License](#-license)
-- [✨ About us](#-about-us)
-
-
-## 🍎 umac (toolkit)
-
-**umac** is a toolkit with terminal utilities for **macOS** 🍎: install apps, force close apps, clear cache, add desk notifications, change shell, and more.
-
-[Read more](https://github.com/angelespejo/umac/)
-
-## 🗝 Prerequisites
-
-- A system based on **DarwinOS**, that is, any **Apple** computer 🍎
-
-## 🚀 Quick start
-
-### JavaScript / TypeScript library
-
-You can also use `umac` as a **JS** / **TS** library directly in your project.
-
-### CLI
-
-Quickly run the command line with:
+### CLI (all plugins)
 
 ```bash
-npx umac <command> [...flags]
+brew tap angelespejo/umac
+brew install umac
+umac interacting --help
 ```
 
-### Use Executable
+Or run it without installing:
 
-You can download the binary directly from the [releases](https://github.com/angelespejo/umac/releases) section
+```bash
+npx umac interacting --help
+```
 
+The standalone `umac-interacting` binary is also available when installing this package from npm.
 
-## 🔑 Installation
+### Library
 
-```bash 
+```bash
 npm install @umac-js/interacting
 # or
-pnpm install @umac-js/interacting
+pnpm add @umac-js/interacting
 # or
 yarn add @umac-js/interacting
 # or
 bun add @umac-js/interacting
-# or
-deno add @umac-js/interacting
 ```
 
-## ➕ More
+## 🚀 Quick start
 
-- 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
-- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
-- 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
-  - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
-  - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
-  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
-  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
-  - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
-  - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
-  - [Image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image)
-  - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
-  - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
-  - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
-  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
-  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
-  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
-  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
-  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
-  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
+```bash
+# Capture full screen to screenshot.png
+umac interacting screen capture -o ./screenshot.png
+# Capture a 400x300 region at (100,100)
+umac interacting screen capture -o ./region.png --mode 100,100,400,300
+# Capture a window (requires interaction)
+umac interacting screen capture --output ./window.png --mode window
+```
 
+## 📋 Commands
 
----
+| Command | Description |
+| --- | --- |
+| `umac interacting notification` | Set a macOS notification |
+| `umac interacting dialog` | Set a macOS dialog |
+| `umac interacting alert` | Set a macOS alert |
+| `umac interacting say` | Display voice message |
+| `umac interacting siri` | Interact with Siri |
+| `umac interacting screen` | Capture screenshots or record screen videos |
+| `umac interacting screen capture` | Capture a screenshot |
+| `umac interacting screen record` | Record a screen video |
+| `umac interacting keyboard` | Simulate keyboard input using AppleScript |
+| `umac interacting keyboard write` | Type a string using keystrokes |
+| `umac interacting keyboard press` | Press a key or key combination |
+| `umac interacting keyboard codes` | Show key codes available |
+| `umac interacting keyboard modifiers` | Show modifiers available |
+| `umac interacting clipboard` | Read or write the clipboard |
+| `umac interacting clipboard read` | Read the current clipboard content |
+| `umac interacting clipboard write` | Write text to the clipboard |
+| `umac interacting prompt` | Set custom prompts like, text, choices, files, color etc |
+| `umac interacting prompt file` | Folder prompt |
+| `umac interacting prompt folder` | Folder prompt |
+| `umac interacting prompt color` | Color prompt |
+| `umac interacting prompt select` | Select prompt |
+| `umac interacting prompt input` | File prompt |
 
-## 👨‍💻 Development
+## 🧩 Library
 
-__umac__ is an open-source project and its development is open to anyone who wants to participate.
+```ts
+import {
+	Notification,
+	Alert,
+	Dialog,
+	Say,
+	Prompt,
+	Clipboard,
+} from '@umac-js/interacting'
 
-[![Issues](https://img.shields.io/badge/Issues-grey?style=for-the-badge)](https://github.com/angelespejo/umac/issues)
-[![Pull requests](https://img.shields.io/badge/Pulls-grey?style=for-the-badge)]({{const.REPO_URL}}pulls)
-[![Read more](https://img.shields.io/badge/Read%20more-grey?style=for-the-badge)]({{const.pkg.homepage}})
+await new Notification().run( {
+	title : 'umac',
+	desc  : 'Build finished',
+	sound : 'Glass',
+} )
 
-## ❤️ Donate
+const ok = await new Alert().run( { desc: 'Continue?' } )
+await new Dialog().run( { desc: 'Choose an option', extraButton: 'More' } )
+await new Say().run( 'Hello from umac' )
 
-Help us to develop more interesting things.
+const answer = await new Prompt().input( { desc: 'Your name?' } )
+const choice = await new Prompt().select( {
+	desc  : 'Pick one',
+	items : [ 'A', 'B' ],
+} )
 
-[![Donate](https://img.shields.io/badge/Donate-grey?style=for-the-badge)](https://github.com/sponsors/angelespejo)
+await new Clipboard().write( 'hello' )
+const text = await new Clipboard().read()
+```
 
-## 📜 License
+See the [library reference](https://umac.pigeonposse.com/plugins/interacting/library) for the full API.
 
-This software is licensed with __[MIT](https://github.com/angelespejo/umac/blob/main/LICENSE)__.
+## ⚙️ Requirements
 
-[![Read more](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/angelespejo/umac/blob/main/LICENSE)
+- macOS.
+- Accessibility permission for keyboard simulation.
+- Screen Recording permission for screen capture/recording.
 
-## ✨ About us
+## 📚 Documentation
 
-*PigeonPosse* is a __code development collective__ focused on creating practical and interesting tools that help developers and users enjoy a more agile and comfortable experience. Our projects cover various programming sectors and we do not have a thematic limitation in terms of projects.
+- [Plugin documentation](https://umac.pigeonposse.com/plugins/interacting/)
+- [CLI reference](https://umac.pigeonposse.com/plugins/interacting/cli)
+- [Library reference](https://umac.pigeonposse.com/plugins/interacting/library)
+- [Installation guide](https://umac.pigeonposse.com/guide/installation)
+- [All plugins](https://umac.pigeonposse.com/plugins/)
 
-[![More](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/pigeonposse)
+## 📄 License
 
-
-
-
----
-
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
-
-<!--
-
-██████╗ ██╗ ██████╗ ███████╗ ██████╗ ███╗   ██╗██████╗  ██████╗ ███████╗███████╗███████╗
-██╔══██╗██║██╔════╝ ██╔════╝██╔═══██╗████╗  ██║██╔══██╗██╔═══██╗██╔════╝██╔════╝██╔════╝
-██████╔╝██║██║  ███╗█████╗  ██║   ██║██╔██╗ ██║██████╔╝██║   ██║███████╗███████╗█████╗  
-██╔═══╝ ██║██║   ██║██╔══╝  ██║   ██║██║╚██╗██║██╔═══╝ ██║   ██║╚════██║╚════██║██╔══╝  
-██║     ██║╚██████╔╝███████╗╚██████╔╝██║ ╚████║██║     ╚██████╔╝███████║███████║███████╗
-╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝      ╚═════╝ ╚══════╝╚══════╝╚══════╝
-█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗                                  
-╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝                                  
-██╗   ██╗███╗   ███╗ █████╗  ██████╗                                                    
-██║   ██║████╗ ████║██╔══██╗██╔════╝                                                    
-██║   ██║██╔████╔██║███████║██║                                                         
-██║   ██║██║╚██╔╝██║██╔══██║██║                                                         
-╚██████╔╝██║ ╚═╝ ██║██║  ██║╚██████╗                                                    
- ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝                                                    
-
-- Author: [Angelo](https://github.com/angelespejo)
-
-
-
--->
-
+MIT © [Angelo](https://github.com/angelespejo)

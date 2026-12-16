@@ -1,0 +1,24 @@
+---
+title: CLI
+description: "Native macOS image analysis, OCR, conversion, QR, icons and background removal."
+order: 2
+---
+
+# Image CLI
+
+`@umac-js/image` provides the `umac image` command. Installing the package from npm also includes the standalone `umac-image` binary.
+
+## Installation
+
+```bash
+brew tap angelespejo/umac
+brew install umac
+# or run without installing
+npx umac image --help
+```
+
+<!-- @umac:cli -->
+
+## Notes
+
+Add `--json` for structured output. Bounding boxes are returned both normalized (`box`) and in pixels (`pixelBox`). `convert` defaults to `<name>-converted.<ext>`, `blur-faces` to `<name>-blurred.<ext>`, `qr` to `qr.png` and `icon` to `<name>.icns`.

@@ -1,164 +1,92 @@
 # @umac-js/open
 
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
+[![npm](https://img.shields.io/npm/v/@umac-js/open?style=flat-square)](https://www.npmjs.com/package/@umac-js/open) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/plugins/open/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-[![BANNER](https://github.com/angelespejo/umac//blob/main/docs/public/banner.png?raw=true)](https://github.com/angelespejo/umac)
+> Open files, folders and URLs in Finder, a browser or a specific macOS app.
 
-[![License](https://img.shields.io/github/license/pigeonposse/umac?style=for-the-badge&color=green&logoColor=white)](/LICENSE)
-[![Version](https://img.shields.io/npm/v/umac?style=for-the-badge&color=blue&label=Version)](https://www.npmjs.com/package/umac)
+## ✨ Features
 
+- Open files, folders and URLs with Finder or a specific app.
+- Built-in shortcuts for popular browsers and apps (Chrome, Firefox, Safari, Opera, Tor, Edge, Brave, Vivaldi, VS Code, TextEdit, Preview).
+- Open with the system default browser.
+- JSON output with opened path, target app and whether it is a directory.
 
-Open a file, directory or URL with a specific application
+## 📦 Installation
 
-## Table of contents
-
-- [🍎 umac (toolkit)](#-umac-toolkit)
-- [🗝 Prerequisites](#-prerequisites)
-- [🚀 Quick start](#-quick-start)
-  - [JavaScript / TypeScript library](#javascript--typescript-library)
-  - [CLI](#cli)
-  - [Use Executable](#use-executable)
-- [🔑 Installation](#-installation)
-- [➕ More](#-more)
-- [👨‍💻 Development](#-development)
-- [❤️ Donate](#-donate)
-- [📜 License](#-license)
-- [✨ About us](#-about-us)
-
-
-## 🍎 umac (toolkit)
-
-**umac** is a toolkit with terminal utilities for **macOS** 🍎: install apps, force close apps, clear cache, add desk notifications, change shell, and more.
-
-[Read more](https://github.com/angelespejo/umac/)
-
-## 🗝 Prerequisites
-
-- A system based on **DarwinOS**, that is, any **Apple** computer 🍎
-
-## 🚀 Quick start
-
-### JavaScript / TypeScript library
-
-You can also use `umac` as a **JS** / **TS** library directly in your project.
-
-### CLI
-
-Quickly run the command line with:
+### CLI (all plugins)
 
 ```bash
-npx umac <command> [...flags]
+brew tap angelespejo/umac
+brew install umac
+umac open --help
 ```
 
-### Use Executable
+Or run it without installing:
 
-You can download the binary directly from the [releases](https://github.com/angelespejo/umac/releases) section
+```bash
+npx umac open --help
+```
 
+The standalone `umac-open` binary is also available when installing this package from npm.
 
-## 🔑 Installation
+### Library
 
-```bash 
+```bash
 npm install @umac-js/open
 # or
-pnpm install @umac-js/open
+pnpm add @umac-js/open
 # or
 yarn add @umac-js/open
 # or
 bun add @umac-js/open
-# or
-deno add @umac-js/open
 ```
 
-## ➕ More
+## 🚀 Quick start
 
-- 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
-- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
-- 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
-  - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
-  - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
-  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
-  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
-  - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
-  - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
-  - [Image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image)
-  - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
-  - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
-  - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
-  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
-  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
-  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
-  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
-  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
-  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
+```bash
+# Open the file in Finder
+umac open /path/to/file
+# Open the file in Chrome
+umac open /path/to/file --chrome
+# Open the file in TextEdit App
+umac open ./package.json --text-edit
+```
 
+## 📋 Commands
 
----
+| Command | Description |
+| --- | --- |
+| `umac open path` | The path to open. Defaults to the current directory |
 
-## 👨‍💻 Development
+## 🧩 Library
 
-__umac__ is an open-source project and its development is open to anyone who wants to participate.
+```ts
+import { Open, APP_PATH } from '@umac-js/open'
 
-[![Issues](https://img.shields.io/badge/Issues-grey?style=for-the-badge)](https://github.com/angelespejo/umac/issues)
-[![Pull requests](https://img.shields.io/badge/Pulls-grey?style=for-the-badge)]({{const.REPO_URL}}pulls)
-[![Read more](https://img.shields.io/badge/Read%20more-grey?style=for-the-badge)]({{const.pkg.homepage}})
+const open = new Open()
 
-## ❤️ Donate
+await open.run( '/path/to/file.pdf' )
+await open.run( '/path/to/index.html', 'CHROME' )
+await open.run( 'https://example.com', { type: 'browser-default' } )
 
-Help us to develop more interesting things.
+console.log( APP_PATH.VSCODE )
+```
 
-[![Donate](https://img.shields.io/badge/Donate-grey?style=for-the-badge)](https://github.com/sponsors/angelespejo)
+See the [library reference](https://umac.pigeonposse.com/plugins/open/library) for the full API.
 
-## 📜 License
+## ⚙️ Requirements
 
-This software is licensed with __[MIT](https://github.com/angelespejo/umac/blob/main/LICENSE)__.
+- macOS.
+- The target application must be installed for app-specific flags.
 
-[![Read more](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/angelespejo/umac/blob/main/LICENSE)
+## 📚 Documentation
 
-## ✨ About us
+- [Plugin documentation](https://umac.pigeonposse.com/plugins/open/)
+- [CLI reference](https://umac.pigeonposse.com/plugins/open/cli)
+- [Library reference](https://umac.pigeonposse.com/plugins/open/library)
+- [Installation guide](https://umac.pigeonposse.com/guide/installation)
+- [All plugins](https://umac.pigeonposse.com/plugins/)
 
-*PigeonPosse* is a __code development collective__ focused on creating practical and interesting tools that help developers and users enjoy a more agile and comfortable experience. Our projects cover various programming sectors and we do not have a thematic limitation in terms of projects.
+## 📄 License
 
-[![More](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/pigeonposse)
-
-
-
-
----
-
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
-
-<!--
-
-██████╗ ██╗ ██████╗ ███████╗ ██████╗ ███╗   ██╗██████╗  ██████╗ ███████╗███████╗███████╗
-██╔══██╗██║██╔════╝ ██╔════╝██╔═══██╗████╗  ██║██╔══██╗██╔═══██╗██╔════╝██╔════╝██╔════╝
-██████╔╝██║██║  ███╗█████╗  ██║   ██║██╔██╗ ██║██████╔╝██║   ██║███████╗███████╗█████╗  
-██╔═══╝ ██║██║   ██║██╔══╝  ██║   ██║██║╚██╗██║██╔═══╝ ██║   ██║╚════██║╚════██║██╔══╝  
-██║     ██║╚██████╔╝███████╗╚██████╔╝██║ ╚████║██║     ╚██████╔╝███████║███████║███████╗
-╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝      ╚═════╝ ╚══════╝╚══════╝╚══════╝
-█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗                                  
-╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝                                  
-██╗   ██╗███╗   ███╗ █████╗  ██████╗                                                    
-██║   ██║████╗ ████║██╔══██╗██╔════╝                                                    
-██║   ██║██╔████╔██║███████║██║                                                         
-██║   ██║██║╚██╔╝██║██╔══██║██║                                                         
-╚██████╔╝██║ ╚═╝ ██║██║  ██║╚██████╗                                                    
- ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝                                                    
-
-- Author: [Angelo](https://github.com/angelespejo)
-
-
-
--->
-
+MIT © [Angelo](https://github.com/angelespejo)

@@ -1,164 +1,82 @@
 # @umac-js/desktop
 
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
+[![npm](https://img.shields.io/npm/v/@umac-js/desktop?style=flat-square)](https://www.npmjs.com/package/@umac-js/desktop) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/plugins/desktop/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-[![BANNER](https://github.com/angelespejo/umac//blob/main/docs/public/banner.png?raw=true)](https://github.com/angelespejo/umac)
+> Change, add and remove macOS desktop wallpapers.
 
-[![License](https://img.shields.io/github/license/pigeonposse/umac?style=for-the-badge&color=green&logoColor=white)](/LICENSE)
-[![Version](https://img.shields.io/npm/v/umac?style=for-the-badge&color=blue&label=Version)](https://www.npmjs.com/package/umac)
+## ✨ Features
 
+- Change the desktop picture by path or by name from the desktop pictures directory.
+- Add individual images or all images from a directory (non-recursive).
+- Remove desktop pictures interactively or by name.
+- Use system desktop pictures as source with `--sys`.
 
-MacOS Desktop utils
+## 📦 Installation
 
-## Table of contents
-
-- [🍎 umac (toolkit)](#-umac-toolkit)
-- [🗝 Prerequisites](#-prerequisites)
-- [🚀 Quick start](#-quick-start)
-  - [JavaScript / TypeScript library](#javascript--typescript-library)
-  - [CLI](#cli)
-  - [Use Executable](#use-executable)
-- [🔑 Installation](#-installation)
-- [➕ More](#-more)
-- [👨‍💻 Development](#-development)
-- [❤️ Donate](#-donate)
-- [📜 License](#-license)
-- [✨ About us](#-about-us)
-
-
-## 🍎 umac (toolkit)
-
-**umac** is a toolkit with terminal utilities for **macOS** 🍎: install apps, force close apps, clear cache, add desk notifications, change shell, and more.
-
-[Read more](https://github.com/angelespejo/umac/)
-
-## 🗝 Prerequisites
-
-- A system based on **DarwinOS**, that is, any **Apple** computer 🍎
-
-## 🚀 Quick start
-
-### JavaScript / TypeScript library
-
-You can also use `umac` as a **JS** / **TS** library directly in your project.
-
-### CLI
-
-Quickly run the command line with:
+### CLI (all plugins)
 
 ```bash
-npx umac <command> [...flags]
+brew tap angelespejo/umac
+brew install umac
+umac desktop --help
 ```
 
-### Use Executable
+Or run it without installing:
 
-You can download the binary directly from the [releases](https://github.com/angelespejo/umac/releases) section
+```bash
+npx umac desktop --help
+```
 
+The standalone `umac-desktop` binary is also available when installing this package from npm.
 
-## 🔑 Installation
+### Library
 
-```bash 
+```bash
 npm install @umac-js/desktop
 # or
-pnpm install @umac-js/desktop
+pnpm add @umac-js/desktop
 # or
 yarn add @umac-js/desktop
 # or
 bun add @umac-js/desktop
-# or
-deno add @umac-js/desktop
 ```
 
-## ➕ More
+## 🚀 Quick start
 
-- 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
-- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
-- 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
-  - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
-  - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
-  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
-  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
-  - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
-  - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
-  - [Image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image)
-  - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
-  - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
-  - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
-  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
-  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
-  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
-  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
-  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
-  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
+```bash
+umac desktop --help
+```
 
+## 📋 Commands
 
----
+| Command | Description |
+| --- | --- |
+| `umac desktop remove` | Remove Desktop image. Without names, select one interactively. |
+| `umac desktop change` | Change the Desktop image using a path or the name of an image in the desktop pictures directory. |
+| `umac desktop add` | Add a Desktop image to the desktop pictures directory. |
 
-## 👨‍💻 Development
+## 🧩 Library
 
-__umac__ is an open-source project and its development is open to anyone who wants to participate.
+```ts
+import cli, { CMD } from '@umac-js/desktop'
 
-[![Issues](https://img.shields.io/badge/Issues-grey?style=for-the-badge)](https://github.com/angelespejo/umac/issues)
-[![Pull requests](https://img.shields.io/badge/Pulls-grey?style=for-the-badge)]({{const.REPO_URL}}pulls)
-[![Read more](https://img.shields.io/badge/Read%20more-grey?style=for-the-badge)]({{const.pkg.homepage}})
+await cli.run( [ CMD.CHANGE, '/path/to/wallpaper.jpg' ] )
+```
 
-## ❤️ Donate
+See the [library reference](https://umac.pigeonposse.com/plugins/desktop/library) for the full API.
 
-Help us to develop more interesting things.
+## ⚙️ Requirements
 
-[![Donate](https://img.shields.io/badge/Donate-grey?style=for-the-badge)](https://github.com/sponsors/angelespejo)
+- macOS.
 
-## 📜 License
+## 📚 Documentation
 
-This software is licensed with __[MIT](https://github.com/angelespejo/umac/blob/main/LICENSE)__.
+- [Plugin documentation](https://umac.pigeonposse.com/plugins/desktop/)
+- [CLI reference](https://umac.pigeonposse.com/plugins/desktop/cli)
+- [Library reference](https://umac.pigeonposse.com/plugins/desktop/library)
+- [Installation guide](https://umac.pigeonposse.com/guide/installation)
+- [All plugins](https://umac.pigeonposse.com/plugins/)
 
-[![Read more](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/angelespejo/umac/blob/main/LICENSE)
+## 📄 License
 
-## ✨ About us
-
-*PigeonPosse* is a __code development collective__ focused on creating practical and interesting tools that help developers and users enjoy a more agile and comfortable experience. Our projects cover various programming sectors and we do not have a thematic limitation in terms of projects.
-
-[![More](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/pigeonposse)
-
-
-
-
----
-
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
-
-<!--
-
-██████╗ ██╗ ██████╗ ███████╗ ██████╗ ███╗   ██╗██████╗  ██████╗ ███████╗███████╗███████╗
-██╔══██╗██║██╔════╝ ██╔════╝██╔═══██╗████╗  ██║██╔══██╗██╔═══██╗██╔════╝██╔════╝██╔════╝
-██████╔╝██║██║  ███╗█████╗  ██║   ██║██╔██╗ ██║██████╔╝██║   ██║███████╗███████╗█████╗  
-██╔═══╝ ██║██║   ██║██╔══╝  ██║   ██║██║╚██╗██║██╔═══╝ ██║   ██║╚════██║╚════██║██╔══╝  
-██║     ██║╚██████╔╝███████╗╚██████╔╝██║ ╚████║██║     ╚██████╔╝███████║███████║███████╗
-╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝      ╚═════╝ ╚══════╝╚══════╝╚══════╝
-█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗                                  
-╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝                                  
-██╗   ██╗███╗   ███╗ █████╗  ██████╗                                                    
-██║   ██║████╗ ████║██╔══██╗██╔════╝                                                    
-██║   ██║██╔████╔██║███████║██║                                                         
-██║   ██║██║╚██╔╝██║██╔══██║██║                                                         
-╚██████╔╝██║ ╚═╝ ██║██║  ██║╚██████╗                                                    
- ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝                                                    
-
-- Author: [Angelo](https://github.com/angelespejo)
-
-
-
--->
-
+MIT © [Angelo](https://github.com/angelespejo)

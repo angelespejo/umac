@@ -1,164 +1,103 @@
 # @umac-js/notes
 
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
+[![npm](https://img.shields.io/npm/v/@umac-js/notes?style=flat-square)](https://www.npmjs.com/package/@umac-js/notes) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/plugins/notes/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-[![BANNER](https://github.com/angelespejo/umac//blob/main/docs/public/banner.png?raw=true)](https://github.com/angelespejo/umac)
+> Create, read, move, rename and remove Apple Notes and folders.
 
-[![License](https://img.shields.io/github/license/pigeonposse/umac?style=for-the-badge&color=green&logoColor=white)](/LICENSE)
-[![Version](https://img.shields.io/npm/v/umac?style=for-the-badge&color=blue&label=Version)](https://www.npmjs.com/package/umac)
+## ✨ Features
 
+- Open and focus existing notes or create new notes.
+- Create notes and nested folders, remove, move and rename them.
+- List notes with metadata and content preview.
+- Check whether notes or folders exist.
 
-MacOS Notes utils
+## 📦 Installation
 
-## Table of contents
-
-- [🍎 umac (toolkit)](#-umac-toolkit)
-- [🗝 Prerequisites](#-prerequisites)
-- [🚀 Quick start](#-quick-start)
-  - [JavaScript / TypeScript library](#javascript--typescript-library)
-  - [CLI](#cli)
-  - [Use Executable](#use-executable)
-- [🔑 Installation](#-installation)
-- [➕ More](#-more)
-- [👨‍💻 Development](#-development)
-- [❤️ Donate](#-donate)
-- [📜 License](#-license)
-- [✨ About us](#-about-us)
-
-
-## 🍎 umac (toolkit)
-
-**umac** is a toolkit with terminal utilities for **macOS** 🍎: install apps, force close apps, clear cache, add desk notifications, change shell, and more.
-
-[Read more](https://github.com/angelespejo/umac/)
-
-## 🗝 Prerequisites
-
-- A system based on **DarwinOS**, that is, any **Apple** computer 🍎
-
-## 🚀 Quick start
-
-### JavaScript / TypeScript library
-
-You can also use `umac` as a **JS** / **TS** library directly in your project.
-
-### CLI
-
-Quickly run the command line with:
+### CLI (all plugins)
 
 ```bash
-npx umac <command> [...flags]
+brew tap angelespejo/umac
+brew install umac
+umac notes --help
 ```
 
-### Use Executable
+Or run it without installing:
 
-You can download the binary directly from the [releases](https://github.com/angelespejo/umac/releases) section
+```bash
+npx umac notes --help
+```
 
+The standalone `umac-notes` binary is also available when installing this package from npm.
 
-## 🔑 Installation
+### Library
 
-```bash 
+```bash
 npm install @umac-js/notes
 # or
-pnpm install @umac-js/notes
+pnpm add @umac-js/notes
 # or
 yarn add @umac-js/notes
 # or
 bun add @umac-js/notes
-# or
-deno add @umac-js/notes
 ```
 
-## ➕ More
+## 🚀 Quick start
 
-- 🍎 [Umac](https://github.com/angelespejo/umac/tree/main/packages/umac)
-- ⚒️ [Utils](https://github.com/angelespejo/umac/tree/main/packages/utils)
-- 🔌 [Plugins](https://github.com/angelespejo/umac/tree/main/packages/plugin)
-  - [App](https://github.com/angelespejo/umac/tree/main/packages/plugin/app)
-  - [Appearance](https://github.com/angelespejo/umac/tree/main/packages/plugin/appearance)
-  - [Cache](https://github.com/angelespejo/umac/tree/main/packages/plugin/cache)
-  - [Desktop](https://github.com/angelespejo/umac/tree/main/packages/plugin/desktop)
-  - [Disk](https://github.com/angelespejo/umac/tree/main/packages/plugin/disk)
-  - [Doctor](https://github.com/angelespejo/umac/tree/main/packages/plugin/doctor)
-  - [Finder](https://github.com/angelespejo/umac/tree/main/packages/plugin/finder)
-  - [Image](https://github.com/angelespejo/umac/tree/main/packages/plugin/image)
-  - [Interacting](https://github.com/angelespejo/umac/tree/main/packages/plugin/interacting)
-  - [Messages](https://github.com/angelespejo/umac/tree/main/packages/plugin/messages)
-  - [Notes](https://github.com/angelespejo/umac/tree/main/packages/plugin/notes)
-  - [Open](https://github.com/angelespejo/umac/tree/main/packages/plugin/open)
-  - [Run](https://github.com/angelespejo/umac/tree/main/packages/plugin/run)
-  - [Shortcuts](https://github.com/angelespejo/umac/tree/main/packages/plugin/shortcuts)
-  - [Spotlight](https://github.com/angelespejo/umac/tree/main/packages/plugin/spotlight)
-  - [Terminal](https://github.com/angelespejo/umac/tree/main/packages/plugin/terminal)
-  - [System](https://github.com/angelespejo/umac/tree/main/packages/plugin/system)
-  - [Workflow](https://github.com/angelespejo/umac/tree/main/packages/plugin/workflow)
+```bash
+# Open Apple Notes app
+umac notes open
+# Open a note named "Ideas"
+umac notes open "Ideas"
+# Open note inside folder path
+umac notes open "Work" "Projects" "Ideas"
+```
 
+## 📋 Commands
 
----
+| Command | Description |
+| --- | --- |
+| `umac notes open` | Open Apple Notes app or focus a specific note |
+| `umac notes open-new` | Create and focus a new blank note or a titled note in a folder path |
+| `umac notes add` | Create a new note (creates parent folders if missing) |
+| `umac notes remove` | Remove a note by title or path |
+| `umac notes add-folder` | Create a new folder or nested subfolders hierarchy |
+| `umac notes remove-folder` | Remove a folder or nested folder path |
+| `umac notes move` | Move a note to a target folder |
+| `umac notes rename` | Rename a note or folder |
+| `umac notes exists` | Check if a note or folder exists |
+| `umac notes list` | List all notes with their metadata |
 
-## 👨‍💻 Development
+## 🧩 Library
 
-__umac__ is an open-source project and its development is open to anyone who wants to participate.
+```ts
+import { Notes } from '@umac-js/notes'
 
-[![Issues](https://img.shields.io/badge/Issues-grey?style=for-the-badge)](https://github.com/angelespejo/umac/issues)
-[![Pull requests](https://img.shields.io/badge/Pulls-grey?style=for-the-badge)]({{const.REPO_URL}}pulls)
-[![Read more](https://img.shields.io/badge/Read%20more-grey?style=for-the-badge)]({{const.pkg.homepage}})
+const notes = new Notes()
 
-## ❤️ Donate
+await notes.add( 'Shopping List' )
+await notes.open( [ 'Work', 'Projects', 'Ideas' ] )
+await notes.addFolder( [ 'Work', 'Projects' ] )
+const list = await notes.get()
+await notes.move( 'Shopping List', [ 'Work' ] )
+await notes.rename( 'Shopping List', 'Groceries' )
+await notes.rm( 'Groceries' )
+```
 
-Help us to develop more interesting things.
+See the [library reference](https://umac.pigeonposse.com/plugins/notes/library) for the full API.
 
-[![Donate](https://img.shields.io/badge/Donate-grey?style=for-the-badge)](https://github.com/sponsors/angelespejo)
+## ⚙️ Requirements
 
-## 📜 License
+- macOS with the Notes app configured.
+- Automation permission for Notes.app.
 
-This software is licensed with __[MIT](https://github.com/angelespejo/umac/blob/main/LICENSE)__.
+## 📚 Documentation
 
-[![Read more](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/angelespejo/umac/blob/main/LICENSE)
+- [Plugin documentation](https://umac.pigeonposse.com/plugins/notes/)
+- [CLI reference](https://umac.pigeonposse.com/plugins/notes/cli)
+- [Library reference](https://umac.pigeonposse.com/plugins/notes/library)
+- [Installation guide](https://umac.pigeonposse.com/guide/installation)
+- [All plugins](https://umac.pigeonposse.com/plugins/)
 
-## ✨ About us
+## 📄 License
 
-*PigeonPosse* is a __code development collective__ focused on creating practical and interesting tools that help developers and users enjoy a more agile and comfortable experience. Our projects cover various programming sectors and we do not have a thematic limitation in terms of projects.
-
-[![More](https://img.shields.io/badge/Read-more-grey?style=for-the-badge)](https://github.com/pigeonposse)
-
-
-
-
----
-
-[![Web](https://img.shields.io/badge/Web-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com)
-[![About Us](https://img.shields.io/badge/About%20Us-grey?style=for-the-badge&logoColor=white)](https://pigeonposse.com/about)
-[![Donate](https://img.shields.io/badge/Donate-pink?style=for-the-badge&logoColor=white)](https://pigeonposse.com/contribute)
-[![Twitter](https://img.shields.io/badge/Twitter-black?style=for-the-badge&logoColor=white&logo=twitter)](https://twitter.com/pigeonposse_)
-[![Instagram](https://img.shields.io/badge/Instagram-black?style=for-the-badge&logoColor=white&logo=instagram)](https://www.instagram.com/pigeon.posse/)
-[![Medium](https://img.shields.io/badge/Medium-black?style=for-the-badge&logoColor=white&logo=medium)](https://medium.com/@pigeonposse)
-
-<!--
-
-██████╗ ██╗ ██████╗ ███████╗ ██████╗ ███╗   ██╗██████╗  ██████╗ ███████╗███████╗███████╗
-██╔══██╗██║██╔════╝ ██╔════╝██╔═══██╗████╗  ██║██╔══██╗██╔═══██╗██╔════╝██╔════╝██╔════╝
-██████╔╝██║██║  ███╗█████╗  ██║   ██║██╔██╗ ██║██████╔╝██║   ██║███████╗███████╗█████╗  
-██╔═══╝ ██║██║   ██║██╔══╝  ██║   ██║██║╚██╗██║██╔═══╝ ██║   ██║╚════██║╚════██║██╔══╝  
-██║     ██║╚██████╔╝███████╗╚██████╔╝██║ ╚████║██║     ╚██████╔╝███████║███████║███████╗
-╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝      ╚═════╝ ╚══════╝╚══════╝╚══════╝
-█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗█████╗                                  
-╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝╚════╝                                  
-██╗   ██╗███╗   ███╗ █████╗  ██████╗                                                    
-██║   ██║████╗ ████║██╔══██╗██╔════╝                                                    
-██║   ██║██╔████╔██║███████║██║                                                         
-██║   ██║██║╚██╔╝██║██╔══██║██║                                                         
-╚██████╔╝██║ ╚═╝ ██║██║  ██║╚██████╗                                                    
- ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝                                                    
-
-- Author: [Angelo](https://github.com/angelespejo)
-
-
-
--->
-
+MIT © [Angelo](https://github.com/angelespejo)
