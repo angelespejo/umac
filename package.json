@@ -40,7 +40,7 @@
 		"docs:preview": "pnpm -F @umac-js/docs preview",
 		"docs:readmes": "pnpm -F @umac-js/docs readmes",
 		"docs:check": "pnpm -F @umac-js/docs check",
-		"docs:deploy": "pnpm -F @umac-js/docs deploy",
+		"docs:deploy": "pnpm -F @umac-js/docs run deploy",
 		"preinstall": "node .dovenv/scripts/check-deps.mjs && pnpm audit --audit-level=high",
 		"lint:eslint": "dovenv lint eslint",
 		"lint:pkg": "dovenv lint custom -k pkg",
