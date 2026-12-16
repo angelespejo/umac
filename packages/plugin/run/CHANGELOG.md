@@ -1,5 +1,12 @@
 # @umac-js/run
 
+## 3.2.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @umac-js/utils@3.2.0
+
 ## 3.1.1
 
 ### Patch Changes

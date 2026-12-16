@@ -1,0 +1,18 @@
+# @umac-js/display
+
+## 3.2.0
+
+### Minor Changes
+
+- [`6f1de2f`](https://github.com/angelespejo/umac/commit/6f1de2feccb48d75e7465282c5b6e42a4c7af713) Thanks [@angelespejo](https://github.com/angelespejo)! - # Add display plugin, documentation site and generated READMEs
+
+  - New `@umac-js/display` plugin (`umac display`, alias `disp`) with native display brightness and keyboard backlight control (`brightness`, `keyboard`, `list`) and a typed `Display` library API.
+  - New private `@umac-js/docs` package that dynamically collects `docs/` folders, builds a VitePress site at `https://umac.pigeonposse.com`, and deploys it to Cloudflare Workers from GitHub Actions on `main`.
+  - Per-plugin documentation folders (`docs/index.md`, `docs/cli.md`, `docs/library.md`), workspace guide in `docs/`, core CLI and utils docs, and auto-generated CLI references from `helpOpts`.
+  - Concise, user-focused generated READMEs for the root project, CLI, utils and every plugin, including Homebrew tap installation instructions. READMEs are committed and verified by `pnpm docs:check`.
+  - Replaced the old Predocs README generation and updated docs workflow.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @umac-js/utils@3.2.0

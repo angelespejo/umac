@@ -1,5 +1,50 @@
 # umac
 
+## 3.2.0
+
+### Minor Changes
+
+- [`6f1de2f`](https://github.com/angelespejo/umac/commit/6f1de2feccb48d75e7465282c5b6e42a4c7af713) Thanks [@angelespejo](https://github.com/angelespejo)! - # Add display plugin, documentation site and generated READMEs
+
+  - New `@umac-js/display` plugin (`umac display`, alias `disp`) with native display brightness and keyboard backlight control (`brightness`, `keyboard`, `list`) and a typed `Display` library API.
+  - New private `@umac-js/docs` package that dynamically collects `docs/` folders, builds a VitePress site at `https://umac.pigeonposse.com`, and deploys it to Cloudflare Workers from GitHub Actions on `main`.
+  - Per-plugin documentation folders (`docs/index.md`, `docs/cli.md`, `docs/library.md`), workspace guide in `docs/`, core CLI and utils docs, and auto-generated CLI references from `helpOpts`.
+  - Concise, user-focused generated READMEs for the root project, CLI, utils and every plugin, including Homebrew tap installation instructions. READMEs are committed and verified by `pnpm docs:check`.
+  - Replaced the old Predocs README generation and updated docs workflow.
+
+- [`e73c148`](https://github.com/angelespejo/umac/commit/e73c148e774955dde38e65c7d93809bc2eb4648c) Thanks [@angelespejo](https://github.com/angelespejo)! - # Add system monitor utilities
+
+  - New `umac system monitor` command with a one-shot snapshot or live terminal dashboard (`--watch`, `--interval`, `--rows`, `--sort`, `--filter`, `--json`) showing CPU, memory, swap, disk I/O, network traffic and processes like macOS Activity Monitor.
+  - New `umac system memory` command with RAM breakdown, swap usage, memory pressure level and VM page counters.
+  - New `umac system processes` command sorted by CPU, memory, PID or name with filtering and limits.
+  - New typed `Monitor` library API (`snapshot`, `memory`, `swap`, `processes`, `disk`, `network`) exported from `@umac-js/system` and exposed as `System.monitor`.
+  - Uses only built-in macOS tools (`top`, `vm_stat`, `memory_pressure`, `sysctl`, `ps`, `iostat`, `netstat`), with no `sudo` or third-party dependencies.
+  - Documentation and generated README updated for the new commands and API.
+
+### Patch Changes
+
+- Updated dependencies [[`6f1de2f`](https://github.com/angelespejo/umac/commit/6f1de2feccb48d75e7465282c5b6e42a4c7af713), [`e73c148`](https://github.com/angelespejo/umac/commit/e73c148e774955dde38e65c7d93809bc2eb4648c)]:
+  - @umac-js/display@3.2.0
+  - @umac-js/system@3.2.0
+  - @umac-js/app@3.2.0
+  - @umac-js/appearance@3.2.0
+  - @umac-js/cache@3.2.0
+  - @umac-js/desktop@3.2.0
+  - @umac-js/disk@3.2.0
+  - @umac-js/doctor@3.2.0
+  - @umac-js/finder@3.2.0
+  - @umac-js/image@3.2.0
+  - @umac-js/interacting@3.2.0
+  - @umac-js/messages@3.2.0
+  - @umac-js/notes@3.2.0
+  - @umac-js/open@3.2.0
+  - @umac-js/run@3.2.0
+  - @umac-js/shortcuts@3.2.0
+  - @umac-js/spotlight@3.2.0
+  - @umac-js/terminal@3.2.0
+  - @umac-js/workflow@3.2.0
+  - @umac-js/utils@3.2.0
+
 ## 3.1.1
 
 ### Patch Changes
