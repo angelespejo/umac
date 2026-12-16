@@ -1,6 +1,6 @@
 ---
-'umac': minor
-'@umac-js/image': minor
+'umac': patch
+'@umac-js/image': patch
 ---
 
 # Add native image utilities to `umac image`
