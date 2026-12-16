@@ -1,16 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#61bb46"/>
-      <stop offset="20%" stop-color="#fdb827"/>
-      <stop offset="40%" stop-color="#f5821f"/>
-      <stop offset="60%" stop-color="#e03a3e"/>
-      <stop offset="80%" stop-color="#963d97"/>
-      <stop offset="100%" stop-color="#009ddc"/>
-    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#000000"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="url(#rainbow)" stroke-width="4"/>
-  <path d="M19 21v17c0 5 4 9 9 9h10c5 0 9-4 9-9V21" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="46" cy="19" r="4" fill="url(#rainbow)"/>
+  <rect width="64" height="64" rx="12" fill="#000000"/>
+  <path
+    d="M18 14v18c0 7 5 12 12 12h4c7 0 12-5 12-12V14"
+    fill="none"
+    stroke="#b026ff"
+    stroke-width="6"
+    stroke-linecap="square"
+    opacity="0.55"
+    filter="url(#glow)"
+  />
+  <path
+    d="M18 14v18c0 7 5 12 12 12h4c7 0 12-5 12-12V14"
+    fill="none"
+    stroke="#ff3ce0"
+    stroke-width="5"
+    stroke-linecap="square"
+    stroke-dasharray="8 5"
+  />
+  <rect x="46" y="44" width="6" height="6" fill="#b6ff00"/>
 </svg>

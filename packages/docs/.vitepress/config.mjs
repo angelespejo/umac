@@ -75,6 +75,7 @@ export default defineConfig( {
 	srcDir      : './src',
 	cleanUrls   : true,
 	lastUpdated : false,
+	sitemap     : { hostname: 'https://umac.pigeonposse.com' },
 	head        : [
 		[
 			'meta',

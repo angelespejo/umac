@@ -446,7 +446,7 @@ pnpm docs:deploy    # deploy to Cloudflare Workers (umac.pigeonposse.com)
 
 ## Deployment
 
-The site is deployed to Cloudflare Workers Static Assets as \`umac-docs\` by the \`docs\` GitHub Actions workflow on every push to \`main\`. Wrangler prints the public \`workers.dev\` URL after deployment; the custom domain can be attached to the \`umac-docs\` Worker from the Cloudflare dashboard.
+The site is deployed to Cloudflare Workers Static Assets as \`umac-docs\` at \`https://umac.pigeonposse.com\` by the \`docs\` GitHub Actions workflow on every push to \`main\`.
 
 ## 📄 License
 

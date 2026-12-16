@@ -21,13 +21,13 @@
 	},
 	"type": "module",
 	"scripts": {
-		"sync": "tsx scripts/sync-docs.mjs",
-		"dev": "tsx scripts/sync-docs.mjs && vitepress dev",
 		"build": "tsx scripts/sync-docs.mjs && vitepress build",
+		"check": "tsx scripts/check-docs.mjs",
+		"deploy": "wrangler deploy",
+		"dev": "tsx scripts/sync-docs.mjs && vitepress dev",
 		"preview": "vitepress preview",
 		"readmes": "tsx scripts/build-readmes.mjs",
-		"check": "tsx scripts/check-docs.mjs",
-		"deploy": "wrangler deploy"
+		"sync": "tsx scripts/sync-docs.mjs"
 	},
 	"devDependencies": {
 		"tsx": "4.23.16",

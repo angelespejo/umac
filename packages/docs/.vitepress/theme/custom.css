@@ -103,7 +103,7 @@
 	--vp-c-text-2: #ffffffcc;
 	--vp-c-text-3: #ffffffcc;
 	--vp-c-bg: #000000;
-	--vp-c-bg-alt: #000000cc;
+	--vp-c-bg-alt: #000000;
 	--vp-c-bg-elv: #000000;
 	--vp-c-bg-soft: #000000;
 	--vp-c-bg-opacity: #00000080;
@@ -201,7 +201,18 @@ html.dark {
 }
 
 .dark .VPHome::before {
-	opacity: 0.2;
+	opacity: 0.04;
+}
+
+.dark .VPHome,
+.dark .VPContent,
+.dark .VPNav,
+.dark .VPNavBar,
+.dark .VPLocalNav,
+.dark .VPSidebar,
+.dark .VPDoc,
+.dark .VPDocAside {
+	background-color: #000000 !important;
 }
 
 .VPHome .image-src {
@@ -217,7 +228,12 @@ html.dark {
 }
 
 .dark .VPHome .image-bg {
-	opacity: 0.45;
+	opacity: 0.12;
+}
+
+.dark .VPHome .image-src {
+	border: 1px solid var(--vp-c-divider);
+	box-shadow: 0 24px 80px #000000;
 }
 
 .VPHome .name .clip {
