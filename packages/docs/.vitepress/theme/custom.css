@@ -1,24 +1,369 @@
+/* Inspired by the PigeonPosse VitePress theme (dovenv.pigeonposse.com)
+ * with a classic Apple rainbow palette and pure-black dark mode. */
+
 :root {
-	--vp-c-brand-1: #2563eb;
-	--vp-c-brand-2: #3b82f6;
-	--vp-c-brand-3: #60a5fa;
-	--vp-c-brand-soft: rgba(37, 99, 235, 0.14);
+	/* Old Apple rainbow logo palette (slightly deepened for light backgrounds) */
+	--apple-green: #2e9e44;
+	--apple-yellow: #c98a00;
+	--apple-orange: #e8590c;
+	--apple-red: #d92d20;
+	--apple-purple: #8e3b8e;
+	--apple-blue: #0077b6;
+	--apple-rainbow: linear-gradient(
+		90deg,
+		var(--apple-green),
+		var(--apple-yellow),
+		var(--apple-orange),
+		var(--apple-red),
+		var(--apple-purple),
+		var(--apple-blue)
+	);
+	--apple-rainbow-diagonal: linear-gradient(
+		135deg,
+		var(--apple-green),
+		var(--apple-yellow),
+		var(--apple-orange),
+		var(--apple-red),
+		var(--apple-purple),
+		var(--apple-blue)
+	);
+
+	/* Layout */
+	--pp-radius: 20px;
+	--pp-brand-shadow: #3939390d;
+
+	/* VitePress palette */
+	--vp-c-text-1: #000003;
+	--vp-c-text-2: #000003cc;
+	--vp-c-text-3: #909091cc;
+	--vp-c-bg: #ffffff;
+	--vp-c-bg-alt: #ffffffcc;
+	--vp-c-bg-elv: #ffffff;
+	--vp-c-bg-soft: #ffffff;
+	--vp-c-bg-opacity: #ffffff80;
+	--vp-c-divider: #3939391a;
+	--vp-c-border: #39393926;
+	--vp-sidebar-bg-color: var(--vp-c-bg);
+
+	--vp-c-brand-1: #0077b6;
+	--vp-c-brand-2: #009ddc;
+	--vp-c-brand-3: #0077b6;
+	--vp-c-brand-soft: rgba(0, 157, 220, 0.14);
+	--vp-c-brand: var(--vp-c-brand-1);
+
+	/* Semantic colors aligned with the Apple rainbow */
+	--vp-c-tip-1: #2e9e44;
+	--vp-c-tip-2: #38a169;
+	--vp-c-tip-3: #2e9e44;
+	--vp-c-tip-soft: rgba(46, 158, 68, 0.14);
+	--vp-c-success-1: #2e9e44;
+	--vp-c-success-2: #38a169;
+	--vp-c-success-3: #2e9e44;
+	--vp-c-success-soft: rgba(46, 158, 68, 0.14);
+	--vp-c-warning-1: #b77900;
+	--vp-c-warning-2: #c98a00;
+	--vp-c-warning-3: #b77900;
+	--vp-c-warning-soft: rgba(201, 138, 0, 0.14);
+	--vp-c-danger-1: #c92a2a;
+	--vp-c-danger-2: #d92d20;
+	--vp-c-danger-3: #c92a2a;
+	--vp-c-danger-soft: rgba(217, 45, 32, 0.14);
+	--vp-c-important-1: #8e3b8e;
+	--vp-c-important-2: #a04fa0;
+	--vp-c-important-3: #8e3b8e;
+	--vp-c-important-soft: rgba(142, 59, 142, 0.14);
+	--vp-c-note-1: var(--vp-c-brand-1);
+	--vp-c-note-2: var(--vp-c-brand-2);
+	--vp-c-note-3: var(--vp-c-brand-3);
+	--vp-c-note-soft: var(--vp-c-brand-soft);
+
 	--vp-home-hero-name-color: transparent;
-	--vp-home-hero-name-background: linear-gradient(120deg, #2563eb 20%, #06b6d4);
+	--vp-home-hero-name-background: var(--apple-rainbow-diagonal);
+	--vp-home-hero-image-background-image: var(--apple-rainbow-diagonal);
+	--vp-home-hero-image-filter: blur(56px);
+
+	--vp-button-brand-text: #ffffff;
+	--vp-button-brand-bg: #0077b6;
+	--vp-button-brand-hover-bg: #009ddc;
+	--vp-button-brand-active-bg: #005f92;
 }
 
 .dark {
-	--vp-c-brand-1: #60a5fa;
-	--vp-c-brand-2: #3b82f6;
-	--vp-c-brand-3: #2563eb;
-	--vp-c-brand-soft: rgba(96, 165, 250, 0.16);
+	/* Original Apple rainbow tones, brighter for pure black */
+	--apple-green: #61bb46;
+	--apple-yellow: #fdb827;
+	--apple-orange: #f5821f;
+	--apple-red: #e03a3e;
+	--apple-purple: #a65ba6;
+	--apple-blue: #2bb3f0;
+
+	--pp-brand-shadow: #ffffff0d;
+
+	--vp-c-text-1: #ffffff;
+	--vp-c-text-2: #ffffffcc;
+	--vp-c-text-3: #ffffffcc;
+	--vp-c-bg: #000000;
+	--vp-c-bg-alt: #000000cc;
+	--vp-c-bg-elv: #000000;
+	--vp-c-bg-soft: #000000;
+	--vp-c-bg-opacity: #00000080;
+	--vp-c-divider: #ffffff1a;
+	--vp-c-border: #ffffff24;
+	--vp-c-gutter: #000000;
+	--vp-sidebar-bg-color: var(--vp-c-bg);
+
+	--vp-c-brand-1: #5bc8ff;
+	--vp-c-brand-2: #2bb3f0;
+	--vp-c-brand-3: #009ddc;
+	--vp-c-brand-soft: rgba(43, 179, 240, 0.18);
+	--vp-c-brand: var(--vp-c-brand-1);
+
+	--vp-c-tip-1: #61bb46;
+	--vp-c-tip-2: #7bd260;
+	--vp-c-tip-3: #61bb46;
+	--vp-c-tip-soft: rgba(97, 187, 70, 0.16);
+	--vp-c-success-1: #61bb46;
+	--vp-c-success-2: #7bd260;
+	--vp-c-success-3: #61bb46;
+	--vp-c-success-soft: rgba(97, 187, 70, 0.16);
+	--vp-c-warning-1: #fdb827;
+	--vp-c-warning-2: #ffd166;
+	--vp-c-warning-3: #fdb827;
+	--vp-c-warning-soft: rgba(253, 184, 39, 0.16);
+	--vp-c-danger-1: #f87171;
+	--vp-c-danger-2: #e03a3e;
+	--vp-c-danger-3: #e03a3e;
+	--vp-c-danger-soft: rgba(224, 58, 62, 0.18);
+	--vp-c-important-1: #c084fc;
+	--vp-c-important-2: #a65ba6;
+	--vp-c-important-3: #a65ba6;
+	--vp-c-important-soft: rgba(166, 91, 166, 0.18);
+	--vp-c-note-1: var(--vp-c-brand-1);
+	--vp-c-note-2: var(--vp-c-brand-2);
+	--vp-c-note-3: var(--vp-c-brand-3);
+	--vp-c-note-soft: var(--vp-c-brand-soft);
+
+	--vp-button-brand-text: #ffffff;
+	--vp-button-brand-bg: #0077b6;
+	--vp-button-brand-hover-bg: #009ddc;
+	--vp-button-brand-active-bg: #005f92;
+}
+
+html.dark {
+	background-color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+ * Navigation and layout
+ * -------------------------------------------------------------------------- */
+
+.VPNavBar {
+	position: relative;
+	border-bottom-color: transparent !important;
+}
+
+.VPNavBar::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 2px;
+	background: var(--apple-rainbow);
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+.VPNavBarTitle .title {
+	font-weight: 700;
+}
+
+.VPSidebar {
+	background-color: var(--vp-c-bg);
+}
+
+/* --------------------------------------------------------------------------
+ * Home page
+ * -------------------------------------------------------------------------- */
+
+.VPHome {
+	position: relative;
+}
+
+.VPHome::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: var(--vp-home-hero-image-background-image);
+	filter: var(--vp-home-hero-image-filter);
+	opacity: 0.12;
+	pointer-events: none;
+}
+
+.dark .VPHome::before {
+	opacity: 0.2;
 }
 
 .VPHome .image-src {
-	max-width: 420px;
+	max-width: 440px;
+	border-radius: var(--pp-radius);
+	box-shadow: 0 24px 80px var(--pp-brand-shadow);
+}
+
+.VPHome .image-bg {
+	background-image: var(--apple-rainbow-diagonal);
+	filter: blur(56px);
+	opacity: 0.35;
+}
+
+.dark .VPHome .image-bg {
+	opacity: 0.45;
+}
+
+.VPHome .name .clip {
+	background: var(--apple-rainbow-diagonal);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.VPButton.brand {
+	border: none;
+	background-color: transparent;
+	background-image: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)), var(--apple-rainbow);
+	background-size: 100% 100%, 200% 100%;
+	background-position: 0 0, 0% 50%;
+	color: #ffffff;
+	font-weight: 600;
+	transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.VPButton.brand:hover {
+	background-color: transparent;
+	background-position: 0 0, 100% 50%;
+	box-shadow: 0 8px 30px var(--pp-brand-shadow);
+	transform: translateY(-1px);
+}
+
+.VPButton.alt {
+	border-radius: 999px;
+}
+
+.VPButton {
+	border-radius: 999px;
+}
+
+/* Feature cards, inspired by dovenv.pigeonposse.com */
+.VPFeature {
+	position: relative;
+	overflow: hidden;
+	background-color: var(--vp-c-bg-soft) !important;
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border: 2px solid var(--vp-c-divider) !important;
+	border-radius: var(--pp-radius) !important;
+	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
+	transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.VPFeature::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 4px;
+	background: var(--apple-rainbow);
+	opacity: 0.85;
+}
+
+.VPFeature:hover {
+	border-color: var(--vp-c-brand-2) !important;
+	transform: translateY(-2px);
+}
+
+.VPFeature .title {
+	font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+ * Content, code and components
+ * -------------------------------------------------------------------------- */
+
+.VPDocAsideOutline {
+	padding: 10px 0 20px 5px;
+	background-color: var(--vp-c-bg-soft);
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border: 1px solid var(--vp-c-divider);
+	border-radius: var(--pp-radius);
+}
+
+.VPMenu {
+	background-color: var(--vp-c-bg-soft) !important;
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border-radius: var(--pp-radius) !important;
+}
+
+.VPMenu .link:hover {
+	background-color: var(--vp-c-bg-alt) !important;
+	border-radius: var(--pp-radius) !important;
+}
+
+.VPLocalSearchBox .shell,
+.VPLocalSearchBox .shell .result,
+.search-bar {
+	border: 1px solid var(--vp-c-divider);
+	border-radius: var(--pp-radius) !important;
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
+}
+
+.custom-block,
+.pager-link,
+.vp-code-group,
+.vp-code-block-title {
+	border-radius: var(--pp-radius) !important;
+}
+
+img,
+video {
+	border-radius: var(--pp-radius);
+}
+
+div[class*="language-"],
+.vp-code-group {
+	border: 1px solid var(--vp-c-divider);
+	border-radius: var(--pp-radius) !important;
+	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
+}
+
+div[class*="language-"] pre {
+	border-radius: var(--pp-radius) !important;
 }
 
 .vp-doc table {
 	display: table;
 	width: 100%;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+.vp-doc th {
+	background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+	color: var(--vp-c-brand-2);
+}
+
+::selection {
+	background: rgba(0, 157, 220, 0.25);
 }

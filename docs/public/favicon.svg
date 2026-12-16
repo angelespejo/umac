@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <path d="M16 21v18c0 5 4 9 10 9h12c5 0 9-4 9-9V21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="46" cy="18" r="4" fill="#67e8f9"/>
+  <defs>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#61bb46"/>
+      <stop offset="20%" stop-color="#fdb827"/>
+      <stop offset="40%" stop-color="#f5821f"/>
+      <stop offset="60%" stop-color="#e03a3e"/>
+      <stop offset="80%" stop-color="#963d97"/>
+      <stop offset="100%" stop-color="#009ddc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="url(#rainbow)" stroke-width="4"/>
+  <path d="M19 21v17c0 5 4 9 9 9h10c5 0 9-4 9-9V21" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="46" cy="19" r="4" fill="url(#rainbow)"/>
 </svg>
