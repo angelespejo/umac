@@ -2,7 +2,10 @@
 title: CLI
 description: "Read, list and send Messages.app conversations from the terminal."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Messages CLI
 

@@ -2,7 +2,10 @@
 title: CLI
 description: "Diagnose the umac environment, tools and macOS permissions."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Doctor CLI
 

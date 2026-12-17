@@ -2,7 +2,10 @@
 title: Spotlight
 description: "Check, enable, disable or toggle Spotlight indexing for a path."
 order: 16
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Spotlight
 

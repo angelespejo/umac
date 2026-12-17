@@ -2,7 +2,10 @@
 title: CLI
 description: "Notifications, dialogs, alerts, speech, prompts, clipboard, keyboard, screen capture and Siri."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Interacting CLI
 

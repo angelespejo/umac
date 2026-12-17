@@ -2,7 +2,10 @@
 title: Cache
 description: "Open, inspect and clean macOS cache directories."
 order: 3
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Cache
 

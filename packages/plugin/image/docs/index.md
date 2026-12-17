@@ -2,7 +2,10 @@
 title: Image
 description: "Native macOS image analysis, OCR, conversion, QR, icons and background removal."
 order: 9
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Image
 

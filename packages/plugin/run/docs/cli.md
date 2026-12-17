@@ -2,7 +2,10 @@
 title: CLI
 description: "Execute scripts and inline code with JXA, Node.js, osascript, Python or Bash."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Run CLI
 

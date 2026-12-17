@@ -2,7 +2,10 @@
 title: System
 description: "System power, updates, info, sleep, temperatures and battery utilities."
 order: 17
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # System
 

@@ -2,7 +2,10 @@
 title: Display
 description: "Control display brightness and keyboard backlight brightness on macOS."
 order: 6
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Display
 

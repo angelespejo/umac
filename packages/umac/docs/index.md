@@ -6,6 +6,8 @@ order: 1
 
 # umac CLI
 
+![umac CLI preview](/preview-not.gif)
+
 `umac` is the main command-line interface. It bundles every plugin into one executable with a consistent syntax:
 
 ```bash

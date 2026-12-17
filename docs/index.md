@@ -3,12 +3,9 @@ layout: home
 title: umac
 description: Native terminal utilities and TypeScript libraries for macOS.
 hero:
-  name: umac
-  text: Terminal utilities for macOS
-  tagline: Native, offline, scriptable tools for your Mac — from the CLI or as TypeScript libraries.
-  image:
-    src: /banner.png
-    alt: umac
+  name: '<img src="/logo.png" alt="umac" class="hero-logo">'
+  text: Native macOS utilities
+  tagline: Native and scriptable tools for your Mac - from the CLI or as TypeScript libraries.
   actions:
     - theme: brand
       text: Get started

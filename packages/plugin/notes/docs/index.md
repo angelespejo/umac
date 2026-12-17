@@ -2,7 +2,10 @@
 title: Notes
 description: "Create, read, move, rename and remove Apple Notes and folders."
 order: 12
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Notes
 

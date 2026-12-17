@@ -2,7 +2,10 @@
 title: Run
 description: "Execute scripts and inline code with JXA, Node.js, osascript, Python or Bash."
 order: 14
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Run
 

@@ -14,6 +14,8 @@ import { syncDocs } from '../scripts/sync-docs.mjs'
 const configDir    = path.dirname( fileURLToPath( import.meta.url ) )
 const manifestFile = path.join( configDir, 'generated', 'manifest.json' )
 const manifest     = JSON.parse( fs.readFileSync( manifestFile, 'utf8' ) )
+const umacPkg      = JSON.parse( fs.readFileSync( path.join( ROOT, 'packages', 'umac', 'package.json' ), 'utf8' ) )
+const CHANGELOG_URL = 'https://github.com/angelespejo/umac/blob/main/packages/umac/CHANGELOG.md'
 
 const guideItems = manifest.guide
 	.filter( page => page.route !== '/' )
@@ -22,51 +24,67 @@ const guideItems = manifest.guide
 		link : page.route,
 	} ) )
 
-const sidebar = {
-	'/guide/' : [
-		{
-			text  : 'Guide',
-			items : guideItems,
-		},
-	],
-	'/plugins/' : [
-		{
-			text  : 'Plugins',
-			items : manifest.plugins.map( plugin => ( {
-				text : plugin.title,
-				link : `/plugins/${plugin.slug}/`,
-			} ) ),
-		},
-	],
-}
+const pluginItems = manifest.plugins.map( plugin => {
 
-for ( const plugin of manifest.plugins ) {
+	const overview = plugin.pages.find( page => page.route === `/plugins/${plugin.slug}/` )
+	const subpages = plugin.pages.filter( page => page.route !== `/plugins/${plugin.slug}/` )
 
-	sidebar[`/plugins/${plugin.slug}/`] = [
-		{
-			text  : plugin.title,
-			items : plugin.pages.map( page => ( {
-				text : page.title,
-				link : page.route,
-			} ) ),
-		},
-	]
+	return {
+		text     : plugin.title,
+		link     : overview?.route ?? `/plugins/${plugin.slug}/`,
+		collapsed: true,
+		items    : subpages.map( page => ( {
+			text : page.title,
+			link : page.route,
+		} ) ),
+	}
+
+} )
+
+const coreItems = slug => {
+
+	const core = manifest.corePackages.find( item => item.slug === slug )
+	if ( !core ) return []
+
+	return core.pages.map( page => ( {
+		text : page.route === core.routePrefix ? 'Overview' : page.title,
+		link : page.route,
+	} ) )
 
 }
 
-for ( const core of manifest.corePackages ) {
-
-	sidebar[core.routePrefix] = [
-		{
-			text  : core.title,
-			items : core.pages.map( page => ( {
-				text : page.title,
-				link : page.route,
-			} ) ),
-		},
-	]
-
-}
+const sidebar = [
+	{
+		text        : 'Guide',
+		collapsible : true,
+		collapsed   : true,
+		items       : guideItems,
+	},
+	{
+		text        : 'Plugins',
+		collapsible : true,
+		collapsed   : true,
+		items       : [
+			{
+				text : 'All plugins',
+				link : '/plugins/',
+			},
+			...pluginItems,
+		],
+	},
+	{
+		text        : 'CLI',
+		collapsible : true,
+		collapsed   : true,
+		items       : coreItems( 'umac' ),
+	},
+	{
+		text        : 'Utils',
+		collapsible : true,
+		collapsed   : true,
+		items       : coreItems( 'utils' ),
+	},
+]
 
 export default defineConfig( {
 	title       : 'umac',
@@ -89,7 +107,29 @@ export default defineConfig( {
 			{
 				rel  : 'icon',
 				type : 'image/png',
-				href : '/logo.png',
+				href : '/favicon.png',
+			},
+		],
+		[
+			'link',
+			{
+				rel  : 'preconnect',
+				href : 'https://fonts.googleapis.com',
+			},
+		],
+		[
+			'link',
+			{
+				rel         : 'preconnect',
+				href        : 'https://fonts.gstatic.com',
+				crossorigin : 'anonymous',
+			},
+		],
+		[
+			'link',
+			{
+				rel  : 'stylesheet',
+				href : 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap',
 			},
 		],
 		[
@@ -103,7 +143,7 @@ export default defineConfig( {
 			'meta',
 			{
 				name    : 'og:title',
-				content : 'umac — Terminal utilities for macOS',
+				content : 'umac — Native macOS utilities',
 			},
 		],
 	],
@@ -132,8 +172,8 @@ export default defineConfig( {
 				activeMatch : '/utils/',
 			},
 			{
-				text : 'GitHub',
-				link : GITHUB_URL,
+				text : `v${umacPkg.version}`,
+				link : CHANGELOG_URL,
 			},
 		],
 		sidebar,
@@ -141,6 +181,16 @@ export default defineConfig( {
 			{
 				icon : 'github',
 				link : GITHUB_URL,
+			},
+			{
+				icon  : 'npm',
+				link  : 'https://www.npmjs.com/package/umac',
+				ariaLabel : 'npm',
+			},
+			{
+				icon  : 'funding',
+				link  : 'https://github.com/sponsors/angelespejo',
+				ariaLabel : 'Funding',
 			},
 		],
 		search : {

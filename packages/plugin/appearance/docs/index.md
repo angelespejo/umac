@@ -2,7 +2,10 @@
 title: Appearance
 description: "Control macOS dark mode and accent/highlight colors."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Appearance
 

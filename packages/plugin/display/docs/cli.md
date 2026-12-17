@@ -2,7 +2,10 @@
 title: CLI
 description: "Control display brightness and keyboard backlight brightness on macOS."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Display CLI
 

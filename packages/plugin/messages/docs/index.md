@@ -2,7 +2,10 @@
 title: Messages
 description: "Read, list and send Messages.app conversations from the terminal."
 order: 11
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Messages
 

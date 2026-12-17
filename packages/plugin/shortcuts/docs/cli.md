@@ -2,7 +2,10 @@
 title: CLI
 description: "List, run and open Apple Shortcuts from the command line."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Shortcuts CLI
 

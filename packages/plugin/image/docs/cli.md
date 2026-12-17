@@ -2,7 +2,10 @@
 title: CLI
 description: "Native macOS image analysis, OCR, conversion, QR, icons and background removal."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Image CLI
 

@@ -2,7 +2,10 @@
 title: CLI
 description: "System power, updates, info, sleep, temperatures and battery utilities."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # System CLI
 

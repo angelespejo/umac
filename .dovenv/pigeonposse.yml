@@ -5,7 +5,7 @@ web:
   umac:
     name: umac
     desc: >-
-      Terminal utilities for MacOS: install apps, force close apps, clear cache,
+      Native macOS utilities: install apps, force close apps, clear cache,
       add desk notifications, change shell, etc.
     homepage: https://github.com/angelespejo/umac
     library: https://npmjs.com/umac

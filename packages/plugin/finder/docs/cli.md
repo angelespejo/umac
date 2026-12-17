@@ -2,7 +2,10 @@
 title: CLI
 description: "Reload or close Finder and toggle dotfiles visibility."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Finder CLI
 

@@ -2,7 +2,10 @@
 title: CLI
 description: "Control macOS dark mode and accent/highlight colors."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Appearance CLI
 

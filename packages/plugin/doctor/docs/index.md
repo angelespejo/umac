@@ -2,7 +2,10 @@
 title: Doctor
 description: "Diagnose the umac environment, tools and macOS permissions."
 order: 7
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Doctor
 

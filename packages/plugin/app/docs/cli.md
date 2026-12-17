@@ -2,7 +2,10 @@
 title: CLI
 description: "Install, search, list and close macOS applications with Homebrew integration."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # App CLI
 

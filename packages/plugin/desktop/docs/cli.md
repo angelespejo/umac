@@ -2,7 +2,10 @@
 title: CLI
 description: "Change, add and remove macOS desktop wallpapers."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Desktop CLI
 

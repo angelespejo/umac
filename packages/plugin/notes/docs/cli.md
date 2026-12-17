@@ -2,7 +2,10 @@
 title: CLI
 description: "Create, read, move, rename and remove Apple Notes and folders."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Notes CLI
 

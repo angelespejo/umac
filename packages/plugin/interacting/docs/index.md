@@ -2,7 +2,10 @@
 title: Interacting
 description: "Notifications, dialogs, alerts, speech, prompts, clipboard, keyboard, screen capture and Siri."
 order: 10
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Interacting
 

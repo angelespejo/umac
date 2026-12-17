@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/umac?style=flat-square)](https://www.npmjs.com/package/umac) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/cli/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-> Terminal utilities for macOS: install apps, control your display, process images, manage notes and more.
+> Native macOS utilities: install apps, control your display, process images, manage notes and more.
 
 `umac` is the umbrella CLI that groups every `@umac-js/*` plugin behind one command. It is also the main executable available through Homebrew and the prebuilt binaries.
 

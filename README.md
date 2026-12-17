@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/umac?style=flat-square)](https://www.npmjs.com/package/umac) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/angelespejo/umac/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-umac.pigeonposse.com-2563eb?style=flat-square)](https://umac.pigeonposse.com/) [![macOS](https://img.shields.io/badge/platform-macOS-black?style=flat-square&logo=apple)]()
 
-> Terminal utilities and TypeScript libraries for macOS. Native, offline and scriptable.
+> Native macOS utilities and TypeScript libraries. Offline and scriptable.
 
 **umac** groups a collection of focused macOS utilities behind one CLI (`umac`) and a set of npm libraries (`@umac-js/*`). It covers apps, files, cache, desktop, disks, display and keyboard backlight, Finder, image processing, messages, notes, Shortcuts, Spotlight, system control, Terminal, workflows and more.
 

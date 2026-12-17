@@ -29,8 +29,13 @@
 	);
 
 	/* Layout */
-	--pp-radius: 20px;
+	--pp-radius: 0px;
 	--pp-brand-shadow: #3939390d;
+
+	/* Typography */
+	--vp-font-family-base: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--vp-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--vp-font-family-heading: 'Press Start 2P', 'IBM Plex Mono', monospace;
 
 	/* VitePress palette */
 	--vp-c-text-1: #000003;
@@ -157,9 +162,20 @@ html.dark {
  * Navigation and layout
  * -------------------------------------------------------------------------- */
 
+.VPNavBar,
+.VPNavBar .title,
+.VPNavBar .content-body,
+.VPNavBar.screen-open {
+	background-color: var(--vp-c-bg) !important;
+}
+
 .VPNavBar {
 	position: relative;
 	border-bottom-color: transparent !important;
+}
+
+.VPNavBar .title {
+	background-color: transparent !important;
 }
 
 .VPNavBar::after {
@@ -168,10 +184,16 @@ html.dark {
 	right: 0;
 	bottom: 0;
 	left: 0;
+	z-index: 10;
 	height: 2px;
 	background: var(--apple-rainbow);
 	opacity: 0.7;
 	pointer-events: none;
+}
+
+.VPNavBar .divider,
+.VPNavBar .divider-line {
+	background-color: transparent !important;
 }
 
 .VPNavBarTitle .title {
@@ -184,69 +206,190 @@ html.dark {
 	max-width: none;
 }
 
-.VPSidebar {
-	background-color: var(--vp-c-bg);
-}
-
 /* --------------------------------------------------------------------------
- * Home page
+ * Background glow and dark layout
  * -------------------------------------------------------------------------- */
 
-.VPHome {
+#app {
 	position: relative;
 }
 
-.VPHome::before {
+#app::before {
 	content: "";
-	position: absolute;
+	position: fixed;
 	inset: 0;
+	z-index: 0;
 	background-image: var(--vp-home-hero-image-background-image);
 	filter: var(--vp-home-hero-image-filter);
 	opacity: 0.12;
 	pointer-events: none;
 }
 
-.dark .VPHome::before {
+#app > .Layout {
+	position: relative;
+	z-index: 1;
+}
+
+.dark #app::before {
 	opacity: 0.04;
 }
 
-.dark .VPHome,
-.dark .VPContent,
-.dark .VPNav,
 .dark .VPNavBar,
-.dark .VPLocalNav,
-.dark .VPSidebar,
-.dark .VPDoc,
-.dark .VPDocAside {
+.dark .VPLocalNav {
 	background-color: #000000 !important;
 }
 
-.VPHome .image-src {
-	max-width: 440px;
-	border-radius: var(--pp-radius);
-	box-shadow: 0 24px 80px var(--pp-brand-shadow);
+.VPContent,
+.VPHome,
+.VPDoc,
+.VPDocAside,
+.VPFooter {
+	background-color: transparent !important;
 }
 
-.VPHome .image-bg {
-	background-image: var(--apple-rainbow-diagonal);
-	filter: blur(56px);
-	opacity: 0.35;
+/* Sidebar with the menu background color and a rainbow border */
+.VPSidebar {
+	background-color: var(--vp-c-bg) !important;
+	background-image: linear-gradient(var(--vp-c-bg), var(--vp-c-bg)), var(--apple-rainbow-diagonal) !important;
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
+	border-right: 2px solid transparent;
+	box-shadow: none !important;
 }
 
-.dark .VPHome .image-bg {
-	opacity: 0.12;
+.VPSidebar .curtain {
+	background-color: var(--vp-c-bg) !important;
 }
 
-.dark .VPHome .image-src {
-	border: 1px solid var(--vp-c-divider);
-	box-shadow: 0 24px 80px #000000;
+.VPSidebar .group + .group {
+	border-top: none !important;
 }
 
-.VPHome .name .clip {
+.VPSidebar .VPSidebarItem .items {
+	border-left: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Typography
+ * -------------------------------------------------------------------------- */
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6,
+.VPFeature .title,
+.VPHome .VPHero .text,
+.plugin-page .vp-doc > h1 {
+	font-family: var(--vp-font-family-heading);
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+.vp-doc h1 {
+	line-height: 1.5;
+	font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.vp-doc h2 {
+	line-height: 1.5;
+	font-size: 20px;
+}
+
+.vp-doc h3 {
+	line-height: 1.5;
+	font-size: 16px;
+}
+
+.vp-doc h4 {
+	line-height: 1.5;
+	font-size: 14px;
+}
+
+.vp-doc h5,
+.vp-doc h6 {
+	line-height: 1.5;
+	font-size: 12px;
+}
+
+.VPFeature .title {
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+/* Social icons */
+.vpi-social-npm {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 0v24h24V0H0zm4.8 4.8h14.4v9.6h-7.2v4.8H4.8V4.8zm4.8 4.8v4.8h4.8V9.6h-4.8z'/%3E%3C/svg%3E");
+}
+
+.vpi-social-funding {
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+ * Home page
+ * -------------------------------------------------------------------------- */
+
+.VPHome .VPHero .container {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.VPHome .VPHero .main {
+	width: 100%;
+	max-width: 960px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.VPHome .VPHero .heading {
+	align-items: center;
+}
+
+.VPHome .VPHero .name.clip {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	max-width: none;
+	margin: 0 auto;
+	background: none;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	-webkit-text-fill-color: currentColor;
+}
+
+.VPHome .VPHero .hero-logo {
+	display: block;
+	width: min(420px, 78vw);
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.VPHome .VPHero .text {
+	width: auto;
+	max-width: 900px;
+	margin: 16px auto 0;
+	font-size: clamp(18px, 3vw, 32px);
+	line-height: 1.5;
 	background: var(--apple-rainbow-diagonal);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
+	-webkit-text-fill-color: transparent;
+}
+
+.VPHome .VPHero .tagline {
+	max-width: 640px;
+	margin: 0 auto;
+}
+
+.VPHome .VPHero .actions {
+	justify-content: center;
 }
 
 .VPButton.brand {
@@ -267,12 +410,23 @@ html.dark {
 	transform: translateY(-1px);
 }
 
+.VPButton,
 .VPButton.alt {
-	border-radius: 999px;
+	border-radius: var(--pp-radius);
 }
 
-.VPButton {
-	border-radius: 999px;
+button,
+input,
+textarea,
+select,
+[role="button"],
+.VPButton,
+.VPSwitch,
+.VPSwitch .check,
+.DocSearch-Button,
+.search-bar,
+.VPLocalSearchBox .result {
+	border-radius: var(--pp-radius) !important;
 }
 
 /* Feature cards, inspired by dovenv.pigeonposse.com */
@@ -312,7 +466,7 @@ html.dark {
 }
 
 .VPFeature .title {
-	font-weight: 650;
+	font-weight: 400;
 }
 
 /* --------------------------------------------------------------------------
@@ -322,9 +476,13 @@ html.dark {
 .VPDocAsideOutline {
 	padding: 10px 0 20px 5px;
 	background-color: var(--vp-c-bg-soft);
+	background-image: linear-gradient(var(--vp-c-bg-soft), var(--vp-c-bg-soft)), var(--apple-rainbow-diagonal);
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
 	backdrop-filter: blur(40px);
 	-webkit-backdrop-filter: blur(40px);
 	border: 1px solid var(--vp-c-divider);
+	border-left: 3px solid transparent;
 	border-radius: var(--pp-radius);
 }
 
@@ -350,6 +508,16 @@ html.dark {
 	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
 }
 
+.DocSearch.DocSearch-Button {
+	border: 1px solid var(--vp-input-border-color) !important;
+	background-color: var(--vp-c-bg) !important;
+	transition: border-color 0.25s ease;
+}
+
+.DocSearch.DocSearch-Button:hover {
+	border-color: var(--vp-c-brand-1) !important;
+}
+
 .custom-block,
 .pager-link,
 .vp-code-group,
@@ -357,14 +525,66 @@ html.dark {
 	border-radius: var(--pp-radius) !important;
 }
 
+.pager-link {
+	border: 2px solid transparent !important;
+	background-color: var(--vp-c-bg-soft);
+	background-image: linear-gradient(var(--vp-c-bg-soft), var(--vp-c-bg-soft)), var(--apple-rainbow);
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
+	box-shadow: 0 8px 30px var(--pp-brand-shadow);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.pager-link:hover {
+	box-shadow: 0 12px 36px var(--vp-c-brand-soft);
+	transform: translateY(-2px);
+}
+
 img,
 video {
 	border-radius: var(--pp-radius);
 }
 
+.vp-doc img[alt="umac banner"],
+.vp-doc img[alt="umac CLI preview"] {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0 auto 28px;
+	box-shadow: 0 24px 80px var(--pp-brand-shadow);
+}
+
+.vp-doc img[alt="umac banner"] {
+	max-width: 100%;
+}
+
+.vp-doc img[alt="umac CLI preview"] {
+	max-width: 600px;
+}
+
+/* Plugin page gradient title */
+.plugin-page .vp-doc > h1 {
+	width: fit-content;
+	margin: 0 auto 24px;
+	text-align: center;
+	background: var(--apple-rainbow-diagonal);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+}
+
+.plugin-page .vp-doc > h1 .header-anchor {
+	-webkit-text-fill-color: var(--vp-c-brand-1);
+}
+
 div[class*="language-"],
 .vp-code-group {
-	border: 1px solid var(--vp-c-divider);
+	border: 0 !important;
+	border-left: 3px solid transparent !important;
+	background-image: linear-gradient(var(--vp-code-block-bg), var(--vp-code-block-bg)), linear-gradient(var(--vp-c-bg), var(--vp-c-bg)), var(--apple-rainbow-diagonal) !important;
+	background-origin: border-box;
+	background-clip: padding-box, padding-box, border-box;
 	border-radius: var(--pp-radius) !important;
 	box-shadow: 0 0 20px 10px var(--pp-brand-shadow);
 }
@@ -377,7 +597,7 @@ div[class*="language-"] pre {
 	display: table;
 	width: 100%;
 	overflow: hidden;
-	border-radius: 12px;
+	border-radius: var(--pp-radius);
 }
 
 .vp-doc th {

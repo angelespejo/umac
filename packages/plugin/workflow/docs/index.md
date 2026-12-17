@@ -2,7 +2,10 @@
 title: Workflow
 description: "Manage macOS Automator workflows and Services."
 order: 19
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Workflow
 

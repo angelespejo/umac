@@ -124,6 +124,8 @@ const generatePluginsIndex = async plugins => {
 		'order: 10',
 		'---',
 		'',
+		'![umac banner](/banner.png)',
+		'',
 		'# Plugins',
 		'',
 		'`umac` ships with a collection of native macOS plugins. Each plugin is available through the umbrella `umac` CLI, as an npm library and (when installed from npm) as a standalone `umac-<plugin>` binary.',

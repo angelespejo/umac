@@ -2,7 +2,10 @@
 title: App
 description: "Install, search, list and close macOS applications with Homebrew integration."
 order: 1
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # App
 

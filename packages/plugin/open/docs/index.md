@@ -2,7 +2,10 @@
 title: Open
 description: "Open files, folders and URLs in Finder, a browser or a specific macOS app."
 order: 13
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Open
 

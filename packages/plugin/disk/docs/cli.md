@@ -2,7 +2,10 @@
 title: CLI
 description: "Inspect disks, partitions and disk space, and eject volumes."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Disk CLI
 

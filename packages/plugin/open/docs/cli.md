@@ -2,7 +2,10 @@
 title: CLI
 description: "Open files, folders and URLs in Finder, a browser or a specific macOS app."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Open CLI
 

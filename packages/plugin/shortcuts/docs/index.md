@@ -2,7 +2,10 @@
 title: Shortcuts
 description: "List, run and open Apple Shortcuts from the command line."
 order: 15
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Shortcuts
 

@@ -2,7 +2,10 @@
 title: CLI
 description: "Open Terminal and manage your login shell."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Terminal CLI
 

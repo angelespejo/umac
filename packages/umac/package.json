@@ -1,7 +1,7 @@
 {
 	"name": "umac",
 	"version": "3.2.0",
-	"description": "Terminal utilities for MacOS",
+	"description": "Native macOS utilities",
 	"keywords": [
 		"cli",
 		"macos",

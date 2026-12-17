@@ -2,7 +2,10 @@
 title: Desktop
 description: "Change, add and remove macOS desktop wallpapers."
 order: 4
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Desktop
 

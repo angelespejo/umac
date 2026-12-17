@@ -2,7 +2,10 @@
 title: Disk
 description: "Inspect disks, partitions and disk space, and eject volumes."
 order: 5
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Disk
 

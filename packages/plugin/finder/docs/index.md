@@ -2,7 +2,10 @@
 title: Finder
 description: "Reload or close Finder and toggle dotfiles visibility."
 order: 8
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Finder
 

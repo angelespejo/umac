@@ -2,7 +2,10 @@
 title: CLI
 description: "Open, inspect and clean macOS cache directories."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Cache CLI
 

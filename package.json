@@ -1,7 +1,7 @@
 {
 	"name": "umac-mono",
 	"private": true,
-	"description": "Terminal utilities for MacOS: install apps, force close apps, clear cache, add desk notifications, change shell, etc.",
+	"description": "Native macOS utilities: install apps, force close apps, clear cache, add desk notifications, change shell, etc.",
 	"homepage": "https://umac.pigeonposse.com",
 	"bugs": {
 		"url": "https://github.com/angelespejo/umac/issues",
@@ -83,7 +83,7 @@
 		"id": "umac",
 		"productName": "umac",
 		"githubAccount": "angelespejo",
-		"action": "Terminal utilities for macOS",
+		"action": "Native macOS utilities",
 		"licenseURL": "https://github.com/angelespejo/umac/blob/main/LICENSE",
 		"changelogURL": "https://github.com/angelespejo/umac/blob/main/packages/umac/CHANGELOG.md",
 		"contributingURL": "https://github.com/pigeonposse/.github/blob/main/CONTRIBUTING.md",

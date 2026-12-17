@@ -2,7 +2,10 @@
 title: Terminal
 description: "Open Terminal and manage your login shell."
 order: 18
+pageClass: plugin-page
 ---
+
+![umac banner](/banner.png)
 
 # Terminal
 

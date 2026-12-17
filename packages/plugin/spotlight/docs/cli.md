@@ -2,7 +2,10 @@
 title: CLI
 description: "Check, enable, disable or toggle Spotlight indexing for a path."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Spotlight CLI
 

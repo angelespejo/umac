@@ -2,7 +2,10 @@
 title: Library
 description: "TypeScript API for @umac-js/app."
 order: 3
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-javascript.png)
 
 # App library
 

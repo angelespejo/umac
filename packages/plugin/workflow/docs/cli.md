@@ -2,7 +2,10 @@
 title: CLI
 description: "Manage macOS Automator workflows and Services."
 order: 2
+pageClass: plugin-page
 ---
+
+![umac banner](/banner-cli.png)
 
 # Workflow CLI
 
