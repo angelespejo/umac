@@ -1,5 +1,40 @@
 # umac
 
+## 3.2.1
+
+### Patch Changes
+
+- [`767c1a5`](https://github.com/angelespejo/umac/commit/767c1a553934c04cef74a4fc5cea6c8ca37a4ad5) Thanks [@angelespejo](https://github.com/angelespejo)! - # Add native PDF plugin
+
+  - New `@umac-js/pdf` plugin (`umac pdf` and standalone `umac-pdf`) built on public Apple frameworks: PDFKit, CoreGraphics, AppKit, ImageIO and Vision, with no external dependencies.
+  - Commands: `info`, `text` (with `--ocr`/`--ocr-all` Vision OCR), `search`, `outline`, `metadata`, `merge`, `split`, `extract` (render pages to PNG/JPEG), `rotate`, `from-images`, `optimize`, `watermark` (text/image, opacity, rotation, tiling), `encrypt` (passwords and granular permissions) and `decrypt`.
+  - Common flags: `--password`, `--pages` (1-based inclusive ranges), `-o/--output` and `--json`. Atomic writes keep originals safe when overwriting.
+  - New typed `Pdf` library API with exported options/results types.
+  - Documentation pages, generated README and registration in the `umac` CLI and docs site.
+
+- Updated dependencies [[`767c1a5`](https://github.com/angelespejo/umac/commit/767c1a553934c04cef74a4fc5cea6c8ca37a4ad5)]:
+  - @umac-js/pdf@3.2.1
+  - @umac-js/app@3.2.1
+  - @umac-js/appearance@3.2.1
+  - @umac-js/cache@3.2.1
+  - @umac-js/desktop@3.2.1
+  - @umac-js/disk@3.2.1
+  - @umac-js/display@3.2.1
+  - @umac-js/doctor@3.2.1
+  - @umac-js/finder@3.2.1
+  - @umac-js/image@3.2.1
+  - @umac-js/interacting@3.2.1
+  - @umac-js/messages@3.2.1
+  - @umac-js/notes@3.2.1
+  - @umac-js/open@3.2.1
+  - @umac-js/run@3.2.1
+  - @umac-js/shortcuts@3.2.1
+  - @umac-js/spotlight@3.2.1
+  - @umac-js/system@3.2.1
+  - @umac-js/terminal@3.2.1
+  - @umac-js/workflow@3.2.1
+  - @umac-js/utils@3.2.1
+
 ## 3.2.0
 
 ### Minor Changes
