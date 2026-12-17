@@ -244,6 +244,16 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/pdf:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/run:
     dependencies:
       '@umac-js/utils':
@@ -350,6 +360,9 @@ importers:
       '@umac-js/open':
         specifier: workspace:*
         version: link:../plugin/open
+      '@umac-js/pdf':
+        specifier: workspace:*
+        version: link:../plugin/pdf
       '@umac-js/run':
         specifier: workspace:*
         version: link:../plugin/run

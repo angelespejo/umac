@@ -15,7 +15,7 @@
 - **CLI + library**: use the umbrella `umac` command or import individual plugins with full TypeScript types.
 - **JSON output**: every command supports machine-readable output with `--json`.
 - **Homebrew ready**: install the complete CLI with a single Homebrew tap.
-- **19 plugins**: App, Appearance, Cache, Desktop, Disk, Display, Doctor, Finder, Image, Interacting, Messages, Notes, Open, Run, Shortcuts, Spotlight, System, Terminal, Workflow.
+- **20 plugins**: App, Appearance, Cache, Desktop, Disk, Display, Doctor, Finder, Image, Interacting, Messages, Notes, Open, PDF, Run, Shortcuts, Spotlight, System, Terminal, Workflow.
 
 ## 📦 Installation
 
@@ -81,6 +81,7 @@ umac open ./index.html --chrome
 | [`umac messages`](https://umac.pigeonposse.com/plugins/messages/) | - | [`@umac-js/messages`](https://www.npmjs.com/package/@umac-js/messages) | MacOS Messages.app utils |
 | [`umac notes`](https://umac.pigeonposse.com/plugins/notes/) | - | [`@umac-js/notes`](https://www.npmjs.com/package/@umac-js/notes) | MacOS Notes utils |
 | [`umac open`](https://umac.pigeonposse.com/plugins/open/) | - | [`@umac-js/open`](https://www.npmjs.com/package/@umac-js/open) | Open a file, directory or URL with a specific application |
+| [`umac pdf`](https://umac.pigeonposse.com/plugins/pdf/) | - | [`@umac-js/pdf`](https://www.npmjs.com/package/@umac-js/pdf) | MacOS PDF utils |
 | [`umac run`](https://umac.pigeonposse.com/plugins/run/) | - | [`@umac-js/run`](https://www.npmjs.com/package/@umac-js/run) | Run multiple language scripts (jxa, osascript, python, js, bash etc) |
 | [`umac shortcuts`](https://umac.pigeonposse.com/plugins/shortcuts/) | - | [`@umac-js/shortcuts`](https://www.npmjs.com/package/@umac-js/shortcuts) | MacOS Shortcuts utils |
 | [`umac spotlight`](https://umac.pigeonposse.com/plugins/spotlight/) | - | [`@umac-js/spotlight`](https://www.npmjs.com/package/@umac-js/spotlight) | MacOS Spotlight utils |

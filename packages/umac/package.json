@@ -66,6 +66,7 @@
 		"@umac-js/messages": "workspace:*",
 		"@umac-js/notes": "workspace:*",
 		"@umac-js/open": "workspace:*",
+		"@umac-js/pdf": "workspace:*",
 		"@umac-js/run": "workspace:*",
 		"@umac-js/shortcuts": "workspace:*",
 		"@umac-js/spotlight": "workspace:*",

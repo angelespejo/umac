@@ -11,6 +11,7 @@ import { cli as interacting } from '@umac-js/interacting'
 import { cli as messages }    from '@umac-js/messages'
 import { cli as notes }       from '@umac-js/notes'
 import { cli as open }        from '@umac-js/open'
+import { cli as pdf }         from '@umac-js/pdf'
 import { cli as run }         from '@umac-js/run'
 import { cli as shortcuts }   from '@umac-js/shortcuts'
 import { cli as spotlight }   from '@umac-js/spotlight'
@@ -50,6 +51,7 @@ export const CMD_ID = {
 	DOCTOR      : 'doctor',
 	IMAGE       : 'image',
 	DISPLAY     : 'display',
+	PDF         : 'pdf',
 } as const
 
 type commandID = typeof CMD_ID[keyof typeof CMD_ID]
@@ -84,6 +86,7 @@ const PLUGINS: Record<commandID, UmacCommand> = {
 	[CMD_ID.DOCTOR]      : doctor as unknown as UmacCommand,
 	[CMD_ID.IMAGE]       : image as unknown as UmacCommand,
 	[CMD_ID.DISPLAY]     : display as unknown as UmacCommand,
+	[CMD_ID.PDF]         : pdf as unknown as UmacCommand,
 }
 
 const getAlias = ( id: commandID ) =>
