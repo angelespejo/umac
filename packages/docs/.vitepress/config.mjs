@@ -2,9 +2,11 @@ import fs                from 'node:fs'
 import path              from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig }  from 'vitepress'
+import llmstxtPlugin     from 'vitepress-plugin-llmstxt'
 
 import {
 	DOCS_ROOT,
+	DOCS_URL,
 	GITHUB_URL,
 	ROOT,
 	discoverPlugins,
@@ -222,6 +224,10 @@ export default defineConfig( {
 	},
 	vite : {
 		plugins : [
+			llmstxtPlugin( {
+				hostname : DOCS_URL,
+				watch    : true,
+			} ),
 			{
 				name : 'umac-docs-watch',
 				async configureServer( server ) {

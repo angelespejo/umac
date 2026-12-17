@@ -32,6 +32,7 @@
 	"devDependencies": {
 		"tsx": "4.23.16",
 		"vitepress": "1.6.4",
+		"vitepress-plugin-llmstxt": "0.5.4",
 		"vue": "3.5.47",
 		"wrangler": "4.173.1"
 	}
