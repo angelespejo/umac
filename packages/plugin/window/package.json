@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/window",
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"description": "MacOS window management utils",
 	"keywords": [
 		"cli",

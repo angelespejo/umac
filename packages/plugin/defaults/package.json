@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/defaults",
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"description": "MacOS defaults preferences utils",
 	"keywords": [
 		"cli",

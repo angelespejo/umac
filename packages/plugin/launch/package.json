@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/launch",
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"description": "MacOS launchd agents and daemons utils",
 	"keywords": [
 		"cli",

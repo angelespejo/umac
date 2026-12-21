@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/print",
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"description": "MacOS CUPS printing utils",
 	"keywords": [
 		"cli",

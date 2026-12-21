@@ -1,5 +1,14 @@
 # @umac-js/video
 
+## 3.3.1
+
+### Patch Changes
+
+- Restore the release workflow to a macOS ARM64 runner so binarium builds both arm64 and x64 binaries; add a workflow regression test and AGENTS release rules.
+
+- Updated dependencies []:
+  - @umac-js/utils@3.3.1
+
 ## 3.3.0
 
 ### Minor Changes

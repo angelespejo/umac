@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/bluetooth",
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"description": "MacOS Bluetooth status, device listing and power controls",
 	"keywords": [
 		"bluetooth",
