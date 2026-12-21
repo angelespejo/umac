@@ -25,3 +25,5 @@ npx umac terminal --help
 ## Notes
 
 Use `shell list`, `shell current` and `shell change [shell]`. The `open` command opens Terminal.app.
+
+Use `profiles` to list Terminal profiles, `run <command> [--window|--tab] [--profile <name>]` to launch commands and `split` to split the current pane.

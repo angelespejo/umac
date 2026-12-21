@@ -15,7 +15,7 @@
 - **CLI + library**: use the umbrella `umac` command or import individual plugins with full TypeScript types.
 - **JSON output**: every command supports machine-readable output with `--json`.
 - **Homebrew ready**: install the complete CLI with a single Homebrew tap.
-- **20 plugins**: App, Appearance, Cache, Desktop, Disk, Display, Doctor, Finder, Image, Interacting, Messages, Notes, Open, PDF, Run, Shortcuts, Spotlight, System, Terminal, Workflow.
+- **33 plugins**: App, Appearance, Audio, Bluetooth, Cache, Calendar, Defaults, Desktop, Disk, Display, Doctor, Files, Finder, Fonts, Image, Interacting, Launch, Messages, Network, Notes, Open, PDF, Print, Reminders, Run, Shortcuts, Speech, Spotlight, System, Terminal, Video, Window, Workflow.
 
 ## 📦 Installation
 
@@ -70,23 +70,36 @@ umac open ./index.html --chrome
 | --- | --- | --- | --- |
 | [`umac app`](https://umac.pigeonposse.com/plugins/app/) | - | [`@umac-js/app`](https://www.npmjs.com/package/@umac-js/app) | MacOS App utils |
 | [`umac appearance`](https://umac.pigeonposse.com/plugins/appearance/) | - | [`@umac-js/appearance`](https://www.npmjs.com/package/@umac-js/appearance) | MacOS appearance utils |
+| [`umac audio`](https://umac.pigeonposse.com/plugins/audio/) | - | [`@umac-js/audio`](https://www.npmjs.com/package/@umac-js/audio) | MacOS audio volume, devices and media playback utils |
+| [`umac bluetooth`](https://umac.pigeonposse.com/plugins/bluetooth/) | - | [`@umac-js/bluetooth`](https://www.npmjs.com/package/@umac-js/bluetooth) | MacOS Bluetooth status, device listing and power controls |
 | [`umac cache`](https://umac.pigeonposse.com/plugins/cache/) | - | [`@umac-js/cache`](https://www.npmjs.com/package/@umac-js/cache) | MacOS Cache utils |
+| [`umac calendar`](https://umac.pigeonposse.com/plugins/calendar/) | - | [`@umac-js/calendar`](https://www.npmjs.com/package/@umac-js/calendar) | MacOS Calendar utils |
+| [`umac defaults`](https://umac.pigeonposse.com/plugins/defaults/) | - | [`@umac-js/defaults`](https://www.npmjs.com/package/@umac-js/defaults) | MacOS defaults preferences utils |
 | [`umac desktop`](https://umac.pigeonposse.com/plugins/desktop/) | `desk` | [`@umac-js/desktop`](https://www.npmjs.com/package/@umac-js/desktop) | MacOS Desktop utils |
 | [`umac disk`](https://umac.pigeonposse.com/plugins/disk/) | - | [`@umac-js/disk`](https://www.npmjs.com/package/@umac-js/disk) | MacOS Disk utils |
 | [`umac display`](https://umac.pigeonposse.com/plugins/display/) | `disp` | [`@umac-js/display`](https://www.npmjs.com/package/@umac-js/display) | MacOS display and keyboard backlight utils |
 | [`umac doctor`](https://umac.pigeonposse.com/plugins/doctor/) | - | [`@umac-js/doctor`](https://www.npmjs.com/package/@umac-js/doctor) | Check the umac environment and macOS permissions |
+| [`umac files`](https://umac.pigeonposse.com/plugins/files/) | - | [`@umac-js/files`](https://www.npmjs.com/package/@umac-js/files) | MacOS file utilities |
 | [`umac finder`](https://umac.pigeonposse.com/plugins/finder/) | - | [`@umac-js/finder`](https://www.npmjs.com/package/@umac-js/finder) | MacOS Finder utils |
+| [`umac fonts`](https://umac.pigeonposse.com/plugins/fonts/) | - | [`@umac-js/fonts`](https://www.npmjs.com/package/@umac-js/fonts) | MacOS font management utils |
 | [`umac image`](https://umac.pigeonposse.com/plugins/image/) | `img` | [`@umac-js/image`](https://www.npmjs.com/package/@umac-js/image) | MacOS image utils |
 | [`umac interacting`](https://umac.pigeonposse.com/plugins/interacting/) | `interact` | [`@umac-js/interacting`](https://www.npmjs.com/package/@umac-js/interacting) | MacOS Interacting utils |
+| [`umac launch`](https://umac.pigeonposse.com/plugins/launch/) | - | [`@umac-js/launch`](https://www.npmjs.com/package/@umac-js/launch) | MacOS launchd agents and daemons utils |
 | [`umac messages`](https://umac.pigeonposse.com/plugins/messages/) | - | [`@umac-js/messages`](https://www.npmjs.com/package/@umac-js/messages) | MacOS Messages.app utils |
+| [`umac network`](https://umac.pigeonposse.com/plugins/network/) | - | [`@umac-js/network`](https://www.npmjs.com/package/@umac-js/network) | MacOS offline network info, DNS, proxy, ping and port utils |
 | [`umac notes`](https://umac.pigeonposse.com/plugins/notes/) | - | [`@umac-js/notes`](https://www.npmjs.com/package/@umac-js/notes) | MacOS Notes utils |
 | [`umac open`](https://umac.pigeonposse.com/plugins/open/) | - | [`@umac-js/open`](https://www.npmjs.com/package/@umac-js/open) | Open a file, directory or URL with a specific application |
 | [`umac pdf`](https://umac.pigeonposse.com/plugins/pdf/) | - | [`@umac-js/pdf`](https://www.npmjs.com/package/@umac-js/pdf) | MacOS PDF utils |
+| [`umac print`](https://umac.pigeonposse.com/plugins/print/) | - | [`@umac-js/print`](https://www.npmjs.com/package/@umac-js/print) | MacOS CUPS printing utils |
+| [`umac reminders`](https://umac.pigeonposse.com/plugins/reminders/) | - | [`@umac-js/reminders`](https://www.npmjs.com/package/@umac-js/reminders) | MacOS Reminders utils |
 | [`umac run`](https://umac.pigeonposse.com/plugins/run/) | - | [`@umac-js/run`](https://www.npmjs.com/package/@umac-js/run) | Run multiple language scripts (jxa, osascript, python, js, bash etc) |
 | [`umac shortcuts`](https://umac.pigeonposse.com/plugins/shortcuts/) | - | [`@umac-js/shortcuts`](https://www.npmjs.com/package/@umac-js/shortcuts) | MacOS Shortcuts utils |
+| [`umac speech`](https://umac.pigeonposse.com/plugins/speech/) | - | [`@umac-js/speech`](https://www.npmjs.com/package/@umac-js/speech) | MacOS speech recognition, transcription and voice synthesis utils |
 | [`umac spotlight`](https://umac.pigeonposse.com/plugins/spotlight/) | - | [`@umac-js/spotlight`](https://www.npmjs.com/package/@umac-js/spotlight) | MacOS Spotlight utils |
 | [`umac system`](https://umac.pigeonposse.com/plugins/system/) | `sys` | [`@umac-js/system`](https://www.npmjs.com/package/@umac-js/system) | MacOS System utils |
 | [`umac terminal`](https://umac.pigeonposse.com/plugins/terminal/) | `term` | [`@umac-js/terminal`](https://www.npmjs.com/package/@umac-js/terminal) | MacOS Terminal utils |
+| [`umac video`](https://umac.pigeonposse.com/plugins/video/) | - | [`@umac-js/video`](https://www.npmjs.com/package/@umac-js/video) | MacOS video info, conversion, trimming, thumbnails, frames and GIF utils |
+| [`umac window`](https://umac.pigeonposse.com/plugins/window/) | - | [`@umac-js/window`](https://www.npmjs.com/package/@umac-js/window) | MacOS window management utils |
 | [`umac workflow`](https://umac.pigeonposse.com/plugins/workflow/) | `wf` | [`@umac-js/workflow`](https://www.npmjs.com/package/@umac-js/workflow) | MacOS Workflow utils |
 
 Run `umac <plugin> --help` for the full command reference, or visit the [documentation site](https://umac.pigeonposse.com/plugins/).

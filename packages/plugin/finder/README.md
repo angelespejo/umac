@@ -9,8 +9,9 @@
 ## ✨ Features
 
 - Show, hide or toggle hidden files (dotfiles).
-- Reload/restart Finder.
-- Close all Finder windows and force exit Finder.
+- Reload/restart Finder and close Finder windows.
+- Reveal files, move items to the Trash, read/set Finder tags.
+- Inspect the active window and calculate file/folder sizes.
 
 ## 📦 Installation
 
@@ -45,7 +46,12 @@ bun add @umac-js/finder
 ## 🚀 Quick start
 
 ```bash
-umac finder --help
+# Show the file selected in Finder
+umac finder reveal ./README.md
+# Move two items to the Trash
+umac finder trash ./old-file.txt ./old-folder
+# Show the Finder tags of a file
+umac finder tags ./README.md
 ```
 
 ## 📋 Commands
@@ -55,6 +61,11 @@ umac finder --help
 | `umac finder close` | Close all Finder windows and force exit from Finder |
 | `umac finder reload` | Reload Finder |
 | `umac finder dotfiles` | Show hide or toggle dotfiles visibility |
+| `umac finder reveal` | Reveal a file or folder in Finder |
+| `umac finder trash` | Move files or folders to the Trash |
+| `umac finder tags` | Read or set Finder tags for a file |
+| `umac finder active-window` | Show the frontmost application and its active window |
+| `umac finder size` | Calculate the size of a file or folder |
 
 ## 🧩 Library
 

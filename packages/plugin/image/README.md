@@ -71,6 +71,8 @@ umac image remove-bg image.jpg -o result.png
 | `umac image blur-faces` | Detect faces and pixelate or blur them for privacy |
 | `umac image qr` | Generate a QR code image using CoreImage |
 | `umac image icon` | Create a macOS .icns icon from an image |
+| `umac image enhance` | Upscale, denoise and sharpen an image with CoreImage |
+| `umac image annotate` | Draw rectangles, arrows and text on an image |
 
 ## 🧩 Library
 

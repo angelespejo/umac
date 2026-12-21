@@ -62,6 +62,13 @@ umac display brightness --up 10
 | `umac display brightness` | Get or set the display brightness (0-100) |
 | `umac display keyboard` | Get or set the keyboard backlight brightness (0-100) |
 | `umac display list` | List displays and backlit keyboards |
+| `umac display nightshift` | Read or change Night Shift |
+| `umac display true-tone` | Enable or disable True Tone |
+| `umac display arrange` | Show or set display arrangement coordinates (requires Xcode command line tools) |
+| `umac display schedule` | Schedule display brightness with LaunchAgents |
+| `umac display schedule set` | Schedule a brightness percentage at a time |
+| `umac display schedule list` | List brightness schedules |
+| `umac display schedule remove` | Remove a brightness schedule |
 
 ## 🧩 Library
 

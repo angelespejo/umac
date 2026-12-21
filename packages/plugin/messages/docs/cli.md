@@ -25,3 +25,5 @@ npx umac messages --help
 ## Notes
 
 Chat IDs can be used as targets for `send` and `messages`. Run `list --res=json` to inspect chats and their IDs.
+
+New commands read the local Messages database: `export <chat-id> --format md|json -o <file|->`, `search <query> [--chat] [--from] [--to] [--limit]` and `attachments <chat-id> [--save <dir>]`.

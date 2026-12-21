@@ -1,4 +1,8 @@
-import { Core }        from './core'
+import { Core } from './core'
+import {
+	KeepAwake,
+	Uptime,
+} from './extra'
 import { Info }        from './info'
 import { Monitor }     from './monitor'
 import { Power }       from './power'
@@ -12,6 +16,8 @@ export {
 	Sleep,
 	Core,
 	Temperature,
+	Uptime,
+	KeepAwake,
 }
 export type {
 	CpuInfo,
@@ -39,5 +45,7 @@ export class System extends Core {
 	monitor     = new Monitor()
 	power       = new Power()
 	temperature = new Temperature()
+	uptime      = new Uptime()
+	keepAwake   = new KeepAwake()
 
 }

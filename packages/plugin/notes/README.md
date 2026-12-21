@@ -68,6 +68,8 @@ umac notes open "Work" "Projects" "Ideas"
 | `umac notes rename` | Rename a note or folder |
 | `umac notes exists` | Check if a note or folder exists |
 | `umac notes list` | List all notes with their metadata |
+| `umac notes export` | Export notes as Markdown or JSON (use - to write to stdout) |
+| `umac notes attachments` | List attachments of a note |
 
 ## 🧩 Library
 

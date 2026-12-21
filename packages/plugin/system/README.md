@@ -79,6 +79,8 @@ umac system monitor --watch
 | `umac system power` | Power and battery utilities. battery, cycles, charger... |
 | `umac system temp` | Show system temperatures. CPU, GPU, disk and thermal pressure |
 | `umac system hardware` | Show hardware information |
+| `umac system uptime` | Show system uptime, boot time and load average |
+| `umac system keep-awake` | Prevent the Mac from sleeping using caffeinate |
 
 ## 🧩 Library
 

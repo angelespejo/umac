@@ -46,18 +46,24 @@ bun add @umac-js/terminal
 ## 🚀 Quick start
 
 ```bash
-umac terminal --help
+# Run a command in a new Terminal window
+umac terminal run "echo hello" --window
+# Run a command in a new tab with a profile
+umac terminal run "npm test" --tab --profile Pro
 ```
 
 ## 📋 Commands
 
 | Command | Description |
 | --- | --- |
-| `umac terminal open` | Opem Temrinal app |
+| `umac terminal open` | Open Terminal app |
 | `umac terminal shell` | Shell functions |
 | `umac terminal shell list` | List all shells |
 | `umac terminal shell change` | Change to another shell |
 | `umac terminal shell current` | Set current shell |
+| `umac terminal profiles` | List Terminal profiles |
+| `umac terminal run` | Run a command in a new Terminal window or tab |
+| `umac terminal split` | Split the current Terminal pane |
 
 ## 🧩 Library
 

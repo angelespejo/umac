@@ -34,6 +34,13 @@ export type HelpOptsCmd = {
 		value : string
 		desc  : string
 	}[]
+	/** Structured command metadata used by schemas, completions and MCP. */
+	meta?: {
+		readOnly?    : boolean
+		destructive? : boolean
+		permissions? : string[]
+		category?    : string
+	}
 
 	/**
 	 * Custom replace value for $0 in examples

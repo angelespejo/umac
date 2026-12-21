@@ -3,6 +3,7 @@ import {
 	infoStyle,
 	successStyle,
 	UmacCommand,
+	writeOutput,
 } from '@umac-js/utils'
 
 import {
@@ -14,11 +15,14 @@ import {
 import { Messages } from './core'
 
 export const CMD = {
-	OPEN     : 'open',
-	SEND     : 'send',
-	LIST     : 'list',
-	MESSAGES : 'messages',
-	SERVICES : 'services',
+	OPEN        : 'open',
+	SEND        : 'send',
+	LIST        : 'list',
+	MESSAGES    : 'messages',
+	SERVICES    : 'services',
+	EXPORT      : 'export',
+	SEARCH      : 'search',
+	ATTACHMENTS : 'attachments',
 } as const
 
 const cli = new UmacCommand( {
@@ -137,12 +141,95 @@ const cli = new UmacCommand( {
 				],
 				examples : [
 					{
-						desc  : 'List services in text format',
 						value : '$0 services',
+						desc  : 'List services in text format',
 					},
 					{
-						desc  : 'List services as JSON',
 						value : '$0 services --res=json',
+						desc  : 'List services as JSON',
+					},
+				],
+			},
+			{
+				value      : CMD.EXPORT,
+				posicional : 'chat-id',
+				desc       : 'Export a chat conversation as Markdown or JSON',
+				flags      : [
+					{
+						value : '--format <md|json>',
+						desc  : 'Export format (default md)',
+					},
+					{
+						value : '-o, --output <file>',
+						desc  : 'Output file, or - for stdout',
+					},
+					{
+						value : '--from <date>',
+						desc  : 'Only messages after this date',
+					},
+					{
+						value : '--to <date>',
+						desc  : 'Only messages before this date',
+					},
+					{
+						value : '--limit <number>',
+						desc  : 'Maximum number of messages',
+					},
+				],
+				examples : [
+					{
+						value : '$0 export "iMessage;-;+34607789798" --format md -o chat.md',
+						desc  : 'Export a conversation to Markdown',
+					},
+				],
+			},
+			{
+				value      : CMD.SEARCH,
+				posicional : 'query',
+				desc       : 'Search messages in the Messages database',
+				flags      : [
+					{
+						value : '--chat <id>',
+						desc  : 'Restrict search to a chat id',
+					},
+					{
+						value : '--from <date>',
+						desc  : 'Only messages after this date',
+					},
+					{
+						value : '--to <date>',
+						desc  : 'Only messages before this date',
+					},
+					{
+						value : '--limit <number>',
+						desc  : 'Maximum number of results (default 100)',
+					},
+				],
+				examples : [
+					{
+						value : '$0 search "invoice" --limit 20 --json',
+						desc  : 'Search messages containing "invoice"',
+					},
+				],
+			},
+			{
+				value      : CMD.ATTACHMENTS,
+				posicional : 'chat-id',
+				desc       : 'List (and optionally save) attachments of a chat',
+				flags      : [
+					{
+						value : '--save <dir>',
+						desc  : 'Copy attachments to this directory',
+					},
+					{
+						value : '--limit <number>',
+						desc  : 'Maximum number of attachments',
+					},
+				],
+				examples : [
+					{
+						value : '$0 attachments "iMessage;-;+34607789798" --save ./attachments',
+						desc  : 'Save all attachments from a conversation',
 					},
 				],
 			},
@@ -305,6 +392,74 @@ const cli = new UmacCommand( {
 				console.log( `\n${formattedList}\n` )
 
 			}
+
+		}
+
+		// 6. EXPORT CONVERSATION
+		else if ( argv.existsCmd( CMD.EXPORT ) ) {
+
+			const chatId = ( argv.getCmdValues( CMD.EXPORT ) || [] )[0]
+			if ( !chatId ) throw new Error( 'Please specify a chat id.' )
+			const limitRaw = argv.getFlagValue( 'limit' ) || argv.getFlagValue( 'l' )
+			const limit    = limitRaw ? Number( limitRaw ) : undefined
+			const rows     = await messages.getMessageRecords( chatId, {
+				limit,
+				from : argv.getFlagValue( 'from' ),
+				to   : argv.getFlagValue( 'to' ),
+			} )
+			const format   = ( argv.getFlagValue( 'format' ) || 'md' ).toLowerCase()
+			const output   = argv.value( 'output' ) ?? argv.value( 'o' )
+			let content: string
+			if ( format === 'json' ) content = JSON.stringify( rows, null, 2 ) + '\n'
+			else {
+
+				const lines = [ `# Conversation ${chatId}`, '' ]
+				for ( const row of rows ) {
+
+					const who = row.fromMe ? 'Me' : ( row.handle || 'Them' )
+					lines.push( `- **${who}** (${row.date || 'unknown'}): ${row.content.replace( /\n/g, ' ' )}${row.attachments ? ` _[${row.attachments} attachment(s)]_` : ''}` )
+
+				}
+				content = lines.join( '\n' ) + '\n'
+
+			}
+
+			if ( output ) await writeOutput( output, content )
+			else if ( io.json || format === 'json' ) io.data( format === 'json' ? rows : rows )
+			else io.out( content )
+			if ( output && output !== '-' && !io.json ) console.log( successStyle( `Exported ${rows.length} message(s) to ${output}` ) )
+
+		}
+		// 7. SEARCH MESSAGES
+		else if ( argv.existsCmd( CMD.SEARCH ) ) {
+
+			const query = ( argv.getCmdValues( CMD.SEARCH ) || [] ).join( ' ' )
+			if ( !query ) throw new Error( 'Please specify a search query.' )
+			const limitRaw = argv.getFlagValue( 'limit' )
+			const rows     = await messages.searchMessages( query, {
+				chat  : argv.getFlagValue( 'chat' ),
+				from  : argv.getFlagValue( 'from' ),
+				to    : argv.getFlagValue( 'to' ),
+				limit : limitRaw ? Number( limitRaw ) : undefined,
+			} )
+			if ( io.json ) io.data( rows )
+			else if ( !rows.length ) console.log( infoStyle( [ 'Messages:', 'no matches' ] ) )
+			else rows.forEach( row => console.log( `${row.date} | ${row.fromMe ? 'Me' : row.handle || 'Them'} | ${row.content}` ) )
+
+		}
+		// 8. LIST ATTACHMENTS
+		else if ( argv.existsCmd( CMD.ATTACHMENTS ) ) {
+
+			const chatId = ( argv.getCmdValues( CMD.ATTACHMENTS ) || [] )[0]
+			if ( !chatId ) throw new Error( 'Please specify a chat id.' )
+			const limitRaw = argv.getFlagValue( 'limit' )
+			const rows     = await messages.listAttachments( chatId, {
+				saveDir : argv.getFlagValue( 'save' ),
+				limit   : limitRaw ? Number( limitRaw ) : undefined,
+			} )
+			if ( io.json ) io.data( rows )
+			else if ( !rows.length ) console.log( infoStyle( [ 'Attachments:', '(none)' ] ) )
+			else rows.forEach( row => console.log( `${row.date} | ${row.name} | ${row.bytes} bytes${row.savedTo ? ` -> ${row.savedTo}` : ''}` ) )
 
 		}
 

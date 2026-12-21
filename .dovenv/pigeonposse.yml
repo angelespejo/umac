@@ -5,9 +5,9 @@ web:
   umac:
     name: umac
     desc: >-
-      Native macOS utilities: install apps, force close apps, clear cache,
-      add desk notifications, change shell, etc.
-    homepage: https://github.com/angelespejo/umac
+      Native macOS utilities: install apps, force close apps, clear cache, add
+      desk notifications, change shell, etc.
+    homepage: https://umac.pigeonposse.com
     library: https://npmjs.com/umac
     changelog: https://github.com/angelespejo/umac/blob/main/packages/umac/CHANGELOG.md
     docs: https://umac.pigeonposse.com

@@ -25,3 +25,5 @@ npx umac system --help
 ## Notes
 
 Use `info`, `power`, `temp`, `hardware`, `sleep`, `update` and `version` commands. Many commands support JSON output.
+
+Additional commands: `uptime` (uptime, boot time, load average) and `keep-awake` (caffeinate wrapper with `--duration`, `--pid`, `--display`, `--background`, `--status`). `monitor` and `processes` support `--ndjson` streaming with `--watch`.

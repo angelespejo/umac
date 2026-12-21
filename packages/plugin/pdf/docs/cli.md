@@ -33,3 +33,5 @@ npx umac pdf --help
 - `watermark` accepts text as a positional argument or `--text`, or an image with `--image`. Text stays vector and selectable in the output. Selected pages are rewritten into a new PDF; the original file is not modified.
 - `optimize` uses PDFKit write options (`PDFDocumentOptimizeImagesForScreenOption`, `PDFDocumentSaveImagesAsJPEGOption`, `PDFDocumentBurnInAnnotationsOption`). The actual size reduction depends on the images in the PDF; some PDFs may not shrink.
 - Add `--json` to every command for machine-readable output.
+
+Any command that takes an input PDF accepts `-` to read the PDF from stdin. Text-based outputs work with `--json` for piping.

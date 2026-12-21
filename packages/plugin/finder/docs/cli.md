@@ -25,3 +25,5 @@ npx umac finder --help
 ## Notes
 
 Use `dotfiles --toggle`, `--enable` or `--disable`; without flags it prints the current status.
+
+Use `reveal <path>`, `trash <path...>`, `tags <path> [tags...]`, `active-window` and `size <path>`.

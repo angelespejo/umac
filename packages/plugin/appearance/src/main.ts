@@ -45,7 +45,7 @@ const cli = new UmacCommand( {
 		cmds : [
 			{
 				value : 'dark-mode',
-				desc  : 'Dark mode utilities. toggle, set, get...',
+				desc  : 'Dark mode utilities. toggle, set, get and schedule...',
 				flags : [
 					{
 						value : '--toggle',
@@ -58,6 +58,47 @@ const cli = new UmacCommand( {
 					{
 						value : '--disable',
 						desc  : 'Disable dark mode',
+					},
+					{
+						value : '--from <HH:MM>',
+						desc  : 'Schedule dark mode start time (use with --to)',
+					},
+					{
+						value : '--to <HH:MM>',
+						desc  : 'Schedule dark mode end time',
+					},
+					{
+						value : '--unschedule',
+						desc  : 'Remove the dark mode schedule',
+					},
+					{
+						value : '--status',
+						desc  : 'Show dark mode and schedule status',
+					},
+				],
+				examples : [
+					{
+						value : '$0 dark-mode --from 22:00 --to 07:00',
+						desc  : 'Enable dark mode from 22:00 to 07:00',
+					},
+					{
+						value : '$0 dark-mode --unschedule',
+						desc  : 'Remove the dark mode schedule',
+					},
+				],
+			},
+			{
+				value      : 'wallpaper',
+				posicional : '[path|dynamic|list|current]',
+				desc       : 'Show, set or list wallpapers (including dynamic wallpapers)',
+				examples   : [
+					{
+						value : '$0 wallpaper dynamic',
+						desc  : 'Set a dynamic macOS wallpaper',
+					},
+					{
+						value : '$0 wallpaper list',
+						desc  : 'List available system wallpapers',
 					},
 				],
 			},
@@ -88,18 +129,78 @@ const cli = new UmacCommand( {
 
 		if ( argv.existsCmd( 'dark-mode' ) ) {
 
-			const toggle  = argv.existsFlag( 'toggle' )
-			const enable  = argv.existsFlag( 'enable' )
-			const disable = argv.existsFlag( 'disable' )
+			if ( argv.existsFlag( 'unschedule' ) ) {
 
-			if ( toggle ) await theme.darkmode.toggle()
-			else if ( enable ) await theme.darkmode.enable()
-			else if ( disable ) await theme.darkmode.disable()
+				const result = await theme.schedule.remove()
+				if ( io.json ) io.data( result )
+				else io.success( 'Dark mode schedule removed' )
 
-			const status = await theme.darkmode.getStatus()
+			}
+			else if ( argv.existsFlag( 'from' ) || argv.existsFlag( 'to' ) ) {
 
-			if ( io.json ) io.data( { darkMode: status } )
-			else io.log( infoStyle( [ `Dark Mode:`, `${status ? underline( 'enabled' ) : underline( 'disabled' )}` ] ) )
+				const from = argv.value( 'from' )
+				const to   = argv.value( 'to' )
+				if ( !from || !to ) throw new Error( 'Both --from and --to are required. Example: appearance dark-mode --from 22:00 --to 07:00' )
+				const [ start ] = from.split( '=' )
+				const [ end ]   = to.split( '=' )
+				const result    = await theme.schedule.set( start, end )
+				if ( io.json ) io.data( result )
+				else io.success( `Dark mode scheduled from ${result.start} to ${result.end}` )
+
+			}
+			else {
+
+				const toggle  = argv.existsFlag( 'toggle' )
+				const enable  = argv.existsFlag( 'enable' )
+				const disable = argv.existsFlag( 'disable' )
+
+				if ( toggle ) await theme.darkmode.toggle()
+				else if ( enable ) await theme.darkmode.enable()
+				else if ( disable ) await theme.darkmode.disable()
+
+				const status   = await theme.darkmode.getStatus()
+				const schedule = theme.schedule.status()
+
+				if ( io.json ) io.data( {
+					darkMode : status,
+					schedule,
+				} )
+				else {
+
+					io.log( infoStyle( [ `Dark Mode:`, `${status ? underline( 'enabled' ) : underline( 'disabled' )}` ] ) )
+					if ( schedule.enabled ) io.log( infoStyle( [ 'Schedule:', 'enabled' ] ) )
+
+				}
+
+			}
+
+		}
+		else if ( argv.existsCmd( 'wallpaper' ) ) {
+
+			const value = argv.getPositionalAfter( 'wallpaper' )
+			if ( !value || value === 'current' ) {
+
+				const result = await theme.wallpaper.current()
+				if ( io.json ) io.data( result )
+				else io.log( infoStyle( [ 'Wallpaper:', result.wallpaper || '(unknown)' ] ) )
+
+			}
+			else if ( value === 'list' ) {
+
+				const list = await theme.wallpaper.list()
+				if ( io.json ) io.data( list )
+				else list.forEach( item => io.out( item ) )
+
+			}
+			else {
+
+				const result = value === 'dynamic'
+					? await theme.wallpaper.setDynamic()
+					: await theme.wallpaper.set( value )
+				if ( io.json ) io.data( result )
+				else io.success( `Wallpaper set to ${result.wallpaper}` )
+
+			}
 
 		}
 		else if ( argv.existsCmd( 'color' ) ) {

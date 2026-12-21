@@ -14,6 +14,7 @@ import { Alert }        from './core/alert'
 import { Clipboard }    from './core/clipboard'
 import { cliClipboard } from './core/clipboard.cli'
 import { Dialog }       from './core/dialog'
+import { cliDictation } from './core/dictation.cli'
 import { cliKeyboard }  from './core/keyborad.cli'
 import {
 	NotificationOpts,
@@ -168,6 +169,7 @@ export const cli = new UmacCommand( {
 			cliScreen.cmd,
 			cliKeyboard.cmd,
 			cliClipboard.cmd,
+			cliDictation.cmd,
 			{
 				value : CMD.PROMPT,
 				desc  : 'Set custom prompts like, text, choices, files, color etc',
@@ -426,6 +428,11 @@ export const cli = new UmacCommand( {
 		else if ( argv.existsCmd( cliClipboard.cmd.value ) ) {
 
 			await cliClipboard.fn( data )
+
+		}
+		else if ( argv.existsCmd( cliDictation.cmd.value ) ) {
+
+			await cliDictation.fn( data )
 
 		}
 		else console.log( data.getHelp( ) )

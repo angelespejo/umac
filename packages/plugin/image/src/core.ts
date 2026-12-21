@@ -9,9 +9,12 @@ import {
 	validateHomeDir,
 } from '@umac-js/utils'
 
+import { annotateImage } from './annotate'
 import { blurFaces }     from './blur-faces'
 import { compareImages } from './compare'
 import { convertImage }  from './convert'
+import { diffImages }    from './diff'
+import { enhanceImage }  from './enhance'
 import { generateIcon }  from './icon'
 import {
 	describeImage,
@@ -32,7 +35,10 @@ import {
 	ocrImage,
 } from './vision'
 
+import type { AnnotateOptions } from './annotate'
+import type { EnhanceOptions }  from './enhance'
 import type {
+	AnnotateResult,
 	BlurFacesOptions,
 	BlurFacesResult,
 	CompareResult,
@@ -42,6 +48,7 @@ import type {
 	DetectOptions,
 	DetectResult,
 	DetectType,
+	EnhanceResult,
 	IconResult,
 	ImageDescription,
 	ImageInfoResult,
@@ -259,12 +266,70 @@ export class Image {
 	/**
 	 * Compares images using Vision feature prints.
 	 *
-	 * @param   {string[]}               inputs - Input image paths.
-	 * @returns {Promise<CompareResult>}        Pairwise comparisons.
+	 * @param   {string[]}               inputs       - Input image paths.
+	 * @param                            options
+	 * @param                            options.diff
+	 * @returns {Promise<CompareResult>}              Pairwise comparisons.
 	 */
-	async compare( inputs: string[] ): Promise<CompareResult> {
+	async compare(
+		inputs: string[],
+		options: { diff?: string } = {},
+	): Promise<CompareResult> {
 
-		return compareImages( inputs )
+		const result = await compareImages( inputs )
+		if ( options.diff && inputs.length >= 2 )
+			result.diff = await diffImages( inputs[0], inputs[1], options.diff )
+		return result
+
+	}
+
+	/**
+	 * Upscales and/or denoises an image with CoreImage.
+	 *
+	 * @param   {string}                 input     - Input image path.
+	 * @param   {string}                 [output]  - Output image path.
+	 * @param   {EnhanceOptions}         [options] - Enhancement options.
+	 * @returns {Promise<EnhanceResult>}           Output image details.
+	 */
+	async enhance(
+		input: string,
+		output?: string,
+		options?: EnhanceOptions,
+	): Promise<EnhanceResult> {
+
+		return enhanceImage( input, output, options )
+
+	}
+
+	/**
+	 * Draws rectangles, text and arrows on an image.
+	 *
+	 * @param   {string}                  input    - Input image path.
+	 * @param   {AnnotateOptions}         options  - Annotations and style.
+	 * @param   {string}                  [output] - Output image path.
+	 * @returns {Promise<AnnotateResult>}          Output image details.
+	 */
+	async annotate(
+		input: string,
+		options: AnnotateOptions,
+		output?: string,
+	): Promise<AnnotateResult> {
+
+		return annotateImage( input, output, options )
+
+	}
+
+	/**
+	 * Creates a visual diff between two images.
+	 *
+	 * @param   {string}                         inputA - First image.
+	 * @param   {string}                         inputB - Second image.
+	 * @param   {string}                         output - Diff image path.
+	 * @returns {Promise<CompareResult['diff']>}        Diff details.
+	 */
+	async diff( inputA: string, inputB: string, output: string ) {
+
+		return await diffImages( inputA, inputB, output )
 
 	}
 
@@ -360,5 +425,12 @@ export {
 	getImagePalette,
 }
 export type {
+	EnhanceResult,
 	RemoveBackgroundResult,
-}
+} from './types'
+export type {
+	AnnotateOptions,
+} from './annotate'
+export type {
+	EnhanceOptions,
+} from './enhance'

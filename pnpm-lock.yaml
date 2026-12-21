@@ -137,7 +137,47 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/audio:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/bluetooth:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/cache:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/calendar:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/defaults:
     dependencies:
       '@umac-js/utils':
         specifier: workspace:*
@@ -187,7 +227,27 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/files:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/finder:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/fonts:
     dependencies:
       '@umac-js/utils':
         specifier: workspace:*
@@ -217,7 +277,27 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/launch:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/messages:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/network:
     dependencies:
       '@umac-js/utils':
         specifier: workspace:*
@@ -257,6 +337,26 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/print:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/reminders:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/run:
     dependencies:
       '@umac-js/utils':
@@ -268,6 +368,16 @@ importers:
         version: link:../../repo-config
 
   packages/plugin/shortcuts:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/speech:
     dependencies:
       '@umac-js/utils':
         specifier: workspace:*
@@ -307,6 +417,26 @@ importers:
         specifier: workspace:*
         version: link:../../repo-config
 
+  packages/plugin/video:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
+  packages/plugin/window:
+    dependencies:
+      '@umac-js/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@umac-js/repo-config':
+        specifier: workspace:*
+        version: link:../../repo-config
+
   packages/plugin/workflow:
     dependencies:
       '@umac-js/utils':
@@ -330,9 +460,21 @@ importers:
       '@umac-js/appearance':
         specifier: workspace:*
         version: link:../plugin/appearance
+      '@umac-js/audio':
+        specifier: workspace:*
+        version: link:../plugin/audio
+      '@umac-js/bluetooth':
+        specifier: workspace:*
+        version: link:../plugin/bluetooth
       '@umac-js/cache':
         specifier: workspace:*
         version: link:../plugin/cache
+      '@umac-js/calendar':
+        specifier: workspace:*
+        version: link:../plugin/calendar
+      '@umac-js/defaults':
+        specifier: workspace:*
+        version: link:../plugin/defaults
       '@umac-js/desktop':
         specifier: workspace:*
         version: link:../plugin/desktop
@@ -345,18 +487,30 @@ importers:
       '@umac-js/doctor':
         specifier: workspace:*
         version: link:../plugin/doctor
+      '@umac-js/files':
+        specifier: workspace:*
+        version: link:../plugin/files
       '@umac-js/finder':
         specifier: workspace:*
         version: link:../plugin/finder
+      '@umac-js/fonts':
+        specifier: workspace:*
+        version: link:../plugin/fonts
       '@umac-js/image':
         specifier: workspace:*
         version: link:../plugin/image
       '@umac-js/interacting':
         specifier: workspace:*
         version: link:../plugin/interacting
+      '@umac-js/launch':
+        specifier: workspace:*
+        version: link:../plugin/launch
       '@umac-js/messages':
         specifier: workspace:*
         version: link:../plugin/messages
+      '@umac-js/network':
+        specifier: workspace:*
+        version: link:../plugin/network
       '@umac-js/notes':
         specifier: workspace:*
         version: link:../plugin/notes
@@ -366,12 +520,21 @@ importers:
       '@umac-js/pdf':
         specifier: workspace:*
         version: link:../plugin/pdf
+      '@umac-js/print':
+        specifier: workspace:*
+        version: link:../plugin/print
+      '@umac-js/reminders':
+        specifier: workspace:*
+        version: link:../plugin/reminders
       '@umac-js/run':
         specifier: workspace:*
         version: link:../plugin/run
       '@umac-js/shortcuts':
         specifier: workspace:*
         version: link:../plugin/shortcuts
+      '@umac-js/speech':
+        specifier: workspace:*
+        version: link:../plugin/speech
       '@umac-js/spotlight':
         specifier: workspace:*
         version: link:../plugin/spotlight
@@ -384,6 +547,12 @@ importers:
       '@umac-js/utils':
         specifier: workspace:*
         version: link:../utils
+      '@umac-js/video':
+        specifier: workspace:*
+        version: link:../plugin/video
+      '@umac-js/window':
+        specifier: workspace:*
+        version: link:../plugin/window
       '@umac-js/workflow':
         specifier: workspace:*
         version: link:../plugin/workflow

@@ -94,6 +94,29 @@ export type PaletteColor = {
 	weight : number
 }
 
+export type OcrTable = {
+	rows     : string[][]
+	columns  : number
+	rowCount : number
+	box       : {
+		x      : number
+		y      : number
+		width  : number
+		height : number
+	}
+}
+
+export type OcrLayout = {
+	lines : {
+		row      : number
+		column   : number
+		text     : string
+		pixelBox : PixelBox
+	}[]
+	rows    : number
+	columns : number
+}
+
 export type OcrOptions = {
 	/** Recognition language identifiers, e.g. `[ 'es-ES', 'en-US' ]`. */
 	lang?         : string[]
@@ -107,14 +130,28 @@ export type OcrOptions = {
 	minHeight?    : number
 	/** Automatic language detection (macOS 13+). */
 	autoLanguage? : boolean
+	/** Include row/column layout information. */
+	layout?       : boolean
+	/** Include extracted tables. */
+	tables?       : boolean
 }
 
 export type OcrResult = {
+	input   : string
+	width   : number
+	height  : number
+	text    : string
+	lines   : TextLine[]
+	layout? : OcrLayout
+	tables? : OcrTable[]
+}
+
+export type EnhanceResult = {
 	input  : string
+	output : string
 	width  : number
 	height : number
-	text   : string
-	lines  : TextLine[]
+	scale  : number
 }
 
 export const DETECT_TYPES = [
@@ -233,9 +270,18 @@ export type ComparePair = {
 	similarity : number
 }
 
+export type CompareDiff = {
+	output         : string
+	width          : number
+	height         : number
+	meanDifference : number
+	identical      : boolean
+}
+
 export type CompareResult = {
 	images      : string[]
 	comparisons : ComparePair[]
+	diff?       : CompareDiff
 }
 
 export type ConvertCrop = {
@@ -298,6 +344,14 @@ export type IconResult = {
 	input  : string
 	output : string
 	sizes  : number[]
+}
+
+export type AnnotateResult = {
+	input  : string
+	output : string
+	width  : number
+	height : number
+	count  : number
 }
 
 export type RemoveBackgroundResult = {

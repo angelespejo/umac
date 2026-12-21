@@ -5,10 +5,13 @@ import {
 	GLOBAL_BOOLEAN_FLAGS,
 	getDirName,
 	getExtName,
+	resolveInput,
 	UmacCommand,
 	validateHomeDir,
 	writeFile,
 } from '@umac-js/utils'
+import { rmSync }  from 'node:fs'
+import { dirname } from 'node:path'
 
 import {
 	BIN_NAME,
@@ -840,6 +843,24 @@ const cli = new UmacCommand( {
 
 		const args = parseArgs( argv )
 		const pdf  = new Pdf()
+
+		if ( args.positionals.includes( '-' ) ) {
+
+			const resolved   = await resolveInput( '-', {
+				ext  : 'pdf',
+				name : 'stdin',
+			} )
+			args.positionals = args.positionals.map( item => item === '-' ? resolved.path : item )
+			process.once( 'exit', () => {
+
+				rmSync( dirname( resolved.path ), {
+					recursive : true,
+					force     : true,
+				} )
+
+			} )
+
+		}
 
 		if ( args.existsCmd( CMD.INFO ) ) {
 

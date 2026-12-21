@@ -14,6 +14,10 @@ import {
 	cliVersion,
 	CMD as CoreCMD,
 } from './core/core.cli'
+import {
+	cliKeepAwake,
+	cliUptime,
+} from './core/extra.cli'
 import { cliInfo } from './core/info.cli'
 import {
 	cliMemory,
@@ -49,6 +53,8 @@ const cli = new UmacCommand( {
 			cliPower.cmd,
 			cliTemperature.cmd,
 			cliHardware.cmd,
+			cliUptime.cmd,
+			cliKeepAwake.cmd,
 		],
 	},
 	fn : async data => {
@@ -83,6 +89,10 @@ const cli = new UmacCommand( {
 			await cliTemperature.fn( data )
 		else if ( argv.existsCmd( cliHardware.cmd.value ) )
 			await cliHardware.fn( data )
+		else if ( argv.existsCmd( cliUptime.cmd.value ) )
+			await cliUptime.fn( data )
+		else if ( argv.existsCmd( cliKeepAwake.cmd.value ) )
+			await cliKeepAwake.fn( data )
 		else console.log( getHelp() )
 
 	},

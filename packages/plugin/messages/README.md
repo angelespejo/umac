@@ -63,6 +63,9 @@ umac messages send -t "iMessage;-;angel@pigeonposse.com" -m "Hola!"
 | `umac messages list` | List the currently open chats |
 | `umac messages messages` | Read the messages of a chat |
 | `umac messages services` | List the services configured in Messages |
+| `umac messages export` | Export a chat conversation as Markdown or JSON |
+| `umac messages search` | Search messages in the Messages database |
+| `umac messages attachments` | List (and optionally save) attachments of a chat |
 
 ## 🧩 Library
 

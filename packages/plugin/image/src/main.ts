@@ -1,13 +1,12 @@
 import {
 	Argv,
 	bold,
-	ensureDir,
 	GLOBAL_BOOLEAN_FLAGS,
-	getDirName,
 	getExtName,
+	resolveInput,
 	UmacCommand,
 	validateHomeDir,
-	writeFile,
+	writeOutput,
 } from '@umac-js/utils'
 
 import {
@@ -26,10 +25,15 @@ import {
 	formatDetect,
 	formatInfo,
 	formatOcr,
+	formatOcrBoxes,
+	formatOcrLayout,
+	formatOcrTables,
 } from './format'
 import { DETECT_TYPES } from './types'
 
 import type {
+	AnnotateOptions,
+	Annotation,
 	ConvertCrop,
 	ConvertOptions,
 	DetectOptions,
@@ -48,6 +52,8 @@ export const CMD = {
 	BLUR_FACES : 'blur-faces',
 	QR         : 'qr',
 	ICON       : 'icon',
+	ENHANCE    : 'enhance',
+	ANNOTATE   : 'annotate',
 } as const
 
 const IMAGE_BOOLEAN_FLAGS = [
@@ -67,6 +73,9 @@ const IMAGE_BOOLEAN_FLAGS = [
 	'auto-language',
 	'list-languages',
 	'strip-metadata',
+	'boxes',
+	'layout',
+	'tables',
 ]
 
 const isValueToken = ( token: string | undefined ): token is string =>
@@ -291,6 +300,8 @@ const buildOcrOptions = ( args: Argv ): OcrOptions => {
 	if ( customWords ) options.customWords = customWords
 	if ( minHeight !== undefined ) options.minHeight = minHeight
 	if ( args.existsFlag( 'auto-language' ) ) options.autoLanguage = true
+	if ( args.existsFlag( 'layout' ) ) options.layout = true
+	if ( args.existsFlag( 'tables' ) ) options.tables = true
 
 	return options
 
@@ -303,6 +314,82 @@ const buildFaceOptions = ( args: Argv ): DetectOptions => {
 	if ( args.existsFlag( 'quality' ) ) options.quality = true
 
 	return options
+
+}
+
+const withPipedInputs = async <T>(
+	inputs: string[],
+	fn: ( paths: string[] ) => Promise<T>,
+): Promise<T> => {
+
+	const resolved = await Promise.all( inputs.map( ( input, index ) => resolveInput( input, {
+		ext  : 'png',
+		name : `stdin-image-${index}`,
+	} ) ) )
+	try {
+
+		return await fn( resolved.map( item => item.path ) )
+
+	}
+	finally {
+
+		await Promise.all( resolved.map( item => item.cleanup() ) )
+
+	}
+
+}
+
+const parseAnnotations = ( args: Argv ): Annotation[] => {
+
+	const annotations: Annotation[] = []
+	const color                     = args.value( 'color' )
+	const rects                     = args.values( 'rect' ) ?? []
+	for ( const rect of rects ) {
+
+		const parts = rect.split( ',' ).map( Number )
+		if ( parts.length !== 4 || parts.some( value => !Number.isFinite( value ) ) )
+			throw new Error( `Invalid --rect value "${rect}". Use x,y,width,height.` )
+		annotations.push( {
+			type   : 'rect',
+			x      : parts[0],
+			y      : parts[1],
+			width  : parts[2],
+			height : parts[3],
+			...( color ? { color } : {} ),
+		} )
+
+	}
+	const texts = args.values( 'text' ) ?? []
+	for ( const raw of texts ) {
+
+		const match = raw.match( /^(-?\d+),(-?\d+):(.*)$/ )
+		if ( !match ) throw new Error( `Invalid --text value "${raw}". Use x,y:text.` )
+		annotations.push( {
+			type : 'text',
+			x    : Number( match[1] ),
+			y    : Number( match[2] ),
+			text : match[3],
+			...( color ? { color } : {} ),
+		} )
+
+	}
+	const arrows = args.values( 'arrow' ) ?? []
+	for ( const raw of arrows ) {
+
+		const parts = raw.split( ',' ).map( Number )
+		if ( parts.length !== 4 || parts.some( value => !Number.isFinite( value ) ) )
+			throw new Error( `Invalid --arrow value "${raw}". Use x1,y1,x2,y2.` )
+		annotations.push( {
+			type : 'arrow',
+			x1   : parts[0],
+			y1   : parts[1],
+			x2   : parts[2],
+			y2   : parts[3],
+			...( color ? { color } : {} ),
+		} )
+
+	}
+	return annotations
 
 }
 
@@ -490,7 +577,19 @@ const cli = new UmacCommand( {
 					},
 					{
 						value : '-o, --output <path>',
-						desc  : 'Write result to a .txt or .json file',
+						desc  : 'Write result to a .txt or .json file (use - for stdout)',
+					},
+					{
+						value : '--boxes',
+						desc  : 'Include bounding boxes in text output',
+					},
+					{
+						value : '--layout',
+						desc  : 'Group OCR lines by rows and columns',
+					},
+					{
+						value : '--tables',
+						desc  : 'Extract tables from OCR layout',
 					},
 				],
 				examples : [
@@ -549,14 +648,20 @@ const cli = new UmacCommand( {
 				value      : CMD.COMPARE,
 				posicional : 'imageA imageB [more...]',
 				desc       : 'Compare images using Vision feature prints',
-				examples   : [
+				flags      : [
+					{
+						value : '--diff <path>',
+						desc  : 'Write a visual diff image for the first two images',
+					},
+				],
+				examples : [
 					{
 						value : '$0 compare photo1.jpg photo2.jpg',
 						desc  : 'Compare two images',
 					},
 					{
-						value : '$0 compare a.png b.png c.png --json',
-						desc  : 'Compare several images as JSON',
+						value : '$0 compare a.png b.png --diff diff.png',
+						desc  : 'Compare and save a visual diff image',
 					},
 				],
 			},
@@ -732,6 +837,72 @@ const cli = new UmacCommand( {
 					},
 				],
 			},
+			{
+				value      : CMD.ENHANCE,
+				posicional : 'input [output]',
+				desc       : 'Upscale, denoise and sharpen an image with CoreImage',
+				flags      : [
+					{
+						value : '--scale <factor>',
+						desc  : 'Upscale factor (default 2, max 8)',
+					},
+					{
+						value : '--denoise <0-1>',
+						desc  : 'Noise reduction strength (0 disables)',
+					},
+					{
+						value : '--sharpen <0-5>',
+						desc  : 'Unsharp mask radius (0 disables)',
+					},
+					{
+						value : '-o, --output <path>',
+						desc  : 'Output image path',
+					},
+				],
+				examples : [
+					{
+						value : '$0 enhance photo.jpg --scale 2 --denoise 0.02',
+						desc  : 'Upscale and denoise an image',
+					},
+				],
+			},
+			{
+				value      : CMD.ANNOTATE,
+				posicional : 'input [output]',
+				desc       : 'Draw rectangles, arrows and text on an image',
+				flags      : [
+					{
+						value : '--rect <x,y,w,h>',
+						desc  : 'Draw a rectangle (repeatable)',
+					},
+					{
+						value : '--text <x,y:text>',
+						desc  : 'Draw text at a position (repeatable)',
+					},
+					{
+						value : '--arrow <x1,y1,x2,y2>',
+						desc  : 'Draw an arrow (repeatable)',
+					},
+					{
+						value : '--color <hex>',
+						desc  : 'Default annotation color (default #ff3b30)',
+					},
+					{
+						value : '--font-size <px>',
+						desc  : 'Default text font size',
+					},
+					{
+						value : '-o, --output <path>',
+						desc  : 'Output image path',
+					},
+				],
+				examples : [
+					{
+						value : '$0 annotate photo.jpg --rect 10,10,200,120 --text "10,150:Hello"',
+						desc  : 'Draw a rectangle and text label',
+					},
+				],
+			},
 		],
 	},
 	fn : async ( {
@@ -751,7 +922,9 @@ const cli = new UmacCommand( {
 				throw new Error( `Please specify an input image. Example: umac image ${CMD.REMOVE_BG} image.jpg` )
 
 			const output = getFlag( args, 'output', 'o' ) || values[1]
-			const result = await image.removeBackground( input, output )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.removeBackground( inputPath, output ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.success( `Background removed: ${bold( result.output )}` )
@@ -806,7 +979,9 @@ const cli = new UmacCommand( {
 			if ( args.existsFlag( 'aesthetics' ) ) options.aesthetics = true
 			if ( all ) options.all = true
 
-			const result = await image.info( input, options )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.info( inputPath, options ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.out( formatInfo( result ) )
@@ -834,35 +1009,46 @@ const cli = new UmacCommand( {
 				throw new Error( `Please specify an input image. Example: umac image ${CMD.OCR} image.jpg` )
 
 			const output = getFlag( args, 'output', 'o' ) || values[1]
-			const result = await image.ocr( input, buildOcrOptions( args ) )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.ocr( inputPath, buildOcrOptions( args ) ),
+			)
+
+			if ( args.existsFlag( 'boxes' ) || args.existsFlag( 'layout' ) || args.existsFlag( 'tables' ) ) {
+
+				const text = args.existsFlag( 'tables' ) && result.tables?.length
+					? formatOcrTables( result )
+					: args.existsFlag( 'layout' )
+						? formatOcrLayout( result )
+						: formatOcrBoxes( result )
+				if ( output ) await writeOutput( output, text )
+				else if ( io.json ) io.data( result )
+				else io.out( text )
+				return
+
+			}
 
 			if ( output ) {
 
-				const resolved = validateHomeDir( output )
-				const ext      = getExtName( resolved ).toLowerCase()
+				const resolved = output === '-' ? '-' : validateHomeDir( output )
+				const ext      = output === '-' ? '.txt' : getExtName( resolved ).toLowerCase()
+
+				if ( ext && ext !== '.txt' && ext !== '.json' )
+					throw new Error( `OCR output file must have a .txt or .json extension: ${output}` )
 
 				if ( !ext ) {
 
 					const filePath = `${resolved}.txt`
-					await ensureDir( getDirName( filePath ) )
-					await writeFile( filePath, result.text, 'utf-8' )
+					await writeOutput( filePath, result.text )
 					if ( io.json ) io.data( result )
 					else io.success( `Text written: ${bold( filePath )}` )
 					return
 
 				}
 
-				if ( ext !== '.txt' && ext !== '.json' )
-					throw new Error( `OCR output file must have a .txt or .json extension: ${output}` )
-
-				await ensureDir( getDirName( resolved ) )
-				await writeFile(
-					resolved,
-					ext === '.json' ? JSON.stringify( result, null, 2 ) : result.text,
-					'utf-8',
-				)
+				const content = ext === '.json' ? JSON.stringify( result, null, 2 ) : result.text
+				await writeOutput( resolved, content )
 				if ( io.json ) io.data( result )
-				else io.success( `Text written: ${bold( resolved )}` )
+				else if ( output !== '-' ) io.success( `Text written: ${bold( resolved )}` )
 				return
 
 			}
@@ -887,7 +1073,9 @@ const cli = new UmacCommand( {
 			const types  = typeSpec === 'all'
 				? 'all' as const
 				: typeSpec.split( ',' ).map( value => value.trim() ).filter( Boolean ) as DetectType[]
-			const result = await image.detect( input, types, buildFaceOptions( args ) )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.detect( inputPath, types, buildFaceOptions( args ) ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.out( formatDetect( result ) )
@@ -904,7 +1092,10 @@ const cli = new UmacCommand( {
 			if ( values.length < 2 )
 				throw new Error( `Please specify at least two images. Example: umac image ${CMD.COMPARE} a.jpg b.jpg` )
 
-			const result = await image.compare( values )
+			const diff   = args.value( 'diff' )
+			const result = await withPipedInputs( values, async paths =>
+				await image.compare( paths, diff ? { diff } : {} ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.out( formatCompare( result ) )
@@ -970,7 +1161,9 @@ const cli = new UmacCommand( {
 
 			}
 
-			const result = await image.convert( input, output, options )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.convert( inputPath, output, options ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.success( `Image converted: ${bold( result.output )} (${result.width}x${result.height} ${result.format})` )
@@ -992,11 +1185,13 @@ const cli = new UmacCommand( {
 			const style    = args.value( 'style' )
 			const strength = parseNumber( args.value( 'strength' ), '--strength' )
 			const margin   = parseNumber( args.value( 'margin' ), '--margin' )
-			const result   = await image.blurFaces( input, output, {
-				style : style as 'pixelate' | 'blur' | undefined,
-				strength,
-				margin,
-			} )
+			const result   = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.blurFaces( inputPath, output, {
+					style : style as 'pixelate' | 'blur' | undefined,
+					strength,
+					margin,
+				} ),
+			)
 
 			if ( io.json ) io.data( result )
 			else if ( result.faces === 0 ) io.success( `No faces detected. Image saved: ${bold( result.output )}` )
@@ -1042,11 +1237,57 @@ const cli = new UmacCommand( {
 				throw new Error( `Please specify an input image. Example: umac image ${CMD.ICON} artwork.png` )
 
 			const output = getFlag( args, 'output', 'o' ) || values[1]
-			const result = await image.icon( input, output )
+			const result = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.icon( inputPath, output ),
+			)
 
 			if ( io.json ) io.data( result )
 			else io.success( `Icon created: ${bold( result.output )}` )
 
+			return
+
+		}
+
+		// 10. ENHANCE
+		if ( args.existsCmd( CMD.ENHANCE ) ) {
+
+			const values = args.getCmdValues( CMD.ENHANCE ) || []
+			const input  = values[0]
+			if ( !input ) throw new Error( 'Please specify an input image.' )
+			const output  = getFlag( args, 'output', 'o' ) || values[1]
+			const scale   = parseNumber( args.value( 'scale' ), '--scale' )
+			const denoise = parseNumber( args.value( 'denoise' ), '--denoise' )
+			const sharpen = parseNumber( args.value( 'sharpen' ), '--sharpen' )
+			const result  = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.enhance( inputPath, output, {
+					scale,
+					denoise,
+					sharpen,
+				} ),
+			)
+			if ( io.json ) io.data( result )
+			else io.success( `Enhanced image: ${bold( result.output )} (${result.width}x${result.height})` )
+			return
+
+		}
+
+		// 11. ANNOTATE
+		if ( args.existsCmd( CMD.ANNOTATE ) ) {
+
+			const values = args.getCmdValues( CMD.ANNOTATE ) || []
+			const input  = values[0]
+			if ( !input ) throw new Error( 'Please specify an input image.' )
+			const options: AnnotateOptions = {
+				color       : args.value( 'color' ),
+				fontSize    : parseNumber( args.value( 'font-size' ), '--font-size' ),
+				annotations : parseAnnotations( args ),
+			}
+			const output                   = getFlag( args, 'output', 'o' ) || values[1]
+			const result                   = await withPipedInputs( [ input ], async ( [ inputPath ] ) =>
+				await image.annotate( inputPath, options, output ),
+			)
+			if ( io.json ) io.data( result )
+			else io.success( `Annotated image: ${bold( result.output )} (${result.count} annotation(s))` )
 			return
 
 		}

@@ -1,6 +1,7 @@
 import {
 	infoStyle,
 	UmacCommand,
+	writeOutput,
 } from '@umac-js/utils'
 
 import {
@@ -9,7 +10,11 @@ import {
 	HELP_URL,
 	version,
 } from './const'
-import { Notes } from './core'
+import { Notes }    from './core'
+import {
+	filterNotes,
+	notesToMarkdown,
+} from './export'
 
 export const CMD = {
 	OPEN          : 'open',
@@ -22,6 +27,8 @@ export const CMD = {
 	RENAME        : 'rename',
 	EXISTS        : 'exists',
 	LIST          : 'list',
+	EXPORT        : 'export',
+	ATTACHMENTS   : 'attachments',
 } as const
 
 const cli = new UmacCommand( {
@@ -203,6 +210,18 @@ const cli = new UmacCommand( {
 						value : '-i, --id <string...>',
 						desc  : 'Filter by note ID',
 					},
+					{
+						value : '--from <date>',
+						desc  : 'Only notes created/modified after this date (ISO or YYYY-MM-DD)',
+					},
+					{
+						value : '--to <date>',
+						desc  : 'Only notes created/modified before this date',
+					},
+					{
+						value : '--query <text>',
+						desc  : 'Search in note title and content',
+					},
 				],
 				examples : [
 					{
@@ -220,6 +239,58 @@ const cli = new UmacCommand( {
 					{
 						desc  : 'Output filtered notes as JSON',
 						value : '$0 list --name "Ideas" "Roadmap" --res=json',
+					},
+				],
+			},
+			{
+				value      : CMD.EXPORT,
+				posicional : '[name...]',
+				desc       : 'Export notes as Markdown or JSON (use - to write to stdout)',
+				flags      : [
+					{
+						value : '--format <md|json>',
+						desc  : 'Export format (default md)',
+					},
+					{
+						value : '-o, --output <file>',
+						desc  : 'Output file, or - for stdout',
+					},
+					{
+						value : '--folder <path...>',
+						desc  : 'Filter by folder path',
+					},
+					{
+						value : '--from <date>',
+						desc  : 'Filter from date',
+					},
+					{
+						value : '--to <date>',
+						desc  : 'Filter to date',
+					},
+					{
+						value : '--query <text>',
+						desc  : 'Search text',
+					},
+				],
+				examples : [
+					{
+						value : '$0 export --format md --output notes.md',
+						desc  : 'Export all notes to Markdown',
+					},
+					{
+						value : '$0 export "Project" --format json -o -',
+						desc  : 'Export a matching note as JSON to stdout',
+					},
+				],
+			},
+			{
+				value      : CMD.ATTACHMENTS,
+				posicional : 'name...',
+				desc       : 'List attachments of a note',
+				examples   : [
+					{
+						value : '$0 attachments "Project"',
+						desc  : 'List attachments in a note',
 					},
 				],
 			},
@@ -374,7 +445,12 @@ const cli = new UmacCommand( {
 			}
 
 			const hasFilters = Object.keys( filterObject ).length > 0
-			const allNotes   = await notes.get( hasFilters ? filterObject : undefined )
+			let allNotes     = await notes.get( hasFilters ? filterObject : undefined )
+			allNotes         = filterNotes( allNotes, {
+				from  : argv.getFlagValue( 'from' ),
+				to    : argv.getFlagValue( 'to' ),
+				query : argv.getFlagValue( 'query' ),
+			} )
 
 			if ( format === 'json' ) {
 
@@ -406,6 +482,54 @@ const cli = new UmacCommand( {
 				io.out( `\n${formattedList}\n` )
 
 			}
+
+		}
+
+		// 10. EXPORT NOTES
+		else if ( argv.existsCmd( CMD.EXPORT ) ) {
+
+			const names                           = argv.getCmdValues( CMD.EXPORT ) || []
+			const folder                          = argv.getFlagValues( 'folder' ) || []
+			const filter: Record<string, unknown> = {}
+			if ( names.length ) filter.name = names.length === 1 ? names[0] : names
+			if ( folder.length ) filter.folder = folder
+			let notesData = await notes.get( Object.keys( filter ).length ? filter : undefined )
+			notesData     = filterNotes( notesData, {
+				from  : argv.getFlagValue( 'from' ),
+				to    : argv.getFlagValue( 'to' ),
+				query : argv.getFlagValue( 'query' ),
+			} )
+
+			const format  = ( argv.getFlagValue( 'format' ) || 'md' ).toLowerCase()
+			const output  = argv.getFlagValue( 'output' ) || argv.getFlagValue( 'o' )
+			const content = format === 'json'
+				? JSON.stringify( notesData, null, 2 ) + '\n'
+				: notesToMarkdown( notesData )
+
+			if ( output ) await writeOutput( output, content )
+			else if ( io.json ) io.data( notesData )
+			else if ( format === 'json' ) io.data( notesData )
+			else io.out( content )
+
+			if ( output && output !== '-' && !io.json )
+				io.success( `Exported ${notesData.length} note(s) to ${output}` )
+
+		}
+		// 11. NOTE ATTACHMENTS
+		else if ( argv.existsCmd( CMD.ATTACHMENTS ) ) {
+
+			const names = argv.getCmdValues( CMD.ATTACHMENTS ) || []
+			if ( !names.length ) throw new Error( 'Please specify a note name.' )
+			const name = names.join( ' ' )
+			const raw  = await ( notes as unknown as {
+				listAttachments : ( name: string ) => Promise<string[]>
+			} ).listAttachments( name )
+			if ( io.json ) io.data( {
+				note        : name,
+				attachments : raw,
+			} )
+			else if ( !raw.length ) io.log( infoStyle( [ 'Attachments:', '(none)' ] ) )
+			else raw.forEach( item => io.out( item ) )
 
 		}
 

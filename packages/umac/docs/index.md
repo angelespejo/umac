@@ -66,6 +66,18 @@ Every command accepts the common flags below:
 | `-y, --yes` | Skip confirmation prompts |
 | `--no-color` | Disable ANSI colors |
 | `--debug` | Print debug information |
+| `--schema` | Print the JSON schema for the current plugin/command |
+
+## Built-in commands
+
+- `umac schema [--plugin <name>]` — machine-readable catalog of plugins and commands.
+- `umac completions zsh|bash|fish` — shell completion scripts.
+- `umac mcp` — local MCP server over stdio for AI agents. See [MCP, schema & completions](/cli/mcp).
+
+## Environment variables
+
+- `UMAC_MCP_ALLOW_DESTRUCTIVE=1` — expose destructive commands in MCP.
+- `UMAC_MCP_COMMAND` — override the executable used by the MCP server to run tools.
 
 ## Plugins
 

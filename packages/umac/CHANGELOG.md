@@ -1,5 +1,49 @@
 # umac
 
+## 3.3.0
+
+### Minor Changes
+
+- Add new plugins (audio, bluetooth, calendar, defaults, files, fonts, launch, network, print, reminders, speech, video, window), expand existing plugins (display, image, finder, interacting, appearance, system, terminal, notes, messages, pdf) and add schema, completions, piping and MCP support.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @umac-js/app@3.3.0
+  - @umac-js/appearance@3.3.0
+  - @umac-js/audio@3.3.0
+  - @umac-js/bluetooth@3.3.0
+  - @umac-js/cache@3.3.0
+  - @umac-js/calendar@3.3.0
+  - @umac-js/defaults@3.3.0
+  - @umac-js/desktop@3.3.0
+  - @umac-js/disk@3.3.0
+  - @umac-js/display@3.3.0
+  - @umac-js/doctor@3.3.0
+  - @umac-js/files@3.3.0
+  - @umac-js/finder@3.3.0
+  - @umac-js/fonts@3.3.0
+  - @umac-js/image@3.3.0
+  - @umac-js/interacting@3.3.0
+  - @umac-js/launch@3.3.0
+  - @umac-js/messages@3.3.0
+  - @umac-js/network@3.3.0
+  - @umac-js/notes@3.3.0
+  - @umac-js/open@3.3.0
+  - @umac-js/pdf@3.3.0
+  - @umac-js/print@3.3.0
+  - @umac-js/reminders@3.3.0
+  - @umac-js/run@3.3.0
+  - @umac-js/shortcuts@3.3.0
+  - @umac-js/speech@3.3.0
+  - @umac-js/spotlight@3.3.0
+  - @umac-js/system@3.3.0
+  - @umac-js/terminal@3.3.0
+  - @umac-js/utils@3.3.0
+  - @umac-js/video@3.3.0
+  - @umac-js/window@3.3.0
+  - @umac-js/workflow@3.3.0
+
 ## 3.2.1
 
 ### Patch Changes

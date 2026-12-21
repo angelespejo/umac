@@ -1,5 +1,6 @@
 import {
 	colorsEnabled,
+	writeNdjson,
 	type Argv,
 	type CliIO,
 } from '@umac-js/utils'
@@ -161,6 +162,10 @@ export const cliMonitor: CliCore = {
 				desc  : 'Refresh interval for --watch (default 2)',
 			},
 			{
+				value : '--ndjson',
+				desc  : 'Stream one JSON object per line (use with --watch)',
+			},
+			{
 				value : '--rows, -n <count>',
 				desc  : 'Number of processes to show (default 15)',
 			},
@@ -210,7 +215,30 @@ export const cliMonitor: CliCore = {
 			argv,
 			io,
 		} )
+		const ndjson  = argv.existsFlag( 'ndjson' )
 		const watch   = argv.existsFlag( 'watch' ) && !json && process.stdout.isTTY
+
+		if ( ndjson ) {
+
+			const stop = () => process.exit( 0 )
+			process.once( 'SIGINT', stop )
+			process.once( 'SIGTERM', stop )
+			while ( true ) {
+
+				const snapshot = await monitor.snapshot( {
+					limit  : options.rows,
+					sort   : options.sort,
+					filter : options.filter,
+				} )
+				writeNdjson( {
+					timestamp : new Date().toISOString(),
+					snapshot,
+				} )
+				await sleep( Math.max( 1, options.interval ) * 1000 )
+
+			}
+
+		}
 
 		if ( watch ) {
 
@@ -291,6 +319,18 @@ export const cliProcesses: CliCore = {
 				desc  : 'Only show processes whose command contains this text',
 			},
 			{
+				value : '--watch',
+				desc  : 'Keep refreshing the process list (Ctrl+C to exit)',
+			},
+			{
+				value : '--interval <seconds>',
+				desc  : 'Refresh interval for --watch (default 2)',
+			},
+			{
+				value : '--ndjson',
+				desc  : 'Stream one JSON object per line (use with --watch)',
+			},
+			{
 				value : '-r, --res <format>',
 				desc  : 'Output format: "text" (default) or "json"',
 			},
@@ -319,12 +359,61 @@ export const cliProcesses: CliCore = {
 			limit  : parsePositiveInteger( argv.getFlagValue( 'limit' ) ?? argv.getFlagValue( 'n' ), '--limit', 15 ),
 			filter : argv.getFlagValue( 'filter' )?.trim() || undefined,
 		}
-		const processes               = await monitor.processes( options )
-
-		if ( isJsonOutput( {
+		const json                    = isJsonOutput( {
 			argv,
 			io,
-		} ) ) io.data( processes )
+		} )
+		const watch                   = argv.existsFlag( 'watch' )
+		const ndjson                  = argv.existsFlag( 'ndjson' ) || ( watch && json )
+		const interval                = parsePositiveNumber( argv.getFlagValue( 'interval' ), '--interval', 2 )
+
+		if ( ndjson && watch ) {
+
+			const stop = () => process.exit( 0 )
+			process.once( 'SIGINT', stop )
+			process.once( 'SIGTERM', stop )
+			while ( true ) {
+
+				const rows = await monitor.processes( options )
+				writeNdjson( {
+					timestamp : new Date().toISOString(),
+					processes : rows,
+				} )
+				await sleep( Math.max( 1, interval ) * 1000 )
+
+			}
+
+		}
+
+		if ( watch && !json && process.stdout.isTTY ) {
+
+			const write = ( value: string ) => process.stdout.write( value )
+			const stop  = () => {
+
+				write( '\x1b[?25h' )
+				process.exit( 0 )
+
+			}
+
+			process.once( 'SIGINT', stop )
+			process.once( 'SIGTERM', stop )
+			write( '\x1b[?25l' )
+			while ( true ) {
+
+				const rows = await monitor.processes( options )
+				write( `\x1b[2J\x1b[Humac system processes · ${new Date().toLocaleTimeString()} · refresh ${interval}s · Ctrl+C to exit\n\n${formatProcesses( rows, {
+					color : colorsEnabled(),
+					width : process.stdout.columns || 120,
+				} )}\n` )
+				await sleep( Math.max( 1, interval ) * 1000 )
+
+			}
+
+		}
+
+		const processes = await monitor.processes( options )
+
+		if ( json ) io.data( processes )
 		else io.out( formatProcesses( processes, {
 			color : colorsEnabled(),
 			width : process.stdout.columns || 120,

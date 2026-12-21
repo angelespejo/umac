@@ -25,3 +25,5 @@ npx umac notes --help
 ## Notes
 
 Folder paths are passed as multiple arguments, for example `umac notes open "Work" "Projects" "Ideas"`.
+
+`list` supports `--from`, `--to` and `--query`; `export [name...] --format md|json -o <file|->` exports notes; `attachments <name>` lists note attachments.

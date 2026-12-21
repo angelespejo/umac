@@ -15,7 +15,11 @@ import {
 	helpOut,
 	versionOut,
 } from './print'
-import { process } from './process'
+import { process }     from './process'
+import {
+	buildPluginSchema,
+	resolveCommandPath,
+}                   from './schema'
 import {
 	dim,
 	errorStyle,
@@ -33,12 +37,14 @@ export type UmacCommandFn = ( data: {
 } ) => Promise<void>
 
 export type UmacCommandOpts = {
-	name        : string
-	description : string
-	fn          : UmacCommandFn
-	version?    : string
-	helpURL?    : string
-	helpOpts?   : Omit<HelpOpts, 'title' | 'desc' | 'helpURL'>
+	name         : string
+	description  : string
+	fn           : UmacCommandFn
+	version?     : string
+	helpURL?     : string
+	helpOpts?    : Omit<HelpOpts, 'title' | 'desc' | 'helpURL'>
+	/** Delegate `--schema` to the command callback instead of printing it directly. */
+	deferSchema? : boolean
 }
 
 export const const2Flag = ( s:string ) => s.toLowerCase().replaceAll( '_', '-' )
@@ -60,23 +66,26 @@ export const GLOBAL_BOOLEAN_FLAGS = [
 	'y',
 	'debug',
 	'color',
+	'schema',
 ]
 
 export class UmacCommand {
 
 	version
-	helpOpts : HelpOpts
+	helpOpts     : HelpOpts
 	#fn
+	deferSchema? : boolean
 
 	constructor(
 		{
-			fn, name, description, helpURL, version, helpOpts,
+			fn, name, description, helpURL, version, helpOpts, deferSchema,
 		}: UmacCommandOpts,
 	) {
 
-		this.version  = version || VERSION
-		this.#fn      = fn
-		this.helpOpts = {
+		this.version     = version || VERSION
+		this.#fn         = fn
+		this.deferSchema = Boolean( deferSchema )
+		this.helpOpts    = {
 			title        : name,
 			desc         : description,
 			flagsGeneral : [
@@ -107,6 +116,10 @@ export class UmacCommand {
 				{
 					value : '--debug',
 					desc  : 'Display debug information',
+				},
+				{
+					value : '--schema',
+					desc  : 'Print the JSON schema for the command surface',
 				},
 			],
 			helpURL : helpURL || homepage,
@@ -187,6 +200,14 @@ export class UmacCommand {
 			if ( argv.has( 'version' ) || argv.has( 'v' ) ) {
 
 				console.log( versionOut( this.version ) )
+				return
+
+			}
+
+			if ( argv.has( 'schema' ) && !this.deferSchema ) {
+
+				const schema = buildPluginSchema( this.helpOpts, { path: resolveCommandPath( this.helpOpts, argv.positionals ) } )
+				console.log( JSON.stringify( schema, null, 2 ) )
 				return
 
 			}

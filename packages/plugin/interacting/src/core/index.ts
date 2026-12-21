@@ -1,6 +1,7 @@
 import { Alert }        from './alert'
 import { Clipboard }    from './clipboard'
 import { Dialog }       from './dialog'
+import { Dictation }    from './dictation'
 import { Keyboard }     from './keyboard'
 import { Notification } from './notification'
 import { Prompt }       from './prompt'
@@ -19,6 +20,7 @@ export class Interacting {
 	screen = new Screen()
 	siri = new Siri()
 	clipboard = new Clipboard()
+	dictation = new Dictation()
 
 }
 

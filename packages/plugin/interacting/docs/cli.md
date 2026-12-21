@@ -25,3 +25,5 @@ npx umac interacting --help
 ## Notes
 
 Some commands require macOS permissions. Run `umac doctor --only permissions` to inspect them.
+
+The `clipboard` command now supports `info`, `image [output]`, `copy-image <path>`, `history` (`--clear`, `--pick <index>`, `--limit`) and `record`; `dictation` reports, toggles and triggers macOS dictation.

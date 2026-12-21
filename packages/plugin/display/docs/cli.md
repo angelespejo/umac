@@ -25,3 +25,5 @@ npx umac display --help
 ## Notes
 
 Values are percentages from 0 to 100. Use `on`/`off` for the keyboard backlight. Methods are applied to the main display and all backlit keyboards by default; use `--display <index>` or `--id <keyboardId>` to target a specific one.
+
+Additional commands: `nightshift` (read/change Night Shift warmth), `true-tone` (on/off), `arrange` (display coordinates, requires the Swift toolchain from Xcode command line tools) and `schedule` (`set <HH:MM> <percent> --label`, `list`, `remove`) to change brightness automatically with LaunchAgents.

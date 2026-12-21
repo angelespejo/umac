@@ -271,6 +271,27 @@ export const formatInfo = ( info: ImageInfoResult ): string => {
 
 export const formatOcr = ( ocr: OcrResult ): string => ocr.text
 
+export const formatOcrBoxes = ( ocr: OcrResult ): string =>
+	ocr.lines
+		.map( line => `${formatBox( line.pixelBox )} ${formatPercent( line.confidence )} ${line.text}` )
+		.join( '\n' )
+
+export const formatOcrLayout = ( ocr: OcrResult ): string => {
+
+	if ( !ocr.layout ) return ocr.text
+	const rows: string[][] = Array.from( { length: ocr.layout.rows }, () => Array.from( { length: ocr.layout.columns }, () => '' ) )
+	for ( const line of ocr.layout.lines ) rows[line.row][line.column] = line.text
+	return rows.map( row => row.join( '\t' ) ).join( '\n' )
+
+}
+
+export const formatOcrTables = ( ocr: OcrResult ): string => {
+
+	if ( !ocr.tables?.length ) return ''
+	return ocr.tables.map( table => table.rows.map( row => row.join( '\t' ) ).join( '\n' ) ).join( '\n\n' )
+
+}
+
 export const formatDetect = ( result: DetectResult ): string => {
 
 	const lines: string[]      = []
@@ -295,9 +316,13 @@ export const formatDetect = ( result: DetectResult ): string => {
 
 }
 
-export const formatCompare = ( result: CompareResult ): string =>
-	result.comparisons
+export const formatCompare = ( result: CompareResult ): string => {
+
+	const lines = result.comparisons
 		.map( comparison =>
 			`${comparison.a} ↔ ${comparison.b}: distance ${comparison.distance.toFixed( 4 )}, similarity ${formatPercent( comparison.similarity )}`,
 		)
-		.join( '\n' )
+	if ( result.diff ) lines.push( `diff: ${result.diff.output} (mean difference ${result.diff.meanDifference}%)${result.diff.identical ? ' — identical' : ''}` )
+	return lines.join( '\n' )
+
+}

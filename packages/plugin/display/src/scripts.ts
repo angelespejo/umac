@@ -181,9 +181,58 @@ function selectKeyboardIds( client, id ) {
 	}
 	return ids;
 }
+function loadBlueLightClient() {
+	var bundle = $.NSBundle.bundleWithPath( '/System/Library/PrivateFrameworks/CoreBrightness.framework' );
+	if ( !isNil( bundle ) ) bundle.load;
+	var clientClass = $.NSClassFromString( 'CBBlueLightClient' );
+	if ( !clientClass ) throw new Error( 'Night Shift is not available on this macOS version.' );
+	var client = clientClass.alloc.init;
+	if ( isNil( client ) ) throw new Error( 'Could not initialize the Night Shift client.' );
+	return client;
+}
+function loadTrueToneClient() {
+	var bundle = $.NSBundle.bundleWithPath( '/System/Library/PrivateFrameworks/CoreBrightness.framework' );
+	if ( !isNil( bundle ) ) bundle.load;
+	var clientClass = $.NSClassFromString( 'CBTrueToneClient' );
+	if ( !clientClass ) throw new Error( 'True Tone is not available on this Mac.' );
+	var client = clientClass.alloc.init;
+	if ( isNil( client ) ) throw new Error( 'Could not initialize the True Tone client.' );
+	return client;
+}
+function getNightShift() {
+	var client = loadBlueLightClient();
+	var strength = null;
+	try {
+		var ref = Ref();
+		var ok = client.getStrength( ref );
+		if ( ok && typeof ref[0] === 'number' ) strength = round2( ref[0] * 100 );
+	}
+	catch ( error ) {}
+	return { strengthPercent: strength };
+}
+function setNightShift( options ) {
+	var client = loadBlueLightClient();
+	if ( typeof options.enabled === 'boolean' ) {
+		var okEnabled = client.setEnabled( options.enabled );
+		if ( !okEnabled ) throw new Error( 'Could not ' + ( options.enabled ? 'enable' : 'disable' ) + ' Night Shift.' );
+	}
+	if ( typeof options.strength === 'number' ) {
+		var okStrength = client.setStrengthCommit( clamp( options.strength, 0, 1 ), true );
+		if ( !okStrength ) throw new Error( 'Could not set Night Shift strength.' );
+	}
+	return getNightShift();
+}
 function run( argv ) {
 	var action = argv[0];
 	var options = JSON.parse( argv[1] || '{}' );
+	if ( action === 'nightshift:get' ) return JSON.stringify( getNightShift() );
+	if ( action === 'nightshift:set' ) return JSON.stringify( setNightShift( options ) );
+	if ( action === 'truetone:set' ) {
+		var client = loadTrueToneClient();
+		if ( typeof client.setEnabled !== 'function' ) throw new Error( 'True Tone control is not supported by this macOS version.' );
+		var ok = client.setEnabled( Boolean( options.enabled ) );
+		return JSON.stringify( { enabled: Boolean( options.enabled ), applied: Boolean( ok ) } );
+	}
 	if ( action === 'list' ) {
 		var displays = getDisplays();
 		var keyboards = [];

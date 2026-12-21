@@ -17,6 +17,10 @@ export const CMD = {
 	BRIGHTNESS : 'brightness',
 	KEYBOARD   : 'keyboard',
 	LIST       : 'list',
+	NIGHTSHIFT : 'nightshift',
+	TRUETONE   : 'true-tone',
+	ARRANGE    : 'arrange',
+	SCHEDULE   : 'schedule',
 } as const
 
 const parsePercentValue = ( value: string ): number => {
@@ -209,6 +213,85 @@ const cli = new UmacCommand( {
 					},
 				],
 			},
+			{
+				value      : CMD.NIGHTSHIFT,
+				posicional : '[on|off|0-100]',
+				desc       : 'Read or change Night Shift',
+				flags      : [
+					{
+						value : '--on',
+						desc  : 'Enable Night Shift',
+					},
+					{
+						value : '--off',
+						desc  : 'Disable Night Shift',
+					},
+					{
+						value : '--strength <percent>',
+						desc  : 'Warmth percentage (0-100)',
+					},
+				],
+				examples : [
+					{
+						value : '$0 nightshift --strength 60',
+						desc  : 'Set Night Shift warmth to 60%',
+					},
+				],
+			},
+			{
+				value      : CMD.TRUETONE,
+				posicional : 'on|off',
+				desc       : 'Enable or disable True Tone',
+				examples   : [
+					{
+						value : '$0 true-tone on',
+						desc  : 'Turn True Tone on',
+					},
+				],
+			},
+			{
+				value      : CMD.ARRANGE,
+				posicional : '[index:x,y ...]',
+				desc       : 'Show or set display arrangement coordinates (requires Xcode command line tools)',
+				examples   : [
+					{
+						value : '$0 arrange 1:1920,0 2:0,0',
+						desc  : 'Place display 1 to the right of the main display',
+					},
+				],
+			},
+			{
+				value : CMD.SCHEDULE,
+				desc  : 'Schedule display brightness with LaunchAgents',
+				cmds  : [
+					{
+						value      : 'set',
+						posicional : 'HH:MM percent',
+						desc       : 'Schedule a brightness percentage at a time',
+						flags      : [
+							{
+								value : '--label <name>',
+								desc  : 'Schedule label (default "default")',
+							},
+						],
+						examples : [
+							{
+								value : '$0 schedule set 07:00 80 --label morning',
+								desc  : 'Set brightness to 80% at 07:00',
+							},
+						],
+					},
+					{
+						value : 'list',
+						desc  : 'List brightness schedules',
+					},
+					{
+						value      : 'remove',
+						posicional : '[label]',
+						desc       : 'Remove a brightness schedule',
+					},
+				],
+			},
 		],
 	},
 	fn : async ( {
@@ -308,6 +391,116 @@ const cli = new UmacCommand( {
 			if ( io.json ) io.data( info )
 			else io.out( `Keyboard ${info.id}: ${info.percent}% (auto: ${info.autoBrightness ? 'on' : 'off'})` )
 
+			return
+
+		}
+
+		if ( argv.existsCmd( CMD.NIGHTSHIFT ) ) {
+
+			const values      = argv.getCmdValues( CMD.NIGHTSHIFT ) || []
+			const value       = values[0]
+			const on          = argv.existsFlag( 'on' )
+			const off         = argv.existsFlag( 'off' )
+			const rawStrength = argv.getFlagValue( 'strength' ) ?? ( value && ![ 'on', 'off' ].includes( value.toLowerCase() )
+				? value
+				: undefined )
+
+			if ( on || off || rawStrength !== undefined ) {
+
+				const strength = rawStrength !== undefined ? parsePercentValue( rawStrength ) : undefined
+				const result   = await display.nightShift.set( {
+					...( on || off ? { enabled: on } : {} ),
+					...( strength !== undefined ? { percent: strength } : {} ),
+				} )
+				if ( io.json ) io.data( result )
+				else io.success( `Night Shift updated${result.strengthPercent !== null ? ` (${result.strengthPercent}%)` : ''}` )
+
+			}
+			else {
+
+				const result = await display.nightShift.get()
+				if ( io.json ) io.data( result )
+				else io.log( `Night Shift strength: ${result.strengthPercent !== null ? `${result.strengthPercent}%` : 'unknown'}` )
+
+			}
+
+			return
+
+		}
+
+		if ( argv.existsCmd( CMD.TRUETONE ) ) {
+
+			const value = ( argv.getCmdValues( CMD.TRUETONE ) || [] )[0]
+			if ( !value ) throw new Error( 'Specify on or off. Example: display true-tone on' )
+			const enabled = parseBoolean( value, 'true-tone' )
+			const result  = await display.trueTone.set( enabled )
+			if ( io.json ) io.data( result )
+			else io.success( `True Tone ${result.enabled ? 'enabled' : 'disabled'}` )
+			return
+
+		}
+
+		if ( argv.existsCmd( CMD.ARRANGE ) ) {
+
+			const values = argv.getCmdValues( CMD.ARRANGE ) || []
+			if ( !values.length ) {
+
+				const result = await display.arrange.list()
+				if ( io.json ) io.data( result )
+				else result.displays.forEach( item => io.out( `[${item.index}] id ${item.id} ${item.width}x${item.height} at ${item.x},${item.y}${item.main ? ' (main)' : ''}` ) )
+				return
+
+			}
+
+			const placements = values.map( value => {
+
+				const match = value.match( /^(\d+):(-?\d+),(-?\d+)$/ )
+				if ( !match ) throw new Error( `Invalid placement "${value}". Use index:x,y (e.g. 1:1920,0).` )
+				return {
+					index : Number( match[1] ),
+					x     : Number( match[2] ),
+					y     : Number( match[3] ),
+				}
+
+			} )
+			const result = await display.arrange.set( placements )
+			if ( io.json ) io.data( result )
+			else io.success( 'Display arrangement updated' )
+			return
+
+		}
+
+		if ( argv.existsCmd( CMD.SCHEDULE ) ) {
+
+			const values = argv.getCmdValues( CMD.SCHEDULE ) || []
+			const action = values[0] ?? 'list'
+			if ( action === 'set' ) {
+
+				const time    = values[1]
+				const percent = values[2]
+				if ( !time || !percent ) throw new Error( 'Usage: display schedule set <HH:MM> <percent> [--label name]' )
+				const label  = argv.value( 'label' ) ?? 'default'
+				const result = await display.schedule.set( time, parsePercentValue( percent ), label )
+				if ( io.json ) io.data( result )
+				else io.success( `Scheduled brightness ${result.percent}% at ${result.time} (${result.label})` )
+
+			}
+			else if ( action === 'remove' ) {
+
+				const label  = values[1] ?? argv.value( 'label' ) ?? 'default'
+				const result = await display.schedule.remove( label )
+				if ( io.json ) io.data( result )
+				else io.success( `Removed schedule "${label}"` )
+
+			}
+			else {
+
+				const list = await display.schedule.list()
+				if ( io.json ) io.data( list )
+				else if ( !list.length ) io.out( 'No brightness schedules configured.' )
+				else list.forEach( item => io.out( `${item.label}: ${item.time ?? '?'} -> ${item.percent ?? '?'}%` ) )
+
+			}
 			return
 
 		}

@@ -25,3 +25,5 @@ npx umac appearance --help
 ## Notes
 
 Colors accept one of the color flags (`--red`, `--blue`, `--green`, ...). Add `--reload` to restart Finder.
+
+Schedule dark mode with `dark-mode --from 22:00 --to 07:00` (remove with `--unschedule`) and manage wallpapers with `wallpaper [path|dynamic|list|current]`. Accent and highlight colors remain available under `color`.

@@ -1,0 +1,64 @@
+{
+	"name": "@umac-js/files",
+	"version": "3.3.0",
+	"description": "MacOS file utilities",
+	"keywords": [
+		"cli",
+		"files",
+		"macos",
+		"pigeonposse",
+		"umac",
+		"pp"
+	],
+	"homepage": "https://umac.pigeonposse.com/plugins/files/",
+	"bugs": {
+		"url": "https://github.com/angelespejo/umac/issues",
+		"email": "dev@pigeonposse.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/angelespejo/umac/tree/main",
+		"directory": "packages/plugin/files"
+	},
+	"funding": {
+		"type": "individual",
+		"url": "https://github.com/sponsors/angelespejo"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "Angelo",
+		"email": "angelo@pigeonposse.com",
+		"url": "https://github.com/angelespejo"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/main.d.ts",
+			"import": "./dist/main.mjs"
+		}
+	},
+	"main": "./dist/main.mjs",
+	"module": "./dist/main.mjs",
+	"types": "./dist/main.d.ts",
+	"bin": {
+		"umac-files": "./dist/bin.mjs"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "unbuild",
+		"dev": "tsx src/bin.ts"
+	},
+	"dependencies": {
+		"@umac-js/utils": "workspace:*"
+	},
+	"devDependencies": {
+		"@umac-js/repo-config": "workspace:*"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}

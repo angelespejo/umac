@@ -5,6 +5,10 @@ import {
 	runJxa,
 } from './jxa'
 import {
+	buildLayout,
+	extractTables,
+} from './layout'
+import {
 	ANALYZE_SCRIPT,
 	OCR_LANGUAGES_SCRIPT,
 } from './scripts'
@@ -256,6 +260,13 @@ export const runAnalysis = async (
 	}
 
 	if ( raw.ocr ) result.ocr = normalizeOcr( raw.ocr, inputPath, raw.width, raw.height )
+	if ( options.ocr && typeof options.ocr === 'object' && result.ocr ) {
+
+		if ( options.ocr.layout ) result.ocr.layout = buildLayout( result.ocr.lines )
+		if ( options.ocr.tables ) result.ocr.tables = extractTables( result.ocr.lines )
+
+	}
+
 	if ( raw.labels ) result.labels = normalizeLabels( raw.labels )
 
 	if ( raw.faces ) {
@@ -344,14 +355,18 @@ export const ocrImage = async (
 		throw new Error( `Automatic language detection requires macOS 13 or later (detected macOS ${version}).` )
 
 	const analysis = await runAnalysis( inputPath, { ocr: options } )
-
-	return analysis.ocr ?? {
+	const result   = analysis.ocr ?? {
 		input  : inputPath,
 		width  : analysis.width,
 		height : analysis.height,
 		text   : '',
 		lines  : [],
 	}
+
+	if ( options.layout ) result.layout = buildLayout( result.lines )
+	if ( options.tables ) result.tables = extractTables( result.lines )
+
+	return result
 
 }
 

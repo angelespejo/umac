@@ -14,8 +14,9 @@ pageClass: plugin-page
 ## Features
 
 - Show, hide or toggle hidden files (dotfiles).
-- Reload/restart Finder.
-- Close all Finder windows and force exit Finder.
+- Reload/restart Finder and close Finder windows.
+- Reveal files, move items to the Trash, read/set Finder tags.
+- Inspect the active window and calculate file/folder sizes.
 
 ## Requirements
 

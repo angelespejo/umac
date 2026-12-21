@@ -975,4 +975,46 @@ export class Notes extends NotesSuper {
 
 	}
 
+	/**
+	 * Lists the attachment names of a note.
+	 *
+	 * @param   {string}            title - Note title.
+	 * @returns {Promise<string[]>}       Attachment descriptions.
+	 */
+	async listAttachments( title: string ): Promise<string[]> {
+
+		const escaped = this._escape( title )
+		const script  = `try
+			tell application "Notes"
+				set noteList to (every note whose name is "${escaped}")
+				if (count of noteList) = 0 then return ""
+				set noteRef to first item of noteList
+				set outList to {}
+				repeat with att in (attachments of noteRef)
+					try
+						set attName to name of att as text
+					on error
+						set attName to "(unnamed)"
+					end try
+					try
+						set attSize to size of att as text
+					on error
+						set attSize to ""
+					end try
+					set end of outList to attName & "|||" & attSize
+				end repeat
+				set oldDelims to my text item delimiters
+				set my text item delimiters to "&&&"
+				set outText to outList as text
+				set my text item delimiters to oldDelims
+				return outText
+			end tell
+		end try`
+
+		const raw = await this._executeAppleScript( script )
+		if ( !raw || raw === 'null' || raw === 'missing value' ) return []
+		return raw.split( '&&&' ).filter( Boolean ).map( item => item.replace( /\|\|\|$/, '' ).trim() )
+
+	}
+
 }

@@ -46,14 +46,20 @@ bun add @umac-js/appearance
 ## 🚀 Quick start
 
 ```bash
-umac appearance --help
+# Enable dark mode from 22:00 to 07:00
+umac appearance dark-mode --from 22:00 --to 07:00
+# Remove the dark mode schedule
+umac appearance dark-mode --unschedule
+# Set a dynamic macOS wallpaper
+umac appearance wallpaper dynamic
 ```
 
 ## 📋 Commands
 
 | Command | Description |
 | --- | --- |
-| `umac appearance dark-mode` | Dark mode utilities. toggle, set, get... |
+| `umac appearance dark-mode` | Dark mode utilities. toggle, set, get and schedule... |
+| `umac appearance wallpaper` | Show, set or list wallpapers (including dynamic wallpapers) |
 | `umac appearance color` | Color utilities. Like accent, highlight... |
 | `umac appearance color accent` | Accent color utils |
 | `umac appearance color highlight` | Highlight color utils |

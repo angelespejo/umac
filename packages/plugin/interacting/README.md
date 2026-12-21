@@ -74,9 +74,15 @@ umac interacting screen capture --output ./window.png --mode window
 | `umac interacting keyboard press` | Press a key or key combination |
 | `umac interacting keyboard codes` | Show key codes available |
 | `umac interacting keyboard modifiers` | Show modifiers available |
-| `umac interacting clipboard` | Read or write the clipboard |
+| `umac interacting clipboard` | Read, write, inspect or manage clipboard history and images |
 | `umac interacting clipboard read` | Read the current clipboard content |
-| `umac interacting clipboard write` | Write text to the clipboard |
+| `umac interacting clipboard write` | Write text to the clipboard (use - to read from stdin) |
+| `umac interacting clipboard info` | Show clipboard content types and text |
+| `umac interacting clipboard image` | Save the image in the clipboard to a PNG file |
+| `umac interacting clipboard copy-image` | Copy an image file to the clipboard |
+| `umac interacting clipboard history` | List, clear or pick entries from the clipboard history |
+| `umac interacting clipboard record` | Record the current clipboard in the history |
+| `umac interacting dictation` | Check, enable or trigger macOS dictation |
 | `umac interacting prompt` | Set custom prompts like, text, choices, files, color etc |
 | `umac interacting prompt file` | Folder prompt |
 | `umac interacting prompt folder` | Folder prompt |
