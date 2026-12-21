@@ -104,6 +104,21 @@ jobs:
       #########################################################################
       #########################################################################
 
+      - name: 📦 Publish new packages missing from npm
+        if: github.event_name != 'pull_request'
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
+          node .dovenv/scripts/bootstrap-packages.mjs --publish-only
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
+
+      - name: 🔐 Configure npm trusted publishing for new packages
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: node .dovenv/scripts/bootstrap-packages.mjs --trust-only
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
+
       - name: 📣 Create Release Pull Request or Publish to npm
         if: github.event_name != 'pull_request'
         id: changesets
