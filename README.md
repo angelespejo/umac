@@ -115,7 +115,6 @@ Run `umac <plugin> --help` for the full command reference, or visit the [documen
 - [MCP, schema & completions](https://umac.pigeonposse.com/cli/mcp)
 - [@umac-js/utils reference](https://umac.pigeonposse.com/utils/)
 - [Contributing guide](https://umac.pigeonposse.com/guide/contributing)
-- [Deploy docs to Cloudflare](https://umac.pigeonposse.com/guide/deploying-docs)
 
 ## 👨‍💻 Development
 

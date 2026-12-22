@@ -101,7 +101,6 @@ umac open ./report.pdf --preview
 - [Installation](https://umac.pigeonposse.com/guide/installation)
 - [CLI vs library](https://umac.pigeonposse.com/guide/cli-vs-library)
 - [MCP, schema & completions](https://umac.pigeonposse.com/cli/mcp)
-- [Deploy docs to Cloudflare](https://umac.pigeonposse.com/guide/deploying-docs)
 
 ## 📄 License
 

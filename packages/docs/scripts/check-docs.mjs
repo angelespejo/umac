@@ -118,7 +118,6 @@ const main = async () => {
 		'guide/cli-vs-library.md',
 		'guide/using-as-library.md',
 		'guide/contributing.md',
-		'guide/deploying-docs.md',
 	] )
 		await requireFile( `docs/${file}`, 'workspace documentation' )
 

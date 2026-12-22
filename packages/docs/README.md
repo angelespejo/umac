@@ -60,7 +60,6 @@ Cloudflare configuration lives in `packages/docs/wrangler.jsonc`:
 
 `pnpm docs:deploy` does **not** rebuild the site; run `pnpm docs:build` first (CI does this automatically). VitePress also generates `llms.txt`, `llms-full.txt` and the sitemap in `.vitepress/dist`.
 
-See the [Cloudflare deployment guide](https://umac.pigeonposse.com/guide/deploying-docs) for token permissions, CI details, verification and troubleshooting.
 
 ## 📄 License
 

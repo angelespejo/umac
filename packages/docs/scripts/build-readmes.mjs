@@ -238,7 +238,6 @@ const rootReadme = async plugins => {
 		`- [MCP, schema & completions](${DOCS_URL}/cli/mcp)`,
 		`- [@umac-js/utils reference](${DOCS_URL}/utils/)`,
 		`- [Contributing guide](${DOCS_URL}/guide/contributing)`,
-		`- [Deploy docs to Cloudflare](${DOCS_URL}/guide/deploying-docs)`,
 		'',
 		'## 👨‍💻 Development',
 		'',
@@ -327,7 +326,6 @@ const umacReadme = async plugins => {
 		`- [Installation](${DOCS_URL}/guide/installation)`,
 		`- [CLI vs library](${DOCS_URL}/guide/cli-vs-library)`,
 		`- [MCP, schema & completions](${DOCS_URL}/cli/mcp)`,
-		`- [Deploy docs to Cloudflare](${DOCS_URL}/guide/deploying-docs)`,
 		'',
 		'## 📄 License',
 		'',
@@ -485,7 +483,6 @@ Cloudflare configuration lives in \`packages/docs/wrangler.jsonc\`:
 
 \`pnpm docs:deploy\` does **not** rebuild the site; run \`pnpm docs:build\` first (CI does this automatically). VitePress also generates \`llms.txt\`, \`llms-full.txt\` and the sitemap in \`.vitepress/dist\`.
 
-See the [Cloudflare deployment guide](https://umac.pigeonposse.com/guide/deploying-docs) for token permissions, CI details, verification and troubleshooting.
 
 ## 📄 License
 
