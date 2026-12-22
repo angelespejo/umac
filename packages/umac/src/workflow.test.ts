@@ -9,7 +9,7 @@ import {
 const workflowPath = fileURLToPath( new URL( '../../../.github/workflows/check.yml', import.meta.url ) )
 const workflow     = readFileSync( workflowPath, 'utf8' )
 
-const ARM_RUNNER_RE   = /runs-on:\s*(macos-latest|macos-1[45]|macos-2[0-9])(-xlarge)?\s*$/m
+const ARM_RUNNER_RE   = /runs-on:\s*(macos-latest|macos-15|macos-2[0-9])(-xlarge)?\s*$/m
 const INTEL_RUNNER_RE = /runs-on:\s*[^\n]*(intel|-large\b)/i
 
 describe( 'release workflow runner', () => {

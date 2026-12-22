@@ -2,7 +2,7 @@
 
 ## Release / GitHub Actions rules
 
-- **The release workflow (`check.yml`) MUST run on a macOS ARM64 runner** (`runs-on: macos-latest`, `macos-14` or `macos-15`; all are ARM64).
+- **The release workflow (`check.yml`) MUST run on a macOS ARM64 runner** (`runs-on: macos-latest` or `macos-15`; both are ARM64).
 - **Never change it to an Intel runner** such as `macos-15-intel` / `macos-*-large`. On Intel runners `binarium` does not produce the ARM build, so the GitHub release is left without `umac-macos-arm64.zip`.
 - After every release, verify that the GitHub release has **both** binaries:
   - `umac-macos-arm64.zip`
