@@ -30,10 +30,12 @@ Useful scripts:
 | `pnpm test` | Run checks and unit tests |
 | `pnpm test:unit` | Run Vitest only |
 | `pnpm lint:eslint` | Lint the repository |
-| `pnpm docs:dev` | Run the documentation site locally |
-| `pnpm docs:build` | Build the documentation site |
+| `pnpm docs:dev` | Sync docs and start the VitePress dev server |
+| `pnpm docs:build` | Sync docs and build the static site |
+| `pnpm docs:preview` | Preview the production build |
 | `pnpm docs:readmes` | Regenerate all README files |
 | `pnpm docs:check` | Validate docs and verify READMEs are up to date |
+| `pnpm docs:deploy` | Deploy the built site to Cloudflare Workers (`umac.pigeonposse.com`) |
 
 ## Documentation workflow
 
@@ -57,6 +59,17 @@ pnpm docs:check
 ```
 
 READMEs are committed to the repository and CI fails if they are out of date.
+
+## Cloudflare deployment
+
+The documentation site is deployed to **Cloudflare Workers Static Assets** as the `umac-docs` Worker at `https://umac.pigeonposse.com`.
+
+- Configuration: `packages/docs/wrangler.jsonc` (`assets.directory` points to `./.vitepress/dist`; `routes` binds the custom domain).
+- Build output: `packages/docs/.vitepress/dist` (VitePress HTML, assets, `sitemap.xml`, `llms.txt`, `llms-full.txt`).
+- CI: `.github/workflows/docs.yml` builds and validates on pull requests, and deploys on pushes to `main` or manual `workflow_dispatch` using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+- Manual deployment: `pnpm docs:build && pnpm docs:deploy` after authenticating Wrangler (`npx wrangler login` or the two Cloudflare environment variables).
+
+See [Deploy docs to Cloudflare](/guide/deploying-docs) for the full configuration, token requirements, manual workflow and troubleshooting.
 
 ## Adding a plugin
 

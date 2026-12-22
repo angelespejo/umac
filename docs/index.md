@@ -23,8 +23,10 @@ features:
     details: Use the umbrella umac CLI, a standalone plugin binary, or import plugins as fully typed TypeScript libraries.
   - title: Homebrew ready
     details: Install the complete CLI with brew tap angelespejo/umac && brew install umac.
-  - title: 19 plugins
-    details: Apps, cache, desktop, disks, display and keyboard backlight, Finder, images, Messages, Notes, Shortcuts, Spotlight, system, Terminal, workflows and more.
+  - title: 33 plugins
+    details: Apps, audio, Bluetooth, calendar, defaults, display, files, Finder, fonts, image, Messages, network, Notes, PDF, print, speech, system, terminal, video, window, workflows and more.
+  - title: MCP for AI agents
+    details: Local stdio MCP server for Claude, OpenCode, Cursor and VS Code, plus JSON schemas, shell completions and stdin/stdout piping.
 ---
 
 ## Quick installation
@@ -49,4 +51,4 @@ const display = new Display()
 await display.brightness.set( 70 )
 ```
 
-Start with the [Getting started guide](/guide/getting-started), explore every [plugin](/plugins/) or read how to [use umac as a library](/guide/using-as-library).
+Start with the [Getting started guide](/guide/getting-started), explore every [plugin](/plugins/), read the [MCP, schema & completions guide](/cli/mcp) or learn how to [use umac as a library](/guide/using-as-library).

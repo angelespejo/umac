@@ -112,8 +112,10 @@ Run `umac <plugin> --help` for the full command reference, or visit the [documen
 - [CLI vs library](https://umac.pigeonposse.com/guide/cli-vs-library)
 - [Using umac as a library](https://umac.pigeonposse.com/guide/using-as-library)
 - [umac CLI reference](https://umac.pigeonposse.com/cli/)
+- [MCP, schema & completions](https://umac.pigeonposse.com/cli/mcp)
 - [@umac-js/utils reference](https://umac.pigeonposse.com/utils/)
 - [Contributing guide](https://umac.pigeonposse.com/guide/contributing)
+- [Deploy docs to Cloudflare](https://umac.pigeonposse.com/guide/deploying-docs)
 
 ## 👨‍💻 Development
 

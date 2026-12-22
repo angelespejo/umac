@@ -35,7 +35,32 @@ pnpm docs:deploy    # deploy to Cloudflare Workers (umac.pigeonposse.com)
 
 ## Deployment
 
-The site is deployed to Cloudflare Workers Static Assets as `umac-docs` at `https://umac.pigeonposse.com` by the `docs` GitHub Actions workflow on every push to `main`.
+The site is built with VitePress and deployed to **Cloudflare Workers Static Assets** as the `umac-docs` Worker at `https://umac.pigeonposse.com`.
+
+```bash
+# Build and validate locally
+pnpm docs:build
+pnpm docs:check
+
+# Authenticate Wrangler once
+npx wrangler login
+
+# Deploy the existing build from packages/docs
+pnpm docs:deploy
+```
+
+The `docs` GitHub Actions workflow (`.github/workflows/docs.yml`) builds and checks docs on pull requests, then deploys on pushes to `main` and manual `workflow_dispatch` using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+
+Cloudflare configuration lives in `packages/docs/wrangler.jsonc`:
+
+- Worker name: `umac-docs`
+- Static assets directory: `./.vitepress/dist` (relative to `packages/docs`)
+- 404 handling: `404-page`
+- Custom domain route: `umac.pigeonposse.com`
+
+`pnpm docs:deploy` does **not** rebuild the site; run `pnpm docs:build` first (CI does this automatically). VitePress also generates `llms.txt`, `llms-full.txt` and the sitemap in `.vitepress/dist`.
+
+See the [Cloudflare deployment guide](https://umac.pigeonposse.com/guide/deploying-docs) for token permissions, CI details, verification and troubleshooting.
 
 ## 📄 License
 
