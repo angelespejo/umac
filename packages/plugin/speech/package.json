@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/speech",
-	"version": "3.3.1",
+	"version": "3.3.2",
 	"description": "MacOS speech recognition, transcription and voice synthesis utils",
 	"keywords": [
 		"cli",

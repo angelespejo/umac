@@ -1,6 +1,6 @@
 {
 	"name": "@umac-js/video",
-	"version": "3.3.1",
+	"version": "3.3.2",
 	"description": "MacOS video info, conversion, trimming, thumbnails, frames and GIF utils",
 	"keywords": [
 		"avconvert",

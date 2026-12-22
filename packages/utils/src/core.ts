@@ -140,13 +140,15 @@ export class UmacCommand {
 		}
 
 		let isFirst                = true,
-			currentHelpOpts: HelpOptsCmd = this.helpOpts
+			currentHelpOpts: HelpOptsCmd = this.helpOpts,
+			examples$0                        = this.helpOpts.examples$0
 		const currentCmd: string[] = []
 		for ( const cmd of cmds ) {
 
 			const nextHelpOpts = getCmdHelpOpts( currentHelpOpts, cmd )
 			if ( !nextHelpOpts ) break
 			currentHelpOpts = nextHelpOpts
+			examples$0      = nextHelpOpts.examples$0 ?? examples$0
 			currentCmd.push( cmd )
 			isFirst = false
 
@@ -161,6 +163,7 @@ export class UmacCommand {
 			flagsGeneral     : this.helpOpts.flagsGeneral,
 			flagsGeneralDesc : this.helpOpts.flagsGeneralDesc,
 			...rest,
+			examples$0       : rest.examples$0 ?? examples$0,
 		}, currentCmd.length ? currentCmd : undefined )
 
 	}

@@ -1,5 +1,14 @@
 # @umac-js/run
 
+## 3.3.2
+
+### Patch Changes
+
+- Fix nested command help examples inheriting the plugin command prefix (for example `umac network port ...`).
+
+- Updated dependencies []:
+  - @umac-js/utils@3.3.2
+
 ## 3.3.1
 
 ### Patch Changes

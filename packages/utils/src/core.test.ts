@@ -49,6 +49,48 @@ describe( 'UmacCommand', () => {
 
 	} )
 
+	it( 'inherits examples$0 in nested command help', async () => {
+
+		const log = vi.spyOn( console, 'log' ).mockImplementation( () => {} )
+		const cli = new UmacCommand( {
+			name        : 'umac',
+			description : 'Test command',
+			fn          : async () => {},
+			helpOpts    : {
+				cmds : [
+					{
+						value      : 'network',
+						desc       : 'Network utils',
+						examples$0 : 'umac network',
+						cmds       : [
+							{
+								value    : 'port',
+								desc     : 'Check a TCP port',
+								examples : [
+									{
+										value : '$0 port localhost 443 --timeout 1000',
+										desc  : 'Check localhost port 443',
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+		} )
+
+		await cli.run( [
+			'network',
+			'port',
+			'--help',
+		] )
+
+		const output = String( log.mock.calls[0][0] )
+		expect( output ).toContain( 'umac network port localhost 443 --timeout 1000' )
+		expect( output ).not.toMatch( /umac port localhost/ )
+
+	} )
+
 	it( 'prints the version with --version', async () => {
 
 		const log = vi.spyOn( console, 'log' ).mockImplementation( () => {} )

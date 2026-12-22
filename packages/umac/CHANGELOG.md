@@ -1,5 +1,47 @@
 # umac
 
+## 3.3.2
+
+### Patch Changes
+
+- Fix nested command help examples inheriting the plugin command prefix (for example `umac network port ...`).
+
+- Updated dependencies []:
+  - @umac-js/app@3.3.2
+  - @umac-js/appearance@3.3.2
+  - @umac-js/audio@3.3.2
+  - @umac-js/bluetooth@3.3.2
+  - @umac-js/cache@3.3.2
+  - @umac-js/calendar@3.3.2
+  - @umac-js/defaults@3.3.2
+  - @umac-js/desktop@3.3.2
+  - @umac-js/disk@3.3.2
+  - @umac-js/display@3.3.2
+  - @umac-js/doctor@3.3.2
+  - @umac-js/files@3.3.2
+  - @umac-js/finder@3.3.2
+  - @umac-js/fonts@3.3.2
+  - @umac-js/image@3.3.2
+  - @umac-js/interacting@3.3.2
+  - @umac-js/launch@3.3.2
+  - @umac-js/messages@3.3.2
+  - @umac-js/network@3.3.2
+  - @umac-js/notes@3.3.2
+  - @umac-js/open@3.3.2
+  - @umac-js/pdf@3.3.2
+  - @umac-js/print@3.3.2
+  - @umac-js/reminders@3.3.2
+  - @umac-js/run@3.3.2
+  - @umac-js/shortcuts@3.3.2
+  - @umac-js/speech@3.3.2
+  - @umac-js/spotlight@3.3.2
+  - @umac-js/system@3.3.2
+  - @umac-js/terminal@3.3.2
+  - @umac-js/utils@3.3.2
+  - @umac-js/video@3.3.2
+  - @umac-js/window@3.3.2
+  - @umac-js/workflow@3.3.2
+
 ## 3.3.1
 
 ### Patch Changes
